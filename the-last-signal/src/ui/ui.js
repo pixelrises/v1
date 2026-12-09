@@ -50,7 +50,7 @@ export class UI {
     }
     this.fillSettings(settings);
   }
-  keyLabels(input) { for (const k of document.querySelectorAll('kbd[data-key]')) k.textContent = input.label(k.dataset.key); }
+  keyLabels(input) { for (const k of document.querySelectorAll('kbd[data-key]')) k.textContent = input.label(k.dataset.key, +(k.dataset.index || 0)); }
 
   // ---------- HUD ----------
   objective(stage, extra) {

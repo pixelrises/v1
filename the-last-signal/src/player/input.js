@@ -37,8 +37,8 @@ export class Input {
       if (map) for (const code of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyF', 'KeyG', 'KeyH', 'KeyR', 'KeyC', 'KeyJ']) { const k = map.get(code); if (k) this.labels[code] = k.toUpperCase(); }
     } catch { /* not supported */ }
   }
-  label(action) {
-    const code = BINDINGS[action][0];
+  label(action, index = 0) {
+    const code = BINDINGS[action][index] || BINDINGS[action][0];
     if (this.labels[code]) return this.labels[code];
     if (code.startsWith('Key')) return code.slice(3);
     return { ShiftLeft: 'Shift', ControlLeft: 'Ctrl', Tab: 'Tab', Escape: 'Esc', ArrowUp: '↑' }[code] || code;

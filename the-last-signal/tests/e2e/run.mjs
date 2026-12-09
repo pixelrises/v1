@@ -331,6 +331,27 @@ await test('AI: lockers hide an unseen player', async () => {
   await ev(() => window.__TLS.game.unhide());
 });
 
+await test('accessibility: creature sounds are captioned with a direction', async () => {
+  const r = await ev(() => {
+    const T = window.__TLS, g = T.game; const P = g.player;
+    g.settings.subtitles = true; g.radioQueue.length = 0; document.getElementById('subtitle').hidden = true; g._capT = {};
+    P.yaw = 0; // looking down -Z
+    g._caption('A shriek', [P.pos[0], P.pos[1], P.pos[2] + 20], 60); // +Z = behind
+    const a = document.getElementById('subText').textContent;
+    g._caption('Clicking', [P.pos[0] - 5, P.pos[1], P.pos[2]], 30); // subtitle busy: skipped
+    const b = document.getElementById('subText').textContent;
+    document.getElementById('subtitle').hidden = true;
+    g._caption('A shriek', [P.pos[0], P.pos[1], P.pos[2] - 5], 60); // same kind within 8 s: skipped
+    const c = document.getElementById('subtitle').hidden;
+    g.settings.subtitles = false; g._caption('Clicking', [P.pos[0] - 5, P.pos[1], P.pos[2]], 30);
+    const d = document.getElementById('subtitle').hidden; g.settings.subtitles = true;
+    return { a, b, c, d };
+  });
+  assert(r.a === '[A shriek — behind you]', 'caption text: ' + r.a);
+  assert(r.b === r.a, 'a second caption overwrote the first');
+  assert(r.c && r.d, 'rate limit or subtitles-off not honoured: ' + JSON.stringify(r));
+});
+
 await test('defeat: the creature kills the player; retry restores the checkpoint', async () => {
   await ev(() => { const g = window.__TLS.game; g.saveCheckpoint(); g.player.health = 30; g.player.flashOn = true; });
   await tp(-20, 0, -60, Math.PI);

@@ -30,7 +30,7 @@ npm run perf         # mesure par preset et par zone → docs/perf-results.json
 
 ### Tests navigateur (`tests/e2e/run.mjs`)
 
-18 scénarios dans un vrai Chromium. Les messages `console.error` et les `pageerror` sont collectés sur toute la session ; le dernier scénario échoue s'il y en a un seul. Un scénario en échec laisse une capture `FAIL_*.png`.
+19 scénarios dans un vrai Chromium. Les messages `console.error` et les `pageerror` sont collectés sur toute la session ; le dernier scénario échoue s'il y en a un seul. Un scénario en échec laisse une capture `FAIL_*.png`.
 
 **18/18 réussis** (dernière exécution complète du 2026-12-09, après toutes les corrections de ce rapport ; page prête en 1449 ms).
 
@@ -69,6 +69,7 @@ Le soak dure 1,7 s réelles parce qu'il simule 180 s de jeu en pas fixes, sans a
 | Défaite, checkpoint, redémarrage | defeat (la créature tue le joueur, retry restaure le checkpoint) |
 | Sauvegarde | save (Continue après rechargement complet de la page) |
 | Pause | pause (Esc, puis reprise) |
+| Accessibilité | sous-titres de bruitages : texte et direction, pas d'écrasement d'un sous-titre en cours, limite de fréquence, respect du réglage |
 | Erreurs console | scénario final sur toute la session |
 
 ### Soak de l'IA

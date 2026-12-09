@@ -51,7 +51,7 @@ Réglages persistants (`localStorage`) :
 
 ```bash
 npm test             # tests unitaires Node (maths, collisions, A*, inventaire, sauvegarde, réglages)
-npm run test:e2e     # 18 scénarios (dont un soak IA de 180 s) dans un vrai Chromium (Playwright) + captures dans docs/screenshots/
+npm run test:e2e     # 19 scénarios (dont un soak IA de 180 s) dans un vrai Chromium (Playwright) + captures dans docs/screenshots/
 npm run perf         # mesure des temps de frame par preset et par zone → docs/perf-results.json
 ```
 

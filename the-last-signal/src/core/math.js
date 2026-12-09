@@ -110,3 +110,9 @@ export function aabbInFrustum(planes, min, max) {
   }
   return true;
 }
+
+// Where a point at offset (dx, dz) lies for a viewer with this yaw (yaw 0 looks down -Z, + turns left).
+export function directionLabel(dx, dz, yaw) {
+  const rel = Math.atan2(-dx, -dz) - yaw; const a = Math.atan2(Math.sin(rel), Math.cos(rel));
+  return Math.abs(a) < 0.6 ? 'ahead' : Math.abs(a) > 2.4 ? 'behind you' : a > 0 ? 'to the left' : 'to the right';
+}

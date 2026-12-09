@@ -26,7 +26,7 @@ npm run perf         # mesure par preset et par zone → docs/perf-results.json
 
 ### Tests unitaires (`tests/unit/core.test.mjs`)
 
-10 tests, **10 réussis** : maths (clamp, lerp, smoothstep, angleDiff, inversion de matrice), collisions (mur, marches basses franchissables et hautes bloquantes, cylindres), navigation (A* qui contourne un obstacle, portes bloquantes, `nearestWalkablePoint`), inventaire, sauvegardes (aller-retour, contrôle de version, données corrompues), réglages (valeurs par défaut, persistance, stockage corrompu), modèles procéduraux (sommets finis, indices valides).
+11 tests, **11 réussis** : maths (clamp, lerp, smoothstep, angleDiff, inversion de matrice, direction des sous-titres de bruitages), collisions (mur, marches basses franchissables et hautes bloquantes, cylindres), navigation (A* qui contourne un obstacle, portes bloquantes, `nearestWalkablePoint`), inventaire, sauvegardes (aller-retour, contrôle de version, données corrompues), réglages (valeurs par défaut, persistance, stockage corrompu), modèles procéduraux (sommets finis, indices valides).
 
 ### Tests navigateur (`tests/e2e/run.mjs`)
 

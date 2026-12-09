@@ -2,7 +2,7 @@
 // Run with: npm test   (node --test, no dependencies)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clamp, lerp, smoothstep, angleDiff, mat4, dist } from '../../src/core/math.js';
+import { clamp, lerp, smoothstep, angleDiff, mat4, dist, directionLabel } from '../../src/core/math.js';
 import { CollisionWorld } from '../../src/physics/collision.js';
 import { NavGrid } from '../../src/ai/navgrid.js';
 import { Inventory, serializeSave, parseSave, loadSettings, saveSettings, DEFAULT_SETTINGS, SETTINGS_KEY, SAVE_VERSION } from '../../src/game/state.js';
@@ -124,4 +124,15 @@ test('models: procedural props have finite vertices and in-range indices', async
     assert.ok(g.pos.every(Number.isFinite) && g.nrm.every(Number.isFinite), `${name}: non-finite vertex data`);
     assert.ok(g.idx.length % 3 === 0 && g.idx.every((i) => i >= 0 && i < n), `${name}: bad index`);
   }
+});
+
+test('math: directionLabel places sounds ahead, left, right and behind', () => {
+  // viewer at the origin looking down -Z (yaw 0); +X is to the right
+  assert.equal(directionLabel(0, -10, 0), 'ahead');
+  assert.equal(directionLabel(0, 10, 0), 'behind you');
+  assert.equal(directionLabel(-10, 0, 0), 'to the left');
+  assert.equal(directionLabel(10, 0, 0), 'to the right');
+  // turned 90° left (now looking down -X): -X is ahead, -Z is to the right
+  assert.equal(directionLabel(-10, 0, Math.PI / 2), 'ahead');
+  assert.equal(directionLabel(0, -10, Math.PI / 2), 'to the right');
 });

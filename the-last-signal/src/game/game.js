@@ -5,7 +5,7 @@ import { generateTextureLayersAsync } from '../render/textures.js';
 import { Renderer } from '../render/renderer.js';
 import { ITEM_MODELS } from '../world/props.js';
 import { T } from '../render/geometry.js';
-import { mat4, clamp, dist, damp, lerp, norm } from '../core/math.js';
+import { mat4, clamp, dist, damp, lerp, norm, directionLabel } from '../core/math.js';
 import { SPOTS, UG, inRect, COMPOUND, PLATEAU, HELIPAD, HOLES } from '../world/layout.js';
 import { UNDERGROUND_Y } from '../world/builder.js';
 import { Player } from '../player/player.js';
@@ -610,8 +610,7 @@ export class Game {
     this._capT = this._capT || {};
     if (this.time - (this._capT[what] ?? -99) < 8) return;
     this._capT[what] = this.time;
-    const rel = Math.atan2(-dx, -dz) - P.yaw; const a = Math.atan2(Math.sin(rel), Math.cos(rel)); // 0 = ahead, + = left
-    const where = Math.abs(a) < 0.6 ? 'ahead' : Math.abs(a) > 2.4 ? 'behind you' : a > 0 ? 'to the left' : 'to the right';
+    const where = directionLabel(dx, dz, P.yaw);
     this.ui.subtitle('', `[${what}${d < 12 ? ', close' : ''} — ${where}]`, 2.4);
   }
   _die() {

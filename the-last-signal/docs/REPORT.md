@@ -140,6 +140,7 @@ Passes successives de QA (captures, soak, lecture du code). Problèmes trouvés 
 | Rayures du métal en tirets blancs durs | seuil binaire sur le bruit | rayures légères à bords doux |
 | Nombre de morts perdu en quittant puis en reprenant la partie | compteur gardé seulement en mémoire | compteur réécrit dans la sauvegarde |
 | Réglage système « réduire les animations » ignoré | aucune lecture de `prefers-reduced-motion` | appliqué au premier lancement, tant que le joueur n'a rien choisi |
+| Lampes de secours du sous-sol en simples pavés lumineux | modèle réduit à une boîte émissive | boîtier métallique et grille de protection |
 | Hélicoptère en « boîte rouge » | modèle fait de boîtes | fuselage de révolution, verrière, poutre de queue effilée, patins, livrée et feux de navigation |
 
 ## 7. Fonctionnalités

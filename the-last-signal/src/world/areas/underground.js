@@ -22,6 +22,10 @@ function room(b, r, h, open = {}, opts = {}) {
 
 function emergencyLight(b, x, y, z, ry = 0) {
   b.group('ug').append(box(0.28, 0.12, 0.1, M.PLAIN | EMISSIVE, [1, 0.12, 0.05]), T([x, y, z], ry));
+  // housing frame and wire guard (symmetric, so it reads the same whichever wall it is on)
+  const dark = [0.16, 0.16, 0.17];
+  b.addGeo(box(0.36, 0.2, 0.06, M.METAL, dark), T([x, y, z], ry));
+  for (const d of [-0.058, 0.058]) for (const oy of [-0.035, 0.035]) b.addGeo(box(0.32, 0.014, 0.014, M.METAL, dark), T([x + Math.sin(ry) * d, y + oy, z + Math.cos(ry) * d], ry));
   b.light([x, y - 0.3, z], [1.0, 0.22, 0.12], 8, 0.85, 'ug', { flicker: 0.12 });
 }
 

@@ -75,6 +75,7 @@ class Game {
     this.heliLight = { pos: [0, 0, 0], color: [1, 0.95, 0.85], range: 34, intensity: 0, priority: 30 };
     this.buildMs = Math.round(performance.now() - t0);
     this.resetWorld(); this.applySettings();
+    this.input.onLockFail = () => { this.ui.veil(false); if (this.mode === 'play') this.ui.toast && this.ui.toast('Souris non capturée : maintenez le clic et glissez pour regarder.'); };
     this.input.onLockChange = (locked) => { if (!locked && this.mode === 'play' && !this.ui.modalOpen && !this.relocking) this.pause(); this.ui.veil(false); };
     addEventListener('keydown', (e) => { if (e.code === 'Escape' && (this.mode === 'pause') && this.ui.current === 'pause') { this.resume(); } });
     document.addEventListener('visibilitychange', () => { if (document.hidden && this.mode === 'play') this.pause(); });

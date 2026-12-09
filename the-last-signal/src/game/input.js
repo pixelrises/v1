@@ -14,9 +14,11 @@ export class Input {
     canvas.addEventListener('mousedown', () => { this.dragging = true; if (this.enabled && !this.locked && !this.noLock) this.lock(); });
     addEventListener('mouseup', () => (this.dragging = false));
     document.addEventListener('pointerlockchange', () => { this.locked = document.pointerLockElement === canvas; if (this.onLockChange) this.onLockChange(this.locked); });
-    document.addEventListener('pointerlockerror', () => { this.lockFailed = true; });
+    document.addEventListener('pointerlockerror', () => { this.lockDenied(); });
   }
-  lock() { if (this.noLock) return; try { const p = this.canvas.requestPointerLock(); if (p && p.catch) p.catch(() => { this.lockFailed = true; }); } catch (e) { this.lockFailed = true; } }
+  lock() { if (this.noLock) return; try { const p = this.canvas.requestPointerLock(); if (p && p.catch) p.catch(() => { this.lockDenied(); }); } catch (e) { this.lockDenied(); } }
+  // pointer lock refused (sandboxed frame, embedded viewer): fall back to click-and-drag look instead of blocking the game
+  lockDenied() { this.lockFailed = true; this.noLock = true; if (this.onLockFail) this.onLockFail(); }
   unlock() { if (document.pointerLockElement) document.exitPointerLock(); }
   pressed(code) { return this.hit.has(code); }
   held(code) { return this.down.has(code); }

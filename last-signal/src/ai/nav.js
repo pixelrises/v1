@@ -1,6 +1,7 @@
 // Grille de navigation 1,5 m à deux niveaux (surface / souterrain), construite par propagation depuis un point de départ
 // en testant le même moteur de collision que le joueur. A* avec portes verrouillées comme obstacles dynamiques.
 const inStairs = (x, z) => x > 21.4 && x < 36.6 && z > -38.2 && z < -33.8;
+const inShaft = (x, z) => x > 21.4 && x < 36.6 && z > -37.6 && z < -34.4;
 const CELL = 0.75, X0 = -106, Z0 = -126, NX = 312, NZ = 368, N = NX * NZ;
 class Heap {
   constructor() { this.a = []; }
@@ -17,7 +18,8 @@ export class NavGrid {
   inb(ix, iz) { return ix >= 0 && iz >= 0 && ix < NX && iz < NZ; }
   // test d'une position pour une entité de rayon .42 et haut 2 m ; renvoie la hauteur de sol ou null
   probe(x, z, y) {
-    const C = this.C, st = inStairs(x, z), up = st ? 1.3 : 0.62, g = C.ground(x, z, y, up, 0.1);
+    if (x > 21.9 && x < 36.3 && ((z > -34.5 && z < -33.9) || (z > -38.1 && z < -37.5))) return null; // dessus des murs du puits : pas un chemin
+    const C = this.C, st = inStairs(x, z), up = st ? 0.78 : 0.62, g = C.ground(x, z, y, up, 0.1);
     if (g < -1e8 || g > y + up + 0.04 || g < y - (st ? 1.5 : 0.8)) return null;
     if (C.blocked(x, z, 0.34, g + 0.62, g + 1.95)) return null;
     return g;
@@ -69,7 +71,7 @@ export class NavGrid {
       const L = k >= N ? 1 : 0, r = k - L * N, iz = (r / NX) | 0, ix = r - iz * NX, y = this.Y[k], c0 = cost.get(k);
       for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) {
         if (!dx && !dz) continue; const nx = ix + dx, nz = iz + dz; if (!this.inb(nx, nz)) continue;
-        let nk = -1; for (let nL = 0; nL < 2; nL++) { const kk = this.idx(nx, nz, nL); if (this.walk[kk] && Math.abs(this.Y[kk] - y) <= (inStairs(...this.center(nx, nz)) || inStairs(...this.center(ix, iz)) ? 1.4 : 0.7)) { nk = kk; break; } }
+        let nk = -1; for (let nL = 0; nL < 2; nL++) { const kk = this.idx(nx, nz, nL); if (this.walk[kk] && Math.abs(this.Y[kk] - y) <= (inShaft(...this.center(nx, nz)) && inShaft(...this.center(ix, iz)) ? 1.4 : 0.7)) { nk = kk; break; } }
         if (nk < 0 || !this.passable(nk)) continue;
         if (dx && dz) { // diagonale : les deux voisins orthogonaux doivent être praticables
           const a = this.walk[this.idx(nx, iz, L)] || this.walk[this.idx(nx, iz, 1 - L)], b = this.walk[this.idx(ix, nz, L)] || this.walk[this.idx(ix, nz, 1 - L)]; if (!a || !b) continue;

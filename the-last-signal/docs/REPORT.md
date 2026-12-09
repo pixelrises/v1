@@ -32,27 +32,27 @@ npm run perf         # mesure par preset et par zone → docs/perf-results.json
 
 18 scénarios dans un vrai Chromium. Les messages `console.error` et les `pageerror` sont collectés sur toute la session ; le dernier scénario échoue s'il y en a un seul. Un scénario en échec laisse une capture `FAIL_*.png`.
 
-**18/18 réussis** (exécution du 2026-12-09, page prête en 1399 ms).
+**18/18 réussis** (dernière exécution complète du 2026-12-09, après toutes les corrections de ce rapport ; page prête en 1449 ms).
 
 | Scénario | Résultat | Durée |
 |---|---|---|
-| startup: loads without errors and shows the main menu | réussi | 7.7 s |
-| menus: settings, how-to-play and persistence | réussi | 57.6 s |
-| new game: HUD, objective and intro radio | réussi | 18.4 s |
-| movement: walk, sprint (stamina), crouch with real key events | réussi | 28.9 s |
-| collisions: walls stop the player; crouching passes under the fallen tree | réussi | 20.5 s |
-| interaction: aim at the truck, take the flashlight (real E key), read and close the note | réussi | 22.8 s |
-| inventory & resources: pickups, bandage heals, battery swap, bottle throw | réussi | 15.6 s |
-| pause: Escape pauses and Resume returns to play | réussi | 21.5 s |
-| scripted sighting on the road | réussi | 17.0 s |
-| progression: compound entry, power, keypad, console | réussi | 99.5 s |
-| progression: keys, keycard, relay breakers (wrong order alarms), mast dial | réussi | 56.3 s |
-| progression: transmission, evacuation, beacon, survival, victory | réussi | 33.6 s |
-| AI: hears noise, investigates, chases on sight, loses the player, searches | réussi | 40.8 s |
-| AI: lockers hide an unseen player | réussi | 15.4 s |
-| defeat: the creature kills the player; retry restores the checkpoint | réussi | 18.7 s |
-| save & continue across a page reload | réussi | 31.3 s |
-| AI soak: 180 s of simulated play — no NaN, no fall-through, no long stalls, varied states | réussi | 1.7 s |
+| startup: loads without errors and shows the main menu | réussi | 7.9 s |
+| menus: settings, how-to-play and persistence | réussi | 59.4 s |
+| new game: HUD, objective and intro radio | réussi | 19.9 s |
+| movement: walk, sprint (stamina), crouch with real key events | réussi | 24.8 s |
+| collisions: walls stop the player; crouching passes under the fallen tree | réussi | 26.6 s |
+| interaction: aim at the truck, take the flashlight (real E key), read and close the note | réussi | 21.5 s |
+| inventory & resources: pickups, bandage heals, battery swap, bottle throw | réussi | 16.1 s |
+| pause: Escape pauses and Resume returns to play | réussi | 20.3 s |
+| scripted sighting on the road | réussi | 16.3 s |
+| progression: compound entry, power, keypad, console | réussi | 121.2 s |
+| progression: keys, keycard, relay breakers (wrong order alarms), mast dial | réussi | 37.7 s |
+| progression: transmission, evacuation, beacon, survival, victory | réussi | 35.4 s |
+| AI: hears noise, investigates, chases on sight, loses the player, searches | réussi | 46.6 s |
+| AI: lockers hide an unseen player | réussi | 13.6 s |
+| defeat: the creature kills the player; retry restores the checkpoint | réussi | 15.4 s |
+| save & continue across a page reload | réussi | 30.5 s |
+| AI soak: 180 s of simulated play — no NaN, no fall-through, no long stalls, varied states | réussi | 1.9 s |
 | no console errors during the whole session | réussi | 0.0 s |
 
 Le soak dure 1,7 s réelles parce qu'il simule 180 s de jeu en pas fixes, sans attendre le rendu. Les résultats bruts sont dans `docs/e2e-results.json`.

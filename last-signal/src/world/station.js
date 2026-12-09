@@ -141,8 +141,8 @@ export function buildStation(ctx) {
   sign(ctx, 'amp_cab', 4.3, 1.5, -56.28, 0.6, 0.3, 0);
   ctx.interact.push({ id: 'note_terminal', type: 'note', note: 'terminal_logs', x: -9.0, y: 1.0, z: -59.4, r: 0.01, hidden: true });
   // grands écrans muraux de la salle de contrôle (dyn, power)
-  ctx.screens.push({ id: 'wall1', label: null, x: -12, y: 1.9, z: -61.85, w: 1.6, h: 0.9, ry: 0, group: 'power', tint: [0.3, 0.7, 0.9] });
-  ctx.screens.push({ id: 'wall2', label: null, x: -4.8, y: 1.9, z: -61.85, w: 1.2, h: 0.8, ry: 0, group: 'power', tint: [0.7, 0.9, 0.5] });
+  ctx.screens.push({ id: 'wall1', label: 'wall_mon1', x: -12, y: 1.9, z: -61.85, w: 1.6, h: 0.9, ry: 0, group: 'power', tint: [0.3, 0.7, 0.9] });
+  ctx.screens.push({ id: 'wall2', label: 'wall_mon2', x: -4.8, y: 1.9, z: -61.85, w: 1.2, h: 0.8, ry: 0, group: 'power', tint: [0.7, 0.9, 0.5] });
 
   // --- atelier (garage) ---
   const G = P.garage; ctx.garage = G;

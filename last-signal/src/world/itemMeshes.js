@@ -1,6 +1,8 @@
 // Petits modèles procéduraux des objets ramassables / dynamiques (un maillage par type).
 import { MeshBuilder, MAT, rgb } from '../render/builder.js';
-const one = (fn) => { const B = new MeshBuilder(0); B.use(0, 0); fn(B); return B.finalize()[0]; };
+export const one = (fn) => { const B = new MeshBuilder(0); B.use(0, 0); fn(B); return B.finalize()[0]; };
+// Écran texturé (quad unitaire) : texte du label, légèrement sur-éclairé pour l'émission.
+export const buildScreenMesh = (uv) => one((B) => B.label(0, 0, 0.012, 1, 1, uv, [1.3, 1.3, 1.3]));
 export function buildItemMeshes() {
   const m = {};
   m.battery = one((B) => { B.cyl(0, 0, 0, 0.045, 0.045, 0.16, 8, rgb(0x2a6a3a), MAT.METAL, { capTop: true, capBot: true }); B.cyl(0, 0.16, 0, 0.022, 0.022, 0.02, 6, rgb(0xb0b0a8), MAT.METAL, { capTop: true }); B.cyl(0, 0.06, 0, 0.047, 0.047, 0.05, 8, rgb(0xd8c030), MAT.STONE); });

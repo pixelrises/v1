@@ -33,7 +33,7 @@ Aucun asset externe : géométrie, textures (bruit procédural + atlas d'étique
 
 ## Passe d'auto-critique et de polish
 - Corrigé : l'écran de défaite, le menu pause et le message de reprise affichaient l'identifiant interne du point de contrôle (« Reprendre : boltCut ») → noms français (« Portail ouvert », « Sous-sol technique », …) ; espacement du texte/boutons de la carte de défaite ; commande de test unitaire (`node --test tests/unit/sim.test.mjs`).
-- Constaté, non corrigé : les post-its du bâtiment technique sont des surfaces sans texte ; mobile/tactile non géré.
+- Corrigé : les écrans muraux de la salle de contrôle affichent désormais du texte (labels dynamiques) ; constaté, non corrigé : mobile/tactile non géré.
 - Re-vérifié après modifications : unitaires 11/11, e2e 33/33.
 - Deuxième passe : créature (peau plus sombre et granuleuse, veinage fin, reflets réduits, membres et torse ~25 % plus épais) ; canopée (pins à 7 étages irrégulières + sous-étages d'ombre, couleur dégradée par étage, texture d'aiguilles dans le shader). Vérifié par captures (`screenshots/p_*.png`), unitaires 11/11, e2e 33/33. Les reflets et le grain restent évalués en rendu logiciel uniquement.
 

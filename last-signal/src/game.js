@@ -4,6 +4,8 @@ import { buildSky } from './render/sky.js';
 import { paintAtlas } from './render/atlasPainter.js';
 import { buildCreatureMeshes, poseCreature } from './render/creatureModel.js';
 import { buildHeli } from './world/heli.js';
+import { labelUV } from './data/labels.js';
+import { buildScreenMesh } from './world/itemMeshes.js';
 import { buildLevel } from './world/level.js';
 import { Sim } from './gameplay/sim.js';
 import { SaveStore } from './save/save.js';
@@ -63,6 +65,7 @@ export class Game {
   // ---------- états ----------
   toMenu(first) { this.state = 'menu'; this.sim.mode = 'menu'; this.panelOpen = false; this.input.enabled = false; this.input.unlock(); this.ui.show('menu'); this.ui.refreshMenu(); if (this.audio.ready) this.audio.suspend(); this.menuT = 0; void first; }
   startAudio() { this.audio.start(); this.audio.resume(); }
+  screenMesh(id) { const c = this.screenCache || (this.screenCache = {}); if (c[id] === undefined) { try { c[id] = this.renderer.mesh(buildScreenMesh(labelUV(id))); } catch { c[id] = null; } } return c[id]; }
   newGame() { this.startAudio(); this.store.clear(); this.sim.startNew(); this.enterPlay(); this.ui.say('Derrière vous, le fourgon vide. KESTREL-9 est plus loin, vers le nord.', 6); }
   continueGame() { this.startAudio(); if (!this.sim.loadSaved()) return this.newGame(); this.enterPlay(); this.ui.say('Partie reprise : ' + this.sim.checkpointName, 3); }
   retry() { this.startAudio(); if (this.store.has()) this.sim.loadSaved(); else this.sim.startNew(); this.fade = 1; this.enterPlay(); }
@@ -165,7 +168,7 @@ export class Game {
       const mk = LAMP_MESH[l.kind]; if (mk && this.items[mk]) { const m = this.M(); M4.trs(m, l.x, l.y, l.z, 0, l.yaw || 0, 0, l.kind === 'bulb' ? 0.7 : 1, l.kind === 'bulb' ? 0.7 : 1, l.kind === 'bulb' ? 0.7 : 1); dyn.push({ mesh: this.items[mk], model: m, radius: 1.5, emit: fk, tint: l.kind === 'greenlamp' ? [0.1, 1, 0.3] : l.kind === 'redlamp' ? [1, 0.25, 0.15] : l.color.map((v) => 0.4 + v * 0.6), shadow: false, cull: false }); }
       const dd = Math.hypot(l.x - cx, l.z - cz, l.y - cy); if (dd < l.rad + 10) lampCand.push({ dd, x: l.x, y: l.y - 0.1, z: l.z, rad: l.rad, r: l.color[0] * l.intensity * fk, g: l.color[1] * l.intensity * fk, b: l.color[2] * l.intensity * fk });
     }
-    for (const sc of this.level.ctx.screens) { if (!sim.groupOn(sc.group) || !near(sc.x, sc.z, 40)) continue; const m = this.M(); M4.trs(m, sc.x, sc.y, sc.z, sc.tilt || 0, sc.ry || 0, 0, sc.w, sc.h, 1); const tn = sc.tint || [0.5, 0.9, 0.7]; dyn.push({ mesh: this.items.screen, model: m, radius: 2, emit: 1, tint: tn, shadow: false }); lampCand.push({ dd: Math.hypot(sc.x - cx, sc.z - cz), x: sc.x, y: sc.y, z: sc.z + 0.3, rad: 3.5, r: tn[0] * 0.25, g: tn[1] * 0.25, b: tn[2] * 0.25 }); }
+    for (const sc of this.level.ctx.screens) { if (!sim.groupOn(sc.group) || !near(sc.x, sc.z, 40)) continue; const m = this.M(); M4.trs(m, sc.x, sc.y, sc.z, sc.tilt || 0, sc.ry || 0, 0, sc.w, sc.h, 1); const tn = sc.tint || [0.5, 0.9, 0.7]; const sm = sc.label ? this.screenMesh(sc.label) : null; dyn.push(sm ? { mesh: sm, model: m, radius: 2, emit: 1, shadow: false } : { mesh: this.items.screen, model: m, radius: 2, emit: 1, tint: tn, shadow: false }); lampCand.push({ dd: Math.hypot(sc.x - cx, sc.z - cz), x: sc.x, y: sc.y, z: sc.z + 0.3, rad: 3.5, r: tn[0] * 0.25, g: tn[1] * 0.25, b: tn[2] * 0.25 }); }
     for (const fr of sim.flares) { const m = this.M(); const live = fr.t < fr.life, fk = live ? 0.85 + 0.15 * Math.sin(t * 40 + fr.x) : Math.max(0, 1 - (fr.t - fr.life) / 2); M4.trs(m, fr.x, fr.y, fr.z, 0, 0, 1.45); dyn.push({ mesh: this.items.flareLit, model: m, radius: 1, emit: 0.9 * fk, shadow: false }); lampCand.push({ dd: Math.hypot(fr.x - cx, fr.z - cz), x: fr.x, y: fr.y + 0.4, z: fr.z, rad: 16, r: 1.6 * fk, g: 0.34 * fk, b: 0.16 * fk }); }
     lampCand.sort((a, b) => a.dd - b.dd); for (let i = 0; i < Math.min(8, lampCand.length); i++) lights.push(lampCand[i]);
     // créature

@@ -3,30 +3,30 @@
   "viewport": "1280x720",
   "perf": {
     "low": {
-      "avgFps": 5.2,
-      "p95ms": 316.7,
-      "worstMs": 383.3,
-      "cpuMs": 1.1,
+      "avgFps": 4.7,
+      "p95ms": 433.3,
+      "worstMs": 783.2,
+      "cpuMs": 1.2,
       "draws": 52,
       "tris": 145848,
       "scale": 0.55
     },
     "medium": {
-      "avgFps": 3.8,
-      "p95ms": 516.7,
-      "worstMs": 716.6,
-      "cpuMs": 0.7,
-      "draws": 51,
-      "tris": 139070,
+      "avgFps": 4.6,
+      "p95ms": 316.7,
+      "worstMs": 366.6,
+      "cpuMs": 1,
+      "draws": 52,
+      "tris": 137450,
       "scale": 0.75
     },
     "high": {
-      "avgFps": 3.1,
-      "p95ms": 466.6,
-      "worstMs": 600,
-      "cpuMs": 0.7,
-      "draws": 51,
-      "tris": 132163,
+      "avgFps": 4.2,
+      "p95ms": 333.3,
+      "worstMs": 350,
+      "cpuMs": 0.9,
+      "draws": 52,
+      "tris": 141349,
       "scale": 1
     }
   }

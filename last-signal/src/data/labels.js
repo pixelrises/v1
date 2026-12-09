@@ -20,6 +20,8 @@ export const LABEL_DEFS = [
   { id: 'resonance', span: 2, style: 'red', lines: ['CHAMBRE DE RÉSONANCE', 'NE PAS ENTRER SEULS'] },
   { id: 'amp_cab', span: 1, style: 'plate', lines: ['AMPLIFICATEUR TX', 'FUSIBLE : ABSENT'] },
   { id: 'term_screen', span: 1, style: 'dark', lines: ['KESTREL-9 // TERMINAL', '> ÉMETTEUR : HORS LIGNE', '> AMP : FUSIBLE GRILLÉ', '> SPARE : VAULT B'] },
+  { id: 'wall_mon1', span: 2, style: 'dark', lines: ['RÉSEAU BORÉAL // SUPERVISION', '> LIAISON SAT : PERDUE (J-6)', '> RELAIS 2 : ÉCOUTE ACTIVE', '> ÉNERGIE : GROUPE REQUIS'] },
+  { id: 'wall_mon2', span: 1, style: 'dark', lines: ['SONDE 3', '> BRUIT : ANORMAL', '> ÉCHO : +1 s'] },
   { id: 'tuner_screen', span: 1, style: 'dark', lines: ['TX // ACCORD', '> FRÉQ : ----', '> SIGNAL : FAIBLE'] },
   { id: 'lz_sign', span: 2, style: 'warn', lines: ['ZONE D\'ÉVACUATION', 'HÉLISURFACE KESTREL-9', 'Balise manuelle'] },
   { id: 'beacon', span: 1, style: 'plate', lines: ['BALISE', 'D\'EXTRACTION', 'ACTIVER'] },

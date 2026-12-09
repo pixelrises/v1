@@ -230,5 +230,5 @@ export function buildStation(ctx) {
   // lignes de câbles aériens + poteaux (tour → bâtiment, bâtiment → abri groupe)
   const pa = pole(ctx, 10, -66, 7.5, 0), pb = pole(ctx, 20, -48, 7.5, 0), pc = pole(ctx, 24, -26, 7.5, 0);
   for (const dy of [0, 0.25]) { cable(ctx, [10, pa + dy, -66], [20, pb + dy, -48], 0.8, 0.02); cable(ctx, [20, pb + dy, -48], [24, pc + dy, -26], 0.9, 0.02); }
-  ctx.interact.push({ id: 'note_rules', type: 'inspect', text: 'Quelqu\'un a gravé dans la porte : « Ça apprend. » — et en dessous, plus récent : « Ne courez pas. »', x: -3.4, y: 1.2, z: -43.5, r: 0.001, hidden: true });
+  ctx.interact.push({ id: 'door_scratch', type: 'inspect', text: 'Quelqu\'un a gravé dans la porte : « Ça apprend. » — et en dessous, plus récent : « Ne courez pas. »', x: -3.4, y: 1.2, z: -43.5, r: 0.001, hidden: true });
 }

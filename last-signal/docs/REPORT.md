@@ -36,3 +36,12 @@ Aucun asset externe : géométrie, textures (bruit procédural + atlas d'étique
 - Constaté, non corrigé : les post-its du bâtiment technique sont des surfaces sans texte ; mobile/tactile non géré.
 - Re-vérifié après modifications : unitaires 11/11, e2e 33/33.
 - Deuxième passe : créature (peau plus sombre et granuleuse, veinage fin, reflets réduits, membres et torse ~25 % plus épais) ; canopée (pins à 7 étages irrégulières + sous-étages d'ombre, couleur dégradée par étage, texture d'aiguilles dans le shader). Vérifié par captures (`screenshots/p_*.png`), unitaires 11/11, e2e 33/33. Les reflets et le grain restent évalués en rendu logiciel uniquement.
+
+## Session de peaufinage n°2 (correctifs et vérifications)
+
+- **Bug moteur majeur corrigé** : `M4.mul(o, a, b)` n'était pas sûr quand `o` était aussi `a` ou `b` (alias). `MeshBuilder.push` s'en servait : la transformation cumulée était corrompue, ce qui décalait/miroitait le fourgon et plaçait certains arbres hors de leurs colliders. Désormais alias-safe (matrice temporaire).
+- Spawn orienté vers la route (yaw 0), fourgon détaillé (matériau PAINT), crête adoucie.
+- IA : cachette = pari (la créature qui vous a vu entrer fouille la cachette et vous en éjecte), rayon de perception ajusté, anti-blocage, navigation escaliers/trappe corrigée (le bot physique termine la boucle complète).
+- Identifiant d'interaction dupliqué `note_rules` (poste forestier / porte du bâtiment) renommé ; la cachette dupliquée n'était pas atteignable mais faussait les index.
+- Vérifications : test audio hors-écran (18 sons nommés, aucune exception, aucun NaN, crête 0,51 avant sortie), tests unitaires 12/12, e2e navigateur 33/33 (captures `screenshots/`), erreurs console : aucune.
+- Limites inchangées : mesures FPS faites sous SwiftShader (logiciel), pas de gamepad/tactile, intérieurs volontairement très sombres (lampe indispensable).

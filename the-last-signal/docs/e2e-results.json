@@ -1,91 +1,96 @@
 {
-  "date": "2026-12-09T20:20:42.435Z",
-  "loadMs": 1449,
+  "date": "2026-12-09T20:32:15.092Z",
+  "loadMs": 1418,
   "results": [
     {
       "name": "startup: loads without errors and shows the main menu",
       "ok": true,
-      "ms": 7911
+      "ms": 7762
     },
     {
       "name": "menus: settings, how-to-play and persistence",
       "ok": true,
-      "ms": 59403
+      "ms": 50213
     },
     {
       "name": "new game: HUD, objective and intro radio",
       "ok": true,
-      "ms": 19902
+      "ms": 14369
     },
     {
       "name": "movement: walk, sprint (stamina), crouch with real key events",
       "ok": true,
-      "ms": 24766
+      "ms": 20448
     },
     {
       "name": "collisions: walls stop the player; crouching passes under the fallen tree",
       "ok": true,
-      "ms": 26618
+      "ms": 24475
     },
     {
       "name": "interaction: aim at the truck, take the flashlight (real E key), read and close the note",
       "ok": true,
-      "ms": 21547
+      "ms": 24220
     },
     {
       "name": "inventory & resources: pickups, bandage heals, battery swap, bottle throw",
       "ok": true,
-      "ms": 16058
+      "ms": 17836
     },
     {
       "name": "pause: Escape pauses and Resume returns to play",
       "ok": true,
-      "ms": 20260
+      "ms": 21224
     },
     {
       "name": "scripted sighting on the road",
       "ok": true,
-      "ms": 16255
+      "ms": 15880
     },
     {
       "name": "progression: compound entry, power, keypad, console",
       "ok": true,
-      "ms": 121182
+      "ms": 105991
     },
     {
       "name": "progression: keys, keycard, relay breakers (wrong order alarms), mast dial",
       "ok": true,
-      "ms": 37732
+      "ms": 38238
     },
     {
       "name": "progression: transmission, evacuation, beacon, survival, victory",
       "ok": true,
-      "ms": 35361
+      "ms": 33727
     },
     {
       "name": "AI: hears noise, investigates, chases on sight, loses the player, searches",
       "ok": true,
-      "ms": 46647
+      "ms": 45192
     },
     {
       "name": "AI: lockers hide an unseen player",
       "ok": true,
-      "ms": 13550
+      "ms": 12512
+    },
+    {
+      "name": "accessibility: creature sounds are captioned with a direction",
+      "ok": true,
+      "ms": 877
     },
     {
       "name": "defeat: the creature kills the player; retry restores the checkpoint",
       "ok": true,
-      "ms": 15408
+      "ms": 16590
     },
     {
       "name": "save & continue across a page reload",
       "ok": true,
-      "ms": 30518
+      "ms": 35899
     },
     {
       "name": "AI soak: 180 s of simulated play — no NaN, no fall-through, no long stalls, varied states",
       "ok": true,
-      "ms": 1864
+      "ms": 2455
     },
     {
       "name": "no console errors during the whole session",

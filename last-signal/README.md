@@ -22,7 +22,7 @@ Ressources limitées : piles (4 max), trousses (2), fusées (3). Pas de régén�
 
 ## Tests
 ```bash
-node --test tests/unit            # 11 tests unitaires (Node, sans DOM)
+node --test tests/unit/sim.test.mjs            # 11 tests unitaires (Node, sans DOM)
 npx http-server -p 8765 -c-1 -s . &   # puis :
 NODE_PATH=$(npm root -g) node tests/e2e/run.cjs   # e2e Chromium réel (Playwright requis, non inclus)
 ```

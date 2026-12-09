@@ -14,7 +14,10 @@ const MSG = {
   bolt: 'Un cadenas épais ferme le portail. Il faut une cisaille.', power: 'Hors tension. Le voyant rouge clignote.', duct: 'Verrouillé. Le mécanisme se commande de l\'autre côté.', breaker: 'La porte blindée est verrouillée. Elle dépend d\'un disjoncteur.',
 };
 
+const CP_NAMES = { 'Départ': 'Départ', boltCut: 'Portail ouvert', genOn: 'Groupe électrogène en marche', keypadOpen: 'Bâtiment technique déverrouillé', underground: 'Sous-sol technique', breakerSolved: 'Chambre forte ouverte', fuseTaken: 'Fusible récupéré', ampInstalled: 'Amplificateur réparé', tuned: 'Récepteur calé', transmitted: 'Signal émis', reachedLZ: 'Zone d\'évacuation', beaconOn: 'Balise allumée' };
+
 export class Sim {
+  get checkpointName() { return CP_NAMES[this.checkpointLabel] || this.checkpointLabel; }
   constructor(opts = {}) {
     this.level = opts.level || buildLevel(opts); this.seed = opts.seed ?? 7; this.rnd = rng(this.seed); this.events = []; this.onEvent = null; this.store = opts.store || null;
     this.nav = new NavGrid(this.level.C); this.doors = this.level.ctx.doors; this.doorById = new Map(this.doors.map((d) => [d.id, d])); this.hides = new Map(this.level.ctx.hides.map((h) => [h.id, h]));

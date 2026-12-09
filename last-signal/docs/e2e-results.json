@@ -37,12 +37,12 @@
   {
     "n": "déplacement clavier (W)",
     "ok": true,
-    "d": "Δ=4.87 m"
+    "d": "Δ=2.88 m"
   },
   {
     "n": "sprint draine l'endurance",
     "ok": true,
-    "d": "78"
+    "d": "83"
   },
   {
     "n": "lampe F",
@@ -82,7 +82,7 @@
   {
     "n": "collision : portail fermé",
     "ok": true,
-    "d": "z=-13.00"
+    "d": "z=-12.71"
   },
   {
     "n": "cible d'interaction détectée",

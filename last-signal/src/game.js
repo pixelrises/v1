@@ -64,10 +64,10 @@ export class Game {
   toMenu(first) { this.state = 'menu'; this.sim.mode = 'menu'; this.panelOpen = false; this.input.enabled = false; this.input.unlock(); this.ui.show('menu'); this.ui.refreshMenu(); if (this.audio.ready) this.audio.suspend(); this.menuT = 0; void first; }
   startAudio() { this.audio.start(); this.audio.resume(); }
   newGame() { this.startAudio(); this.store.clear(); this.sim.startNew(); this.enterPlay(); this.ui.say('Un fourgon vide au bord de la route. KESTREL-9 est plus loin, vers le nord.', 6); }
-  continueGame() { this.startAudio(); if (!this.sim.loadSaved()) return this.newGame(); this.enterPlay(); this.ui.say('Partie reprise : ' + this.sim.checkpointLabel, 3); }
+  continueGame() { this.startAudio(); if (!this.sim.loadSaved()) return this.newGame(); this.enterPlay(); this.ui.say('Partie reprise : ' + this.sim.checkpointName, 3); }
   retry() { this.startAudio(); if (this.store.has()) this.sim.loadSaved(); else this.sim.startNew(); this.fade = 1; this.enterPlay(); }
   enterPlay() { this.state = 'play'; this.input.reset(); this.input.enabled = true; this.view = { yaw: this.sim.player.yaw, pitch: this.sim.player.pitch, eye: this.sim.player.eye }; this.ui.showHud(); this.ui._itemSig = ''; this.ui.lastZone = ''; this.input.lock(); this.audio.resume(); this.sim.drain(); this.panelOpen = false; this.dmg = 0; }
-  pause() { if (this.state !== 'play') return; this.state = 'paused'; this.input.enabled = false; this.input.unlock(); this.audio.suspend(); this.ui.pauseInfo.textContent = `Point de contrôle : ${this.sim.checkpointLabel} · ${Math.floor(this.sim.playTime / 60)} min de jeu`; this.ui.show('pause'); this.ui.hud.classList.remove('hidden'); }
+  pause() { if (this.state !== 'play') return; this.state = 'paused'; this.input.enabled = false; this.input.unlock(); this.audio.suspend(); this.ui.pauseInfo.textContent = `Point de contrôle : ${this.sim.checkpointName} · ${Math.floor(this.sim.playTime / 60)} min de jeu`; this.ui.show('pause'); this.ui.hud.classList.remove('hidden'); }
   resume() { if (this.state !== 'paused') return; this.ui.showHud(); this.state = 'play'; this.input.reset(); this.input.enabled = true; this.input.lock(); this.audio.resume(); }
   openPanel(kind, data, fromInv = false) {
     if (this.state !== 'play' && this.state !== 'paused' && !(this.state === 'panel')) return; const wasPaused = this.state === 'paused';
@@ -119,7 +119,7 @@ export class Game {
       }
     }
   }
-  onDefeat(ev) { this.state = 'defeat'; this.input.enabled = false; this.input.unlock(); this.closePanelSilent(); this.fade = 0; this.defT = 0; this.ui.defeatText.textContent = ev.cause === 'creature' ? 'L\'Écouteur n\'a pas besoin d\'yeux. Il vous a entendu respirer.' : 'Vous n\'avez pas survécu.'; this.ui.btnRetry.textContent = this.store.has() ? `Reprendre : ${this.sim.checkpointLabel}` : 'Recommencer'; setTimeout(() => { if (this.state === 'defeat') this.ui.show('defeat'); }, 1800); }
+  onDefeat(ev) { this.state = 'defeat'; this.input.enabled = false; this.input.unlock(); this.closePanelSilent(); this.fade = 0; this.defT = 0; this.ui.defeatText.textContent = ev.cause === 'creature' ? 'L\'Écouteur n\'a pas besoin d\'yeux. Il vous a entendu respirer.' : 'Vous n\'avez pas survécu.'; this.ui.btnRetry.textContent = this.store.has() ? `Reprendre : ${this.sim.checkpointName}` : 'Recommencer'; setTimeout(() => { if (this.state === 'defeat') this.ui.show('defeat'); }, 1800); }
   closePanelSilent() { this.ui.closePanel(); this.panelOpen = false; this.fromInv = false; }
   onVictory() { this.state = 'victory'; this.input.enabled = false; this.input.unlock(); this.closePanelSilent(); const s = this.sim; this.ui.victoryStats.replaceChildren(...[['Durée', `${Math.floor(s.playTime / 60)} min ${String(Math.floor(s.playTime % 60)).padStart(2, '0')} s`], ['Documents lus', `${s.notes.size} / 13`], ['Morts', String(s.deaths)], ['Fusées utilisées', String(s.stats.flaresUsed)], ['Cachettes', String(s.stats.hides)]].flatMap(([a, b]) => { const x = document.createElement('span'), y = document.createElement('b'); x.textContent = a; y.textContent = b; return [x, y]; })); setTimeout(() => { if (this.state === 'victory') this.ui.show('victory'); }, 2500); this.store.clear(); }
   defeatCam(dt) {

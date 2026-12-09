@@ -8,7 +8,7 @@ Fait : monde (forêt, route, station, bâtiment technique, sous-sol, zone d'éva
 Non fait / limites connues : pas de contrôles tactiles ni manette (clavier + souris) ; pas de traduction (français seulement) ; textures et sons procéduraux, donc plus abstraits que des assets réalisés ; une seule créature ; pas de mode difficulté ; foliage plat (billboards/plans) ; pas de profilage GPU réel.
 
 ## Tests exécutés
-- `node --test tests/unit` : **11/11** (terrain déterministe, puzzles, inventaire, collision portail, endurance, lampe/pile/soin, bruit, IA réactive et non omnisciente, défaite/rejeu, sauvegarde, boucle complète portail→hélico→victoire).
+- `node --test tests/unit/sim.test.mjs` : **11/11** (terrain déterministe, puzzles, inventaire, collision portail, endurance, lampe/pile/soin, bruit, IA réactive et non omnisciente, défaite/rejeu, sauvegarde, boucle complète portail→hélico→victoire).
 - `node tests/e2e/run.cjs` (Chromium + Playwright réels, 1280×720) : **33/33** — démarrage, menus, instructions, réglages persistés, déplacement clavier, sprint, lampe, inventaire, utilisation de soin, pause (simulation gelée), collision du portail, ciblage + ramassage par `E`, checkpoint, retour menu, Continuer (progression restaurée), défaite, reprise, victoire, Rejouer, 4 viewports sans débordement (1920×1080, 820×1180, 390×844, 320×640), aucune erreur console. Détails : `docs/e2e-results.json`. Captures inspectées : `screenshots/e2e_*.png`, `t_*.png`.
 
 ## Performance mesurée (honnêtement)
@@ -26,7 +26,12 @@ Mesures faites uniquement en **Chromium headless avec SwiftShader (rendu logicie
 GPU réel, mobile/tactile, Firefox/Safari, casque audio/spatialisation à l'oreille (l'audio n'est vérifié que par absence d'erreur), parties longues > 25 min, ressenti de difficulté de l'IA par un joueur humain.
 
 ## Commandes exécutées
-`npx http-server -p 8765 -c-1 -s .` · `node --test tests/unit` · `NODE_PATH=$(npm root -g) node tests/e2e/run.cjs` · `node tools/tour.cjs scenes.json` (visites guidées pour captures).
+`npx http-server -p 8765 -c-1 -s .` · `node --test tests/unit/sim.test.mjs` · `NODE_PATH=$(npm root -g) node tests/e2e/run.cjs` · `node tools/tour.cjs scenes.json` (visites guidées pour captures).
 
 ## Assets utilisés
 Aucun asset externe : géométrie, textures (bruit procédural + atlas d'étiquettes dessiné en canvas 2D), sons (WebAudio) générés au démarrage. Polices : piles système.
+
+## Passe d'auto-critique et de polish
+- Corrigé : l'écran de défaite, le menu pause et le message de reprise affichaient l'identifiant interne du point de contrôle (« Reprendre : boltCut ») → noms français (« Portail ouvert », « Sous-sol technique », …) ; espacement du texte/boutons de la carte de défaite ; commande de test unitaire (`node --test tests/unit/sim.test.mjs`).
+- Constaté, non corrigé : la canopée et le ciel sont mouchetés/peu définis en SwiftShader ; les post-its du bâtiment technique sont des surfaces sans texte ; la créature est pâle et fine (lisible, mais peu menaçante en plein éclairage) ; mobile/tactile non géré. 
+- Re-vérifié après modifications : unitaires 11/11, e2e 33/33.

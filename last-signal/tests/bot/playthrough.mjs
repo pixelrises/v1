@@ -4,7 +4,7 @@
 import { Sim } from '../../src/gameplay/sim.js';
 import { P as LM } from '../../src/world/zones.js';
 const withCreature = process.argv.includes('--creature');
-const s = new Sim({ seed: 7 }); s.startNew(); if (!withCreature) s.creature.update = () => {};
+const s = new Sim({ seed: +(process.argv.find((a) => a.startsWith('--seed='))?.slice(7) ?? 7) }); s.startNew(); if (!withCreature) s.creature.update = () => {};
 const p = s.player; let log = [];
 const it = (id) => s.interacts.find((i) => i.id === id), pk = (id) => s.pickups.find((x) => x.id === id);
 function walk(gx, gy, gz, tag, maxS = 240, R = 1.4) {

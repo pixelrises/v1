@@ -63,7 +63,7 @@ export class Game {
   // ---------- états ----------
   toMenu(first) { this.state = 'menu'; this.sim.mode = 'menu'; this.panelOpen = false; this.input.enabled = false; this.input.unlock(); this.ui.show('menu'); this.ui.refreshMenu(); if (this.audio.ready) this.audio.suspend(); this.menuT = 0; void first; }
   startAudio() { this.audio.start(); this.audio.resume(); }
-  newGame() { this.startAudio(); this.store.clear(); this.sim.startNew(); this.enterPlay(); this.ui.say('Un fourgon vide au bord de la route. KESTREL-9 est plus loin, vers le nord.', 6); }
+  newGame() { this.startAudio(); this.store.clear(); this.sim.startNew(); this.enterPlay(); this.ui.say('Derrière vous, le fourgon vide. KESTREL-9 est plus loin, vers le nord.', 6); }
   continueGame() { this.startAudio(); if (!this.sim.loadSaved()) return this.newGame(); this.enterPlay(); this.ui.say('Partie reprise : ' + this.sim.checkpointName, 3); }
   retry() { this.startAudio(); if (this.store.has()) this.sim.loadSaved(); else this.sim.startNew(); this.fade = 1; this.enterPlay(); }
   enterPlay() { this.state = 'play'; this.input.reset(); this.input.enabled = true; this.view = { yaw: this.sim.player.yaw, pitch: this.sim.player.pitch, eye: this.sim.player.eye }; this.ui.showHud(); this.ui._itemSig = ''; this.ui.lastZone = ''; this.input.lock(); this.audio.resume(); this.sim.drain(); this.panelOpen = false; this.dmg = 0; }

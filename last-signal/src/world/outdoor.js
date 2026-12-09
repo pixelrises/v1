@@ -6,13 +6,20 @@ import { vehicle } from './station.js';
 import { TAU } from '../core/math.js';
 
 function van(ctx, x, z, ry) {
-  const { B, C } = ctx; B.use(x, z); B.push(x, 0, z, ry); const body = rgb(0xb8b6a8);
-  B.aabb(-1.0, 0.45, -2.6, 1.0, 1.95, 2.0, body, MAT.METAL, { ao: 0.7 }); B.aabb(-0.96, 1.15, 1.98, 0.96, 1.75, 2.02, rgb(0x0a1014), MAT.WET, { ao: 1 });
-  B.aabb(-1.02, 1.1, 0.9, -0.99, 1.7, 1.9, rgb(0x0a1014), MAT.WET, { ao: 1 }); B.aabb(0.99, 1.1, 0.9, 1.02, 1.7, 1.9, rgb(0x0a1014), MAT.WET, { ao: 1 });
-  B.aabb(-1.01, 0.9, -2.2, -0.99, 1.4, -0.6, rgb(0x1b4a8a), MAT.STONE, { ao: 1 }); // bande bleue
-  for (const [wx, wz] of [[-1.0, -1.6], [1.0, -1.6], [-1.0, 1.1], [1.0, 1.1]]) { B.limb([wx > 0 ? -0.1 : 0.1, 0.38, wz], [wx > 0 ? 0.14 : -0.14, 0.38, wz], 0.38, 0.38, 8, rgb(0x141414), MAT.FABRIC); }
+  const { B, C } = ctx; B.use(x, z); B.push(x, 0, z, ry); const body = rgb(0xc9c7bb), dark = rgb(0x0a1014), rubber = rgb(0x121212);
+  B.aabb(-1.0, 0.45, -2.6, 1.0, 1.95, 2.0, body, MAT.PAINT, { ao: 0.7 }); B.aabb(-0.96, 1.15, 1.98, 0.96, 1.75, 2.02, dark, MAT.WET, { ao: 1 }); // pare-brise
+  B.aabb(-1.02, 1.1, 0.9, -0.99, 1.7, 1.9, dark, MAT.WET, { ao: 1 }); B.aabb(0.99, 1.1, 0.9, 1.02, 1.7, 1.9, dark, MAT.WET, { ao: 1 });
+  B.aabb(-1.01, 0.9, -2.2, -0.99, 1.4, -0.6, rgb(0x1b4a8a), MAT.PAINT, { ao: 1 }); B.aabb(0.99, 0.9, -2.2, 1.01, 1.4, -0.6, rgb(0x1b4a8a), MAT.PAINT, { ao: 1 }); // bandes bleues
+  // face arrière : double porte, joint, poignées, feux, plaque, pare-chocs
+  B.aabb(-0.98, 0.55, -2.62, 0.98, 1.9, -2.59, rgb(0xb4b2a6), MAT.PAINT, { ao: 1 }); B.aabb(-0.012, 0.55, -2.64, 0.012, 1.9, -2.6, rubber, MAT.PAINT, { ao: 1 });
+  B.aabb(-0.1, 1.05, -2.66, -0.05, 1.3, -2.6, rgb(0x2a2a2a), MAT.METAL, { ao: 1 }); B.aabb(0.05, 1.05, -2.66, 0.1, 1.3, -2.6, rgb(0x2a2a2a), MAT.METAL, { ao: 1 });
+  B.aabb(-0.9, 1.25, -2.63, -0.7, 1.6, -2.6, rgb(0x6a1410), MAT.EMIT, { ao: 1 }); B.aabb(0.7, 1.25, -2.63, 0.9, 1.6, -2.6, rgb(0x6a1410), MAT.EMIT, { ao: 1 });
+  B.aabb(-0.28, 0.62, -2.63, 0.28, 0.78, -2.6, rgb(0xd8d4c0), MAT.PAINT, { ao: 1 }); B.aabb(-0.95, 0.38, -2.75, 0.95, 0.55, -2.58, rgb(0x2c2c2c), MAT.METAL);
+  // rétroviseurs
+  for (const s of [-1, 1]) { B.aabb(s * 1.0, 1.35, 1.6, s * 1.22, 1.6, 1.7, rubber, MAT.PAINT, { ao: 1 }); }
+  for (const [wx, wz] of [[-1.0, -1.6], [1.0, -1.6], [-1.0, 1.1], [1.0, 1.1]]) { B.limb([wx > 0 ? -0.1 : 0.1, 0.38, wz], [wx > 0 ? 0.14 : -0.14, 0.38, wz], 0.38, 0.38, 8, rubber, MAT.FABRIC); }
   B.aabb(-0.9, 0.2, 1.9, 0.9, 0.5, 2.15, COL.metalDark, MAT.METAL); B.pop();
-  C.addBox(x - 1.1, 0, z - 2.7, x + 1.1, 2.0, z + 2.1, 'van', { floor: false });
+  C.addBox(x - 1.1, 0, z - 2.1, x + 1.1, 2.0, z + 2.7, 'van', { floor: false });
   sign(ctx, 'van_decal', x + 1.03, 1.55, z - 1.1, 0.9, 0.45, Math.PI / 2, [1, 1, 1]);
   lamp(ctx, { x: x - 0.6, y: 0.85, z: z + 2.3, kind: 'none', group: 'always', rad: 18, color: [1, 0.92, 0.7], intensity: 0.9 });
   lamp(ctx, { x: x + 0.6, y: 0.85, z: z + 2.3, kind: 'none', group: 'always', rad: 18, color: [1, 0.92, 0.7], intensity: 0.9 });
@@ -35,7 +42,7 @@ export function buildRoadside(ctx) {
   // fourgon + éclairage de départ
   van(ctx, P.van.x, P.van.z, Math.PI);
   ctx.noTreeRects.push({ c: true, x: P.spawn.x, z: P.spawn.z, r: 9 });
-  ctx.interact.push({ id: 'van_radio', type: 'note', note: 'dispatch', x: 0.9, y: 1.1, z: 131.8, r: 2.4, auto: true });
+  ctx.interact.push({ id: 'van_radio', type: 'note', note: 'dispatch', x: 0.9, y: 1.1, z: 134.4, r: 2.6, auto: true });
   // panneau d'entrée de zone
   post(ctx, 5.2, 112, 2.4, 0.06); post(ctx, 7.2, 112, 2.4, 0.06); sign(ctx, 'road_restricted', 6.2, 1.9, 112.06, 1.7, 0.85, 0);
   // fourche : panneau vers l'évacuation (est) et poste forestier (ouest)

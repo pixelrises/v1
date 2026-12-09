@@ -29,7 +29,7 @@ export class Sim {
   drain() { const e = this.events; this.events = []; return e; }
   reset() {
     this.flags = {}; this.inv = new Inventory(); this.notes = new Set(); this.picked = new Set(); this.time = 0; this.playTime = 0; this.deaths = 0; this.stats = { noises: 0, hits: 0, pickups: 0, hides: 0, flaresUsed: 0, medsUsed: 0 };
-    const sp = LM.spawn, H = this.level.H; this.player = { x: sp.x, y: H.at(sp.x, sp.z), z: sp.z, yaw: Math.PI, pitch: 0, r: 0.3, h: 1.75, step: 0.45, vy: 0, eye: CFG.eyeStand, crouch: false, sprint: false, stamina: 100, exhausted: false, regenT: 0, health: 100, hidden: false, hideId: null, noiseNow: 0, speed: 0, fear: 0, stepT: 0, bob: 0, grounded: true, moving: false, lastHurt: -99, vx: 0, vz: 0 };
+    const sp = LM.spawn, H = this.level.H; this.player = { x: sp.x, y: H.at(sp.x, sp.z), z: sp.z, yaw: 0, pitch: 0, r: 0.3, h: 1.75, step: 0.45, vy: 0, eye: CFG.eyeStand, crouch: false, sprint: false, stamina: 100, exhausted: false, regenT: 0, health: 100, hidden: false, hideId: null, noiseNow: 0, speed: 0, fear: 0, stepT: 0, bob: 0, grounded: true, moving: false, lastHurt: -99, vx: 0, vz: 0 };
     this.flash = { on: false, charge: 100, flick: 1, dying: 0 }; this.flares = []; this.breaker = breakerStart(); this.freq = 128.0; this.hold = { id: null, t: 0 }; this.msgT = 0; this.noiseClock = 0;
     this.genT = 0; this.transmitT = 0; this.heliT = 0; this.target = null; this.checkpointLabel = 'Départ'; this.mode = this.mode === 'menu' ? 'menu' : 'play'; this.result = null; this.cdBat = 0; this.cdMed = 0; this.cdFlare = 0;
     for (const d of this.doors) { d.t = 0; d.target = 0; d.collider.on = true; } this.syncLocks();

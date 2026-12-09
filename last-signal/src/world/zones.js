@@ -28,7 +28,7 @@ export const TRAIL_N = catmull([[14, -86], [24, -108], [52, -116], [84, -106], [
 export const TRAILS = [TRAIL_W, TRAIL_E, SERVICE, TRAIL_N];
 
 export const P = {
-  spawn: { x: 1, z: 132 }, van: { x: 0, z: 134 },
+  spawn: { x: 1, z: 132 }, van: { x: 0, z: 137.5 },
   gate: { x: 0, z: -12 },
   cabin: { x: -84, z: 50 },
   truck: { x: -7, z: 72 },
@@ -76,7 +76,7 @@ export function hills(x, z) {
   const r = Math.hypot(x, z);
   let h = fbm(x * 0.018 + 11.3, z * 0.018 - 4.1, 4) * 12 - 3.5;
   h += (noise2(x * 0.09, z * 0.09) - 0.5) * 1.6;
-  h = Math.max(h, 0) + smooth(112, 156, r) * 30 + smooth(100, 130, Math.hypot(x, z * 0.8)) * 6;
+  h = Math.max(h, 0) + smooth(135, 195, r) * 17 + smooth(100, 140, Math.hypot(x, z * 0.8)) * 4;
   return h;
 }
 export function rawHeight(x, z) { return hills(x, z) * (1 - flatMask(x, z)); }

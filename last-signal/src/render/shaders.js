@@ -42,7 +42,7 @@ void main(){
   vec3 ab = abs(N); vec2 pp = ab.y>0.65 ? vW.xz : (ab.x>ab.z ? vec2(vW.z,vW.y) : vec2(vW.x,vW.y));
   float n1 = vn(pp*2.3), n2 = vn(pp*9.0+3.7);
   if(m==0){ col*=0.72+0.5*n1*n2*1.6; col*=0.92+0.16*vn(pp*30.0); spec=0.04; }
-  else if(m==1){ float l=vn(pp*5.0); col*=0.55+0.9*n1; col=mix(col,col*vec3(1.5,1.2,0.8),step(0.72,n2)*0.5); col*=0.85+0.3*l; spec=0.02; }
+  else if(m==1){ float l=vn(pp*5.0); col*=0.55+0.9*n1; col=mix(col,col*vec3(1.5,1.2,0.8),step(0.72,n2)*0.5); col*=0.85+0.3*l; col*=0.8+0.4*vn(pp*17.0); float steep=1.0-smoothstep(0.55,0.85,ab.y); col=mix(col,vec3(dot(col,vec3(0.33)))*vec3(0.9,0.95,1.05)*0.85,steep*0.6); spec=0.02; }
   else if(m==2){ float nd=0.5*vn(vec2(atan(vW.z,vW.x)*11.0+vW.y*3.0, vW.y*9.0))+0.5*vn(pp*13.0); float cl=vn(pp*2.2+vW.y*0.6); col*=(0.5+0.75*nd)*(0.75+0.5*cl); col+=vec3(0.012,0.02,0.008)*smoothstep(0.65,0.95,nd); spec=0.04; }
   else if(m==3){ float s=vn(vec2(vW.x*7.0+vW.z*7.0, vW.y*0.7)); col*=0.55+0.9*s*vn(vec2(vW.x*20.0+vW.z*20.0,vW.y*1.5)); spec=0.03; }
   else if(m==4){ float s=vn(vec2(pp.x*40.0,pp.y*2.0)); col*=0.7+0.5*s; float rust=smoothstep(0.55,0.8,vn(pp*1.7+9.0)); col=mix(col,col*vec3(1.6,0.8,0.5),rust*0.6); spec=0.6*(1.0-rust*0.7); shin=36.0; }
@@ -56,6 +56,7 @@ void main(){
   else if(m==13){ float sc=0.88+0.12*sin(vW.y*220.0+uTime*3.0); emis=col*(1.5*sc)*(0.92+0.08*sin(uTime*11.0)); col*=0.05; }
   else if(m==14){ float fl=0.85+0.15*sin(uTime*97.0)*step(0.985,h21(vec2(floor(uTime*8.0),floor(vW.x*0.3)))); emis=col*1.8*fl; col*=0.1; }
   else if(m==15){ col*=0.8+0.4*vn(pp*60.0); spec=0.0; }
+  else if(m==16){ float gr=vn(vec2(pp.x*5.0, pp.y*0.6)); col*=0.82+0.22*vn(pp*40.0)-0.25*smoothstep(0.55,0.9,gr)*(1.0-clamp(vW.y*0.5,0.0,1.0)); spec=0.32; shin=30.0; }
   if(uWet>0.5){ col*=0.7; spec=max(spec,0.5); shin=40.0; }
   vec3 lin = pow(col, vec3(2.2));
   float ex = vE;

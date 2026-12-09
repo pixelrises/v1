@@ -11,7 +11,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:"Int
 .screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4vmin;background:radial-gradient(ellipse at 30% 40%,rgba(7,8,10,.35),rgba(3,3,4,.92) 75%)}
 #scr-menu{justify-content:flex-start;padding-left:9vw;background:linear-gradient(90deg,rgba(3,3,4,.92) 0%,rgba(3,3,4,.55) 45%,rgba(3,3,4,.1) 100%)}
 #scr-loading{background:#050607}
-#panel{background:rgba(3,3,4,.62);z-index:5}
+#panel{background:rgba(3,3,4,.62);z-index:30}
 .menu-col{max-width:560px}
 .eyebrow{font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.3em;color:var(--gold);margin-bottom:1.4rem}
 .logo{font:400 clamp(40px,7vw,84px)/.95 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:.04em;margin:0 0 1.2rem;color:var(--ink);text-shadow:0 0 40px rgba(0,0,0,.8)}

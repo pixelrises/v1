@@ -2,7 +2,7 @@
 // Format de sommet (13 floats) : pos3 nrm3 col3 mat1 uv2 exposition1
 import { M4, rng } from '../core/math.js';
 
-export const MAT = { STONE: 0, GROUND: 1, FOLIAGE: 2, BARK: 3, METAL: 4, EMIT: 5, SKIN: 6, WOOD: 7, ASPHALT: 8, SKY: 9, WET: 10, LABEL: 11, BLINK: 12, SCREEN: 13, FLUO: 14, FABRIC: 15 };
+export const MAT = { STONE: 0, GROUND: 1, FOLIAGE: 2, BARK: 3, METAL: 4, EMIT: 5, SKIN: 6, WOOD: 7, ASPHALT: 8, SKY: 9, WET: 10, LABEL: 11, BLINK: 12, SCREEN: 13, FLUO: 14, FABRIC: 15, PAINT: 16 };
 export const STRIDE = 13;
 export const rgb = (h) => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
 const mulc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];

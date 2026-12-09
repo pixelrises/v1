@@ -25,6 +25,7 @@ export const M4 = {
   create() { const m = new Float32Array(16); m[0] = m[5] = m[10] = m[15] = 1; return m; },
   identity(o) { o.fill(0); o[0] = o[5] = o[10] = o[15] = 1; return o; },
   mul(o, a, b) {
+    if (o === a || o === b) { const t = new Float32Array(16); M4.mul(t, a, b); for (let i = 0; i < 16; i++) o[i] = t[i]; return o; }
     for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
       o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
     }

@@ -8,7 +8,7 @@ const BARK = [rgb(0x2a1f17), rgb(0x30241a), rgb(0x241a14)];
 
 export function buildForest(ctx) {
   const { B, C, H, rnd } = ctx; let count = 0;
-  const cell = 4.3, R = 140;
+  const cell = 4.3, R = 158;
   const tree = (x, z, type, s) => {
     const y = H.at(x, z); B.use(x, z); B.push(x, y - 0.15, z, rnd() * TAU, (rnd() - 0.5) * 0.05, (rnd() - 0.5) * 0.05);
     const bark = BARK[(rnd() * 3) | 0];

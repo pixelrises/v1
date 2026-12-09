@@ -69,9 +69,10 @@ export class UI {
     while (this.toastEl.children.length > 3) this.toastEl.firstChild.remove();
   }
   subtitle(who, text, dur) {
-    const s = $('subtitle'); s.hidden = false; $('subWho').textContent = who; $('subText').textContent = text;
+    const s = $('subtitle'); s.hidden = false; s.classList.toggle('caption', !who); $('subWho').textContent = who; $('subText').textContent = text;
     clearTimeout(this.subTimer); this.subTimer = setTimeout(() => { s.hidden = true; }, dur * 1000);
   }
+  subtitleIdle() { return $('subtitle').hidden; }
   prompt(text, progress = 0, key = 'E', hold = false) {
     const p = $('prompt'); const ch = $('crosshair');
     if (!text) { if (!p.hidden) p.hidden = true; ch.classList.remove('active'); return; }

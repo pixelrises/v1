@@ -45,7 +45,7 @@ Réglages persistants (`localStorage`) :
 - accroupi en bascule ;
 - volumes général, musique, effets et ambiance ;
 - qualité graphique (low, medium, high) et luminosité ;
-- sous-titres et difficulté.
+- sous-titres (radio, plus bruits de la créature avec leur direction : « [A shriek — behind you] ») et difficulté.
 
 ## Commandes de développement
 

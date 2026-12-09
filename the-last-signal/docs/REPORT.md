@@ -98,24 +98,24 @@ Générées par la suite e2e dans `docs/screenshots/`, puis **inspectées visuel
 
 | Preset | Vue | FPS | Frame p50 | Frame p95 | CPU thread principal | Draw calls | Triangles |
 |---|---|---|---|---|---|---|---|
-| low | forest road | 2.1 | 450 ms | 750 ms | 2.06 ms | 105 | 233 k |
-| low | compound gate | 2.5 | 217 ms | 1050 ms | 1.58 ms | 77 | 100 k |
-| low | technical building | 5.4 | 167 ms | 283 ms | 1.55 ms | 74 | 149 k |
-| low | underground relay | 6.1 | 150 ms | 333 ms | 1.71 ms | 66 | 12 k |
-| medium | forest road | 1.1 | 883 ms | 1416 ms | 1.37 ms | 202 | 699 k |
-| medium | compound gate | 1.4 | 633 ms | 1167 ms | 1.27 ms | 203 | 677 k |
-| medium | technical building | 2 | 500 ms | 567 ms | 2.13 ms | 214 | 728 k |
-| medium | underground relay | 3.1 | 200 ms | 950 ms | 1.42 ms | 95 | 20 k |
-| high | forest road | 0.8 | 1267 ms | 1417 ms | 1.54 ms | 207 | 727 k |
-| high | compound gate | 1 | 900 ms | 1283 ms | 2.29 ms | 211 | 710 k |
-| high | technical building | 1.3 | 733 ms | 900 ms | 2.00 ms | 223 | 766 k |
-| high | underground relay | 2.6 | 267 ms | 833 ms | 1.33 ms | 95 | 20 k |
+| low | forest road | 2.9 | 300 ms | 700 ms | 1.76 ms | 105 | 233 k |
+| low | compound gate | 3.9 | 167 ms | 917 ms | 1.74 ms | 79 | 100 k |
+| low | technical building | 5 | 150 ms | 467 ms | 1.43 ms | 66 | 113 k |
+| low | underground relay | 6 | 117 ms | 367 ms | 1.51 ms | 66 | 12 k |
+| medium | forest road | 1.1 | 850 ms | 1317 ms | 1.24 ms | 200 | 699 k |
+| medium | compound gate | 1.7 | 567 ms | 650 ms | 1.33 ms | 205 | 677 k |
+| medium | technical building | 2.1 | 467 ms | 517 ms | 1.55 ms | 200 | 648 k |
+| medium | underground relay | 6.2 | 133 ms | 317 ms | 1.78 ms | 95 | 20 k |
+| high | forest road | 0.8 | 1250 ms | 1567 ms | 1.50 ms | 209 | 727 k |
+| high | compound gate | 0.8 | 1333 ms | 1916 ms | 1.87 ms | 213 | 710 k |
+| high | technical building | 1 | 967 ms | 1417 ms | 2.21 ms | 198 | 648 k |
+| high | underground relay | 4.7 | 200 ms | 300 ms | 1.29 ms | 95 | 20 k |
 
-- **Coût CPU du thread principal** (simulation, IA, culling, préparation des draw calls, hors attente du GPU) : de 1,27 à 2,29 ms en moyenne par frame.
-- **Coût d'une mise à jour de simulation seule** : 0,139 ms par mise à jour à 60 Hz (600 mises à jour, créature en état de recherche).
-- Chargement complet (génération du monde, des textures et de la navigation) : 1 460 ms.
+- **Coût CPU du thread principal** (simulation, IA, culling, préparation des draw calls, hors attente du GPU) : de 1,24 à 2,21 ms en moyenne par frame.
+- **Coût d'une mise à jour de simulation seule** : 0,146 ms par mise à jour à 60 Hz (600 mises à jour, créature en état « listen »).
+- Chargement complet (génération du monde, des textures et de la navigation) : 1 328 ms.
 
-**Lecture honnête.** Le budget CPU du jeu tient largement dans 16,7 ms. En sous-sol, le culling par couche ramène la géométrie de 700 000 à 21 000 triangles environ ; le FPS ne progresse pourtant que modérément, car SwiftShader reste limité par le remplissage des pixels et les ombres. Le FPS observé est entièrement limité par le rastériseur logiciel : SwiftShader dessine chaque pixel sur le CPU. **Aucun objectif de 60 FPS n'est revendiqué**, car il n'a pas pu être mesuré sur un GPU.
+**Lecture honnête.** Sous SwiftShader, les mesures varient d'une exécution à l'autre (jusqu'à 50 % d'écart sur une même vue entre deux passes) : seuls les ordres de grandeur comptent. Le budget CPU du jeu tient largement dans 16,7 ms. En sous-sol, le culling par couche ramène la géométrie de 700 000 à 21 000 triangles environ, et le FPS y est 4 à 6 fois plus élevé qu'en forêt aux presets medium et high. Le FPS observé est entièrement limité par le rastériseur logiciel : SwiftShader dessine chaque pixel sur le CPU. **Aucun objectif de 60 FPS n'est revendiqué**, car il n'a pas pu être mesuré sur un GPU.
 
 ## 6. Auto-critique et corrections
 
@@ -147,7 +147,7 @@ Passes successives de QA (captures, soak, lecture du code). Problèmes trouvés 
 - Créature originale procédurale (modèle, rig animé, sons), IA à états (patrouille, écoute, enquête, détection, poursuite, recherche, perte, retour), non omnisciente (vue en cône, occlusion, ouïe atténuée), navigation A*, règles exploitables : bouteilles lancées, cachettes, accroupi, lumière éteinte.
 - Survie : santé, endurance, batterie, bandages, piles, inventaire, bruit, défaite, checkpoints et sauvegarde persistante.
 - Audio procédural (WebAudio) : ambiance, pas selon la surface, créature, radio, musique dynamique, quatre volumes.
-- UI complète : menu, réglages, aide, HUD, journal, documents, prompts, sous-titres, pause, mort, victoire.
+- UI complète : menu, réglages, aide, HUD, journal, documents, prompts, sous-titres (radio, et bruits de la créature avec leur direction), pause, mort, victoire.
 - Code modulaire, sans dépendance, tests unitaires et e2e, mesure de performance.
 
 ### Non fait ou partiel

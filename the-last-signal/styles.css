@@ -116,6 +116,8 @@ select { background: #0d0e10; color: var(--ink); border: 1px solid var(--line); 
 @keyframes toast { 0% { opacity: 0; transform: translateY(6px); } 8% { opacity: 1; transform: none; } 85% { opacity: 1; } 100% { opacity: 0; } }
 .subtitle { position: absolute; bottom: 92px; left: 50%; transform: translateX(-50%); max-width: 720px; text-align: center; font-size: 16px; line-height: 1.45; background: rgba(0, 0, 0, 0.55); padding: 8px 16px; }
 .subtitle b { font-family: var(--mono); font-size: 11px; color: var(--amber); font-weight: 400; margin-right: 10px; }
+.subtitle b:empty { display: none; }
+.subtitle.caption span { color: var(--ink-2); font-style: italic; }
 .hidden-tag { position: absolute; top: 50%; left: 50%; transform: translate(-50%, 60px); font-family: var(--mono); font-size: 11px; color: var(--green); }
 .saving { position: absolute; right: 32px; top: 28px; font-family: var(--mono); font-size: 11px; color: var(--dim); animation: toast 3s ease forwards; }
 /* locker slats */

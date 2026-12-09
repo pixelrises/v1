@@ -582,12 +582,12 @@ export class Game {
     for (const e of c.events) {
       const head = [c.pos[0], c.pos[1] + 2.2, c.pos[2]];
       if (e.type === 'step') this.audio.play('cStep', c.pos, { vol: clamp(e.speed / 4, 0.4, 1.1) });
-      else if (e.type === 'click' || e.type === 'alertClick') this.audio.play('click', head, { burst: e.burst || 4 });
-      else if (e.type === 'screech') this.audio.play('screech', head);
+      else if (e.type === 'click' || e.type === 'alertClick') { this.audio.play('click', head, { burst: e.burst || 4 }); this._caption('Clicking', c.pos, 30); }
+      else if (e.type === 'screech') { this.audio.play('screech', head); this._caption('A shriek', c.pos, 60); }
       else if (e.type === 'growl' || e.type === 'listen') { if (e.type === 'growl') this.audio.play('growl', head); }
       else if (e.type === 'pain') this.audio.play('pain', head);
       else if (e.type === 'attackWindup') this.audio.play('windup', head);
-      else if (e.type === 'doorBang') this.audio.play('doorBang', e.pos);
+      else if (e.type === 'doorBang') { this.audio.play('doorBang', e.pos); this._caption('Something hits a door', e.pos, 35); }
       else if (e.type === 'hit') {
         if (e.pullOut) { this.unhide(); }
         P.hurt(e.damage, c.pos); this.audio.play('growl', head);
@@ -601,6 +601,18 @@ export class Game {
       if (c.lastKnown && (c.state === 'chase' || c.state === 'alert')) { const want = Math.atan2(P.eye[0] - c.pos[0], P.eye[2] - c.pos[2]); a.lookYaw = Math.max(-1, Math.min(1, ((want - c.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI)); }
       this.rig.update(dt, c.pos, c.yaw, a);
     }
+  }
+  // sound captions (with subtitles on): what was heard and roughly where; never over radio lines
+  _caption(what, pos, range) {
+    if (!this.settings.subtitles || this.radioQueue.length || !this.ui.subtitleIdle?.()) return;
+    const P = this.player, dx = pos[0] - P.pos[0], dz = pos[2] - P.pos[2], d = Math.hypot(dx, dz);
+    if (d > range) return;
+    this._capT = this._capT || {};
+    if (this.time - (this._capT[what] ?? -99) < 8) return;
+    this._capT[what] = this.time;
+    const rel = Math.atan2(-dx, -dz) - P.yaw; const a = Math.atan2(Math.sin(rel), Math.cos(rel)); // 0 = ahead, + = left
+    const where = Math.abs(a) < 0.6 ? 'ahead' : Math.abs(a) > 2.4 ? 'behind you' : a > 0 ? 'to the left' : 'to the right';
+    this.ui.subtitle('', `[${what}${d < 12 ? ', close' : ''} — ${where}]`, 2.4);
   }
   _die() {
     if (this.state === 'dead' || this.state === 'victory') return;

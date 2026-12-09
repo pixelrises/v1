@@ -1,0 +1,539 @@
+{
+ "date": "2026-12-09T22:11:18.367Z",
+ "context": {
+  "ok": true,
+  "state": "running",
+  "sampleRate": 44100
+ },
+ "note": "pre = master bus, post = the node feeding the speakers (after compressor and limiter). Master volume at its default.",
+ "sections": {
+  "ambience_forest": {
+   "pre": {
+    "peak": 0.414,
+    "rms": 0.0814
+   },
+   "post": {
+    "peak": 0.654,
+    "rms": 0.1307
+   }
+  },
+  "worst_case_stack": {
+   "pre": {
+    "peak": 2.107,
+    "rms": 0.142
+   },
+   "post": {
+    "peak": 0.912,
+    "rms": 0.148
+   }
+  }
+ },
+ "sounds": {
+  "click": {
+   "pre": {
+    "peak": 0.431,
+    "rms": 0.0847
+   },
+   "post": {
+    "peak": 0.68,
+    "rms": 0.1356
+   }
+  },
+  "pickup": {
+   "pre": {
+    "peak": 0.434,
+    "rms": 0.0864
+   },
+   "post": {
+    "peak": 0.684,
+    "rms": 0.1388
+   }
+  },
+  "paper": {
+   "pre": {
+    "peak": 0.434,
+    "rms": 0.0877
+   },
+   "post": {
+    "peak": 0.685,
+    "rms": 0.1406
+   }
+  },
+  "door": {
+   "pre": {
+    "peak": 0.443,
+    "rms": 0.0894
+   },
+   "post": {
+    "peak": 0.698,
+    "rms": 0.143
+   }
+  },
+  "doorClose": {
+   "pre": {
+    "peak": 0.958,
+    "rms": 0.0973
+   },
+   "post": {
+    "peak": 0.824,
+    "rms": 0.1469
+   }
+  },
+  "locked": {
+   "pre": {
+    "peak": 0.449,
+    "rms": 0.0897
+   },
+   "post": {
+    "peak": 0.707,
+    "rms": 0.1439
+   }
+  },
+  "beep": {
+   "pre": {
+    "peak": 0.445,
+    "rms": 0.0899
+   },
+   "post": {
+    "peak": 0.701,
+    "rms": 0.1438
+   }
+  },
+  "ok": {
+   "pre": {
+    "peak": 0.44,
+    "rms": 0.0901
+   },
+   "post": {
+    "peak": 0.694,
+    "rms": 0.1441
+   }
+  },
+  "deny": {
+   "pre": {
+    "peak": 0.473,
+    "rms": 0.0916
+   },
+   "post": {
+    "peak": 0.742,
+    "rms": 0.1459
+   }
+  },
+  "switch": {
+   "pre": {
+    "peak": 0.449,
+    "rms": 0.089
+   },
+   "post": {
+    "peak": 0.711,
+    "rms": 0.1418
+   }
+  },
+  "valve": {
+   "pre": {
+    "peak": 0.451,
+    "rms": 0.0878
+   },
+   "post": {
+    "peak": 0.696,
+    "rms": 0.1405
+   }
+  },
+  "pour": {
+   "pre": {
+    "peak": 0.432,
+    "rms": 0.0873
+   },
+   "post": {
+    "peak": 0.682,
+    "rms": 0.1398
+   }
+  },
+  "starter": {
+   "pre": {
+    "peak": 0.433,
+    "rms": 0.0879
+   },
+   "post": {
+    "peak": 0.684,
+    "rms": 0.1406
+   }
+  },
+  "cough": {
+   "pre": {
+    "peak": 0.6,
+    "rms": 0.0915
+   },
+   "post": {
+    "peak": 0.783,
+    "rms": 0.1448
+   }
+  },
+  "genStart": {
+   "pre": {
+    "peak": 0.498,
+    "rms": 0.093
+   },
+   "post": {
+    "peak": 0.757,
+    "rms": 0.1478
+   }
+  },
+  "power": {
+   "pre": {
+    "peak": 0.504,
+    "rms": 0.0958
+   },
+   "post": {
+    "peak": 0.759,
+    "rms": 0.1521
+   }
+  },
+  "breaker": {
+   "pre": {
+    "peak": 0.695,
+    "rms": 0.0896
+   },
+   "post": {
+    "peak": 0.798,
+    "rms": 0.138
+   }
+  },
+  "lever": {
+   "pre": {
+    "peak": 0.821,
+    "rms": 0.0851
+   },
+   "post": {
+    "peak": 0.807,
+    "rms": 0.1297
+   }
+  },
+  "fuse": {
+   "pre": {
+    "peak": 0.377,
+    "rms": 0.0774
+   },
+   "post": {
+    "peak": 0.598,
+    "rms": 0.1237
+   }
+  },
+  "gate": {
+   "pre": {
+    "peak": 0.373,
+    "rms": 0.0883
+   },
+   "post": {
+    "peak": 0.592,
+    "rms": 0.1406
+   }
+  },
+  "ladder": {
+   "pre": {
+    "peak": 0.355,
+    "rms": 0.0747
+   },
+   "post": {
+    "peak": 0.546,
+    "rms": 0.1193
+   }
+  },
+  "bolt": {
+   "pre": {
+    "peak": 0.794,
+    "rms": 0.0811
+   },
+   "post": {
+    "peak": 0.799,
+    "rms": 0.1231
+   }
+  },
+  "throw": {
+   "pre": {
+    "peak": 0.33,
+    "rms": 0.0714
+   },
+   "post": {
+    "peak": 0.526,
+    "rms": 0.1146
+   }
+  },
+  "clatter": {
+   "pre": {
+    "peak": 0.335,
+    "rms": 0.0707
+   },
+   "post": {
+    "peak": 0.533,
+    "rms": 0.1123
+   }
+  },
+  "decoy": {
+   "pre": {
+    "peak": 0.323,
+    "rms": 0.0701
+   },
+   "post": {
+    "peak": 0.515,
+    "rms": 0.1124
+   }
+  },
+  "decoyBreak": {
+   "pre": {
+    "peak": 0.593,
+    "rms": 0.0712
+   },
+   "post": {
+    "peak": 0.784,
+    "rms": 0.1132
+   }
+  },
+  "heal": {
+   "pre": {
+    "peak": 0.315,
+    "rms": 0.0686
+   },
+   "post": {
+    "peak": 0.503,
+    "rms": 0.1101
+   }
+  },
+  "hurt": {
+   "pre": {
+    "peak": 1.352,
+    "rms": 0.0917
+   },
+   "post": {
+    "peak": 0.859,
+    "rms": 0.1195
+   }
+  },
+  "radio": {
+   "pre": {
+    "peak": 0.314,
+    "rms": 0.0683
+   },
+   "post": {
+    "peak": 0.501,
+    "rms": 0.1093
+   }
+  },
+  "voice": {
+   "pre": {
+    "peak": 0.31,
+    "rms": 0.0683
+   },
+   "post": {
+    "peak": 0.494,
+    "rms": 0.1093
+   }
+  },
+  "checkpoint": {
+   "pre": {
+    "peak": 0.314,
+    "rms": 0.0686
+   },
+   "post": {
+    "peak": 0.501,
+    "rms": 0.1092
+   }
+  },
+  "stinger": {
+   "pre": {
+    "peak": 0.914,
+    "rms": 0.102
+   },
+   "post": {
+    "peak": 0.808,
+    "rms": 0.152
+   }
+  },
+  "screech": {
+   "pre": {
+    "peak": 0.6,
+    "rms": 0.0812
+   },
+   "post": {
+    "peak": 0.791,
+    "rms": 0.1277
+   }
+  },
+  "tick": {
+   "pre": {
+    "peak": 0.322,
+    "rms": 0.0701
+   },
+   "post": {
+    "peak": 0.513,
+    "rms": 0.1121
+   }
+  },
+  "rattle": {
+   "pre": {
+    "peak": 0.322,
+    "rms": 0.0706
+   },
+   "post": {
+    "peak": 0.514,
+    "rms": 0.1136
+   }
+  },
+  "cstep": {
+   "pre": {
+    "peak": 0.529,
+    "rms": 0.0751
+   },
+   "post": {
+    "peak": 0.766,
+    "rms": 0.1196
+   }
+  },
+  "swipe": {
+   "pre": {
+    "peak": 0.439,
+    "rms": 0.0751
+   },
+   "post": {
+    "peak": 0.691,
+    "rms": 0.1204
+   }
+  },
+  "bash": {
+   "pre": {
+    "peak": 0.874,
+    "rms": 0.0899
+   },
+   "post": {
+    "peak": 0.811,
+    "rms": 0.1292
+   }
+  },
+  "crash": {
+   "pre": {
+    "peak": 0.866,
+    "rms": 0.0946
+   },
+   "post": {
+    "peak": 0.819,
+    "rms": 0.1347
+   }
+  },
+  "moan": {
+   "pre": {
+    "peak": 0.445,
+    "rms": 0.0858
+   },
+   "post": {
+    "peak": 0.701,
+    "rms": 0.1374
+   }
+  },
+  "branch": {
+   "pre": {
+    "peak": 0.362,
+    "rms": 0.0749
+   },
+   "post": {
+    "peak": 0.575,
+    "rms": 0.1192
+   }
+  },
+  "owl": {
+   "pre": {
+    "peak": 0.369,
+    "rms": 0.0758
+   },
+   "post": {
+    "peak": 0.586,
+    "rms": 0.1224
+   }
+  },
+  "creak": {
+   "pre": {
+    "peak": 0.365,
+    "rms": 0.0756
+   },
+   "post": {
+    "peak": 0.58,
+    "rms": 0.1205
+   }
+  },
+  "drip": {
+   "pre": {
+    "peak": 0.361,
+    "rms": 0.0754
+   },
+   "post": {
+    "peak": 0.573,
+    "rms": 0.1209
+   }
+  },
+  "groan": {
+   "pre": {
+    "peak": 0.537,
+    "rms": 0.0961
+   },
+   "post": {
+    "peak": 0.772,
+    "rms": 0.1532
+   }
+  },
+  "flare": {
+   "pre": {
+    "peak": 0.645,
+    "rms": 0.0827
+   },
+   "post": {
+    "peak": 0.797,
+    "rms": 0.1288
+   }
+  },
+  "death": {
+   "pre": {
+    "peak": 0.866,
+    "rms": 0.1243
+   },
+   "post": {
+    "peak": 0.83,
+    "rms": 0.1737
+   }
+  },
+  "win": {
+   "pre": {
+    "peak": 0.342,
+    "rms": 0.0799
+   },
+   "post": {
+    "peak": 0.544,
+    "rms": 0.1318
+   }
+  },
+  "ui": {
+   "pre": {
+    "peak": 0.381,
+    "rms": 0.0881
+   },
+   "post": {
+    "peak": 0.605,
+    "rms": 0.1367
+   }
+  },
+  "uiOk": {
+   "pre": {
+    "peak": 0.343,
+    "rms": 0.0727
+   },
+   "post": {
+    "peak": 0.546,
+    "rms": 0.1162
+   }
+  }
+ },
+ "summary": {
+  "maxPostPeak": 0.912,
+  "maxPrePeak": 2.107,
+  "silent": [],
+  "consoleErrors": []
+ }
+}

@@ -8,18 +8,20 @@ CPU. **Aucune mesure sur carte graphique réelle n'a pu être faite** ; je ne do
 
 | Qualité | Vue | i/s | Image médiane (ms) | Pire image (ms) | Appels de dessin | Triangles |
 |---|---|---|---|---|---|---|
-| basse | forêt / route | 10,7 | 100 | 133 | 70 | 141 812 |
-| basse | cour, courant rétabli | 13,9 | 67 | 100 | 72 | 128 978 |
-| basse | salle de contrôle | 10,6 | 100 | 133 | 67 | 87 983 |
-| basse | galerie −1 | 10,6 | 100 | 117 | 59 | 31 714 |
-| moyenne | forêt / route | 5,1 | 200 | 233 | 72 | 159 093 |
-| moyenne | cour, courant rétabli | 6,3 | 150 | 183 | 76 | 155 418 |
-| moyenne | salle de contrôle | 4,7 | 217 | 234 | 67 | 87 983 |
-| moyenne | galerie −1 | 4,7 | 217 | 233 | 59 | 31 714 |
-| haute | forêt / route | 3,6 | 267 | 350 | 81 | 221 695 |
-| haute | cour, courant rétabli | 4,6 | 217 | 250 | 83 | 215 206 |
-| haute | salle de contrôle | 3,3 | 300 | 333 | 67 | 87 983 |
-| haute | galerie −1 | 3,3 | 300 | 317 | 59 | 31 714 |
+| basse | forêt / route | 10,1 | 100 | 150 | 70 | 144 454 |
+| basse | cour, courant rétabli | 14,2 | 67 | 100 | 72 | 134 223 |
+| basse | salle de contrôle | 10,4 | 100 | 133 | 67 | 92 465 |
+| basse | galerie −1 | 10,5 | 100 | 117 | 59 | 35 578 |
+| moyenne | forêt / route | 4,8 | 200 | 233 | 72 | 162 116 |
+| moyenne | cour, courant rétabli | 6,2 | 167 | 217 | 76 | 160 797 |
+| moyenne | salle de contrôle | 4,7 | 217 | 250 | 67 | 92 465 |
+| moyenne | galerie −1 | 4,7 | 217 | 283 | 59 | 35 578 |
+| haute | forêt / route | 3,5 | 283 | 333 | 80 | 217 098 |
+| haute | cour, courant rétabli | 4,5 | 217 | 250 | 83 | 220 098 |
+| haute | salle de contrôle | 3,2 | 317 | 350 | 67 | 92 465 |
+| haute | galerie −1 | 3,2 | 317 | 350 | 59 | 35 578 |
+
+Mesures refaites après la passe de finition (objets remodelés, shader de la lampe et de la rouille modifiés) : écarts dans la marge de bruit par rapport à la série précédente (±0,5 i/s), +3 à 5 k triangles dus aux nouveaux objets.
 
 Autres mesures : génération du monde + maillage de navigation ≈ 0,6–0,7 s ; page → menu ≈ 1,3–1,6 s ; tas JS ≈ 228 Mo.
 Données brutes : `docs/perf-results.json`.
@@ -31,7 +33,7 @@ Données brutes : `docs/perf-results.json`.
 
 ## Optimisations en place
 - Géométrie statique fusionnée par secteur et matériau (peu d'appels de dessin).
-- Culling frustum + distance ; distance réduite à 50 m en intérieur (triangles salle de contrôle : 166 790 → 87 983, mesuré).
+- Culling frustum + distance ; distance réduite à 50 m en intérieur (triangles salle de contrôle : ≈ 167 000 → ≈ 92 000, mesuré).
 - Sous-sol et surface masqués mutuellement.
 - Une seule lumière à ombre (lampe) ; 8 lumières ponctuelles maximum, triées.
 - Résolution interne réduite selon la qualité (0,6 / 0,8 / 1,0), DPR plafonné.

@@ -46,8 +46,15 @@ Reste perfectible : voir « Limites connues ».
 ## Séance de finition (objets, lampe, partie avec créature active)
 - **Objets remodelés** : caisses (planches, montants, sangles acier), tente du bivouac (faîtière, rabats, tapis de sol, sac de couchage, haubans, piquets, lanterne, réchaud), sac à dos, trousse de soin, pile. Vérifiés sur les vues `vue-crates`, `vue-bivouac`, `vue-achter`.
 - **Lampe torche** : la passe précédente l'avait rendue trop faible dehors (le sol du site d'Achter restait noir). Puissance relevée (1,3 → 2,0) et épaulement resserré dans le shader pour que les murs proches ne brûlent pas. Compromis assumé : un point chaud subsiste au centre du faisceau à moins d'un mètre d'une surface claire.
-- **Partie complète avec la créature active** (`node tests/e2e/survival.mjs`, résultat dans `docs/survival-results.json`) : un bot qui ne lit que ce qu'un joueur perçoit (interférences du récepteur, santé, inventaire), sans téléportation ni état forcé. Dernière exécution : **victoire, 7 min 1 s de temps de jeu, 1 mort** (dans le hall, pendant le trajet vers la console), 0 blocage, 0 erreur console. Une seule partie a été jouée : ce n'est pas une mesure statistique de la difficulté. Le bot sprinte et ne lit pas les documents, d'où une durée bien inférieure aux 15–25 min visées pour un humain. Les compteurs « coups reçus / mises à couvert » du fichier sont remis à zéro au rechargement du point de contrôle et sous-estiment donc la partie.
+- **Partie complète avec la créature active** (`node tests/e2e/survival.mjs`, résultat dans `docs/survival-results.json`, `docs/audio-results.json`) : un bot qui ne lit que ce qu'un joueur perçoit (interférences du récepteur, santé, inventaire), sans téléportation ni état forcé. Dernière exécution : **victoire, 7 min 1 s de temps de jeu, 1 mort** (dans le hall, pendant le trajet vers la console), 0 blocage, 0 erreur console. Une seule partie a été jouée : ce n'est pas une mesure statistique de la difficulté. Le bot sprinte et ne lit pas les documents, d'où une durée bien inférieure aux 15–25 min visées pour un humain. Les compteurs « coups reçus / mises à couvert » du fichier sont remis à zéro au rechargement du point de contrôle et sous-estiment donc la partie.
 - **Défauts du bot corrigés en route** (pas du jeu) : boucle infinie quand une fenêtre de document était ouverte, et boucle infinie en fin de chemin quand le joueur se trouvait entre 0,5 et 0,6 m de la cible. Une première exécution a tourné 30 min sans rien produire à cause de cela.
+
+## Pistes restantes traitées
+- **Rouille des tôles** : les grandes taches « camouflage » du hangar sont remplacées par des coulures plus fines et verticales (shader). Vue `vue-shed` ajoutée à la visite.
+- **Portes du hangar** : angles vérifiés par le calcul et sur capture — les deux vantaux s'ouvrent vers l'extérieur, symétriques (≈ 71°). Rien à corriger.
+- **Note murale** (casier de Varga) : vérifiée sur `vue-locker`, posée à plat sur la porte du casier. Rien à corriger.
+- **Niveaux audio** (`node tools/audio-probe.mjs` → `docs/audio-results.json`) : mesure sur le thread audio (AudioWorklet) de la crête et du RMS de l'ambiance et des 50 sons. Constat : plusieurs impacts **saturaient** (crête ≥ 1,0 ; « crash » 1,4 ; 2,3 quand cinq sons forts se superposaient) tandis que le cri et le coup de griffe de la créature étaient enfouis dans l'ambiance (0,45 et 0,33). Corrigé : gains par son ajustés et limiteur en sortie. Après correction, crête maximale en sortie **0,91**, pire cas empilé compris ; aucun son muet. Ma première version de la sonde (analyseur interrogé depuis le thread principal) ratait les sons courts et m'avait conduit à un diagnostic inverse ; elle a été remplacée. Limite : c'est une mesure de niveau, pas une écoute — le rendu perçu (timbre, équilibre) n'a été jugé par personne.
+- **Performances** : re-mesurées, voir `docs/PERFORMANCE.md`.
 
 ## Ce qui n'a PAS pu être testé
 - **Le son à l'oreille.** Le test vérifie seulement que le contexte audio démarre et qu'aucune erreur n'est levée. Mixage, niveaux et qualité de la synthèse n'ont été entendus par personne.
@@ -83,6 +90,7 @@ npm run test:e2e
 node tools/perf.mjs
 node tools/screenshots.mjs
 node tests/e2e/survival.mjs 1
+node tools/audio-probe.mjs
 ```
 
 ## Preuves

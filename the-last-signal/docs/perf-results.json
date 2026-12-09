@@ -1,16 +1,16 @@
 {
- "date": "2026-12-09T15:32:17.275Z",
+ "date": "2026-12-09T22:13:25.783Z",
  "viewport": "1280x720 @1x",
  "results": [
   {
    "quality": "low",
    "view": "forêt / route",
-   "frames": 66,
-   "fps": 10.66,
-   "frameMsMedian": 99.9,
-   "frameMsWorst": 133.3,
+   "frames": 62,
+   "fps": 10.11,
+   "frameMsMedian": 100,
+   "frameMsWorst": 150,
    "draws": 70,
-   "tris": 141812,
+   "tris": 144454,
    "canvas": [
     1280,
     720
@@ -19,12 +19,12 @@
   {
    "quality": "low",
    "view": "cour (courant rétabli)",
-   "frames": 85,
-   "fps": 13.92,
+   "frames": 87,
+   "fps": 14.22,
    "frameMsMedian": 66.7,
-   "frameMsWorst": 100.1,
+   "frameMsWorst": 99.9,
    "draws": 72,
-   "tris": 128978,
+   "tris": 134223,
    "canvas": [
     1280,
     720
@@ -33,12 +33,12 @@
   {
    "quality": "low",
    "view": "salle de contrôle",
-   "frames": 65,
-   "fps": 10.61,
-   "frameMsMedian": 99.9,
-   "frameMsWorst": 133.3,
+   "frames": 64,
+   "fps": 10.41,
+   "frameMsMedian": 100,
+   "frameMsWorst": 133.4,
    "draws": 67,
-   "tris": 87983,
+   "tris": 92465,
    "canvas": [
     1280,
     720
@@ -47,12 +47,12 @@
   {
    "quality": "low",
    "view": "galerie -1",
-   "frames": 65,
-   "fps": 10.64,
+   "frames": 64,
+   "fps": 10.47,
    "frameMsMedian": 100,
-   "frameMsWorst": 116.6,
+   "frameMsWorst": 116.7,
    "draws": 59,
-   "tris": 31714,
+   "tris": 35578,
    "canvas": [
     1280,
     720
@@ -61,12 +61,12 @@
   {
    "quality": "medium",
    "view": "forêt / route",
-   "frames": 32,
-   "fps": 5.07,
+   "frames": 30,
+   "fps": 4.77,
    "frameMsMedian": 200,
-   "frameMsWorst": 233.3,
+   "frameMsWorst": 233.4,
    "draws": 72,
-   "tris": 159093,
+   "tris": 162116,
    "canvas": [
     1280,
     720
@@ -76,11 +76,11 @@
    "quality": "medium",
    "view": "cour (courant rétabli)",
    "frames": 39,
-   "fps": 6.28,
-   "frameMsMedian": 150.1,
-   "frameMsWorst": 183.4,
+   "fps": 6.21,
+   "frameMsMedian": 166.6,
+   "frameMsWorst": 216.6,
    "draws": 76,
-   "tris": 155418,
+   "tris": 160797,
    "canvas": [
     1280,
     720
@@ -89,12 +89,12 @@
   {
    "quality": "medium",
    "view": "salle de contrôle",
-   "frames": 30,
-   "fps": 4.72,
-   "frameMsMedian": 216.6,
-   "frameMsWorst": 233.5,
+   "frames": 29,
+   "fps": 4.65,
+   "frameMsMedian": 216.7,
+   "frameMsWorst": 249.9,
    "draws": 67,
-   "tris": 87983,
+   "tris": 92465,
    "canvas": [
     1280,
     720
@@ -106,9 +106,9 @@
    "frames": 30,
    "fps": 4.7,
    "frameMsMedian": 216.6,
-   "frameMsWorst": 233.4,
+   "frameMsWorst": 283.3,
    "draws": 59,
-   "tris": 31714,
+   "tris": 35578,
    "canvas": [
     1280,
     720
@@ -118,11 +118,11 @@
    "quality": "high",
    "view": "forêt / route",
    "frames": 23,
-   "fps": 3.61,
-   "frameMsMedian": 266.7,
-   "frameMsWorst": 350,
-   "draws": 81,
-   "tris": 221695,
+   "fps": 3.5,
+   "frameMsMedian": 283.3,
+   "frameMsWorst": 333.3,
+   "draws": 80,
+   "tris": 217098,
    "canvas": [
     1280,
     720
@@ -132,11 +132,11 @@
    "quality": "high",
    "view": "cour (courant rétabli)",
    "frames": 29,
-   "fps": 4.6,
+   "fps": 4.53,
    "frameMsMedian": 216.7,
    "frameMsWorst": 250,
    "draws": 83,
-   "tris": 215206,
+   "tris": 220098,
    "canvas": [
     1280,
     720
@@ -146,11 +146,11 @@
    "quality": "high",
    "view": "salle de contrôle",
    "frames": 21,
-   "fps": 3.27,
-   "frameMsMedian": 300,
-   "frameMsWorst": 333.4,
+   "fps": 3.2,
+   "frameMsMedian": 316.6,
+   "frameMsWorst": 350,
    "draws": 67,
-   "tris": 87983,
+   "tris": 92465,
    "canvas": [
     1280,
     720
@@ -160,21 +160,21 @@
    "quality": "high",
    "view": "galerie -1",
    "frames": 21,
-   "fps": 3.32,
-   "frameMsMedian": 300,
-   "frameMsWorst": 316.7,
+   "fps": 3.21,
+   "frameMsMedian": 316.6,
+   "frameMsWorst": 349.9,
    "draws": 59,
-   "tris": 31714,
+   "tris": 35578,
    "canvas": [
     1280,
     720
    ]
   }
  ],
- "loadMs": 1604,
+ "loadMs": 1475,
  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
- "buildMs": 694,
+ "buildMs": 649,
  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
  "cores": 4,
- "heapMB": 227.9
+ "heapMB": 214.6
 }

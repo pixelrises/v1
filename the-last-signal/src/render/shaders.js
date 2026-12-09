@@ -64,7 +64,7 @@ void main(){
   else if(m==3){ alb*=0.7+0.6*n1; emi=0.0; wrap=0.45; }
   else if(m==4){ float bl=vnoise(P*0.8), st=vnoise(vec3(P.x*2.5,P.y*0.35,P.z*2.5)); alb*=0.72+0.3*bl+0.18*n1; alb*=mix(1.0,0.6,smoothstep(0.55,0.9,st)*0.8); spec=0.06; }
   else if(m==5){ alb*=0.85+0.25*vnoise(vec3(P.x*1.5,P.y*9.0,P.z*1.5)); spec=0.55; shin=48.0; }
-  else if(m==6){ float r=vnoise(P*2.3)*0.6+n1*0.4; alb=mix(alb,vec3(0.085,0.038,0.018)*(0.6+0.8*n1),smoothstep(0.46,0.66,r)*0.85); spec=mix(0.4,0.03,smoothstep(0.46,0.66,r)); shin=30.0; }
+  else if(m==6){ float r=vnoise(vec3(P.x*4.5,P.y*1.1,P.z*4.5))*0.5+vnoise(P*9.0)*0.28+n1*0.22; float rk=smoothstep(0.5,0.68,r); alb=mix(alb,vec3(0.1,0.045,0.02)*(0.6+0.8*n1),rk*0.78); spec=mix(0.4,0.03,rk); shin=30.0; }
   else if(m==7){ float sp=hash13(floor(P*22.0)); float cr=abs(vnoise(P*0.9)-0.5); alb*=0.75+0.35*sp; alb*=mix(0.35,1.0,smoothstep(0.0,0.035,cr)); spec=0.22; shin=24.0; }
   else if(m==8){ float v=vnoise(P*5.0); alb*=0.6+0.7*v; alb+=vec3(0.02,0.0,0.0)*smoothstep(0.6,0.9,vnoise(P*11.0)); spec=0.7; shin=60.0; }
   else if(m==9){ emi*=uPower; alb=mix(alb*0.5,alb,uPower); }

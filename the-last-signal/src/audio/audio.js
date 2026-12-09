@@ -2,6 +2,8 @@
 // continuous beds driven by game state, and one-shot synth voices with simple 2D spatialisation.
 import { clamp } from '../core/math.js';
 
+// Per-sound trim from measured peaks (tools/audio-probe.mjs): the creature cry and swipe were buried, impacts clipped.
+const LOUD = { screech: 1.7, swipe: 1.8, crash: 0.6, bash: 0.8, hurt: 0.85, bolt: 0.85, stinger: 0.85 };
 export class AudioEngine {
   constructor() { this.ok = false; this.lis = { x: 0, y: 0, z: 0, yaw: 0 }; this.t = 0; this.next = { forest: 4, drip: 3, groan: 9, click: 1, heart: 0, pulse: 0 }; this.vol = { master: 0.8, ambience: 0.8, effects: 0.9 }; this.muffle = 0; }
   init() {
@@ -10,7 +12,8 @@ export class AudioEngine {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
       const c = (this.c = new AC());
       this.master = c.createGain(); const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5; comp.attack.value = 0.004; comp.release.value = 0.2;
-      this.master.connect(comp); comp.connect(c.destination);
+      const lim = c.createDynamicsCompressor(); lim.threshold.value = -6; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08; // brick-wall-ish limiter: stacked impacts must not clip
+      this.master.connect(comp); comp.connect(lim); lim.connect(c.destination); this.outNode = lim;
       this.amb = c.createGain(); this.fxLP = c.createBiquadFilter(); this.fxLP.type = 'lowpass'; this.fxLP.frequency.value = 18000; this.fx = c.createGain();
       this.amb.connect(this.master); this.fx.connect(this.fxLP); this.fxLP.connect(this.master);
       // noise sources
@@ -66,7 +69,7 @@ export class AudioEngine {
 
   // ---- one shots ----
   play(name, pos, vol = 1) {
-    if (!this.ok) return; const d = this.out(pos, vol); if (!d._audible) return; const N = (o) => this.noise(d, o), T = (o) => this.tone(d, o);
+    if (!this.ok) return; const d = this.out(pos, vol * (LOUD[name] || 1)); if (!d._audible) return; const N = (o) => this.noise(d, o), T = (o) => this.tone(d, o);
     switch (name) {
       case 'click': N({ freq: 3200, q: 3, vol: 0.5, dur: 0.03 }); T({ freq: 1400, vol: 0.12, dur: 0.02, wave: 'square' }); break;
       case 'pickup': N({ freq: 1800, q: 1, vol: 0.25, dur: 0.09 }); T({ freq: 660, freq2: 990, vol: 0.1, dur: 0.12 }); break;

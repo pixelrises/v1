@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-09T19:39:45.511Z",
+  "date": "2026-12-09T20:00:57.423Z",
   "seconds": 6,
   "viewport": [
     1280,
     720
   ],
-  "loadMs": 1558,
+  "loadMs": 1460,
   "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
   "cores": 4,
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -13,193 +13,18 @@
     {
       "quality": "low",
       "view": "forest road",
-      "fps": 2.8,
+      "fps": 2.1,
       "frameMs": {
-        "n": 17,
-        "avg": 350.96,
-        "p50": 333.2,
-        "p95": 533.4,
-        "max": 533.4
+        "n": 12,
+        "avg": 466.65,
+        "p50": 450,
+        "p95": 750,
+        "max": 750
       },
       "cpuMs": {
-        "n": 17,
-        "avg": 1.68,
-        "p50": 1.5,
-        "p95": 3.8,
-        "max": 3.8
-      },
-      "canvas": [
-        1280,
-        720
-      ],
-      "draws": 105,
-      "tris": 236636
-    },
-    {
-      "quality": "low",
-      "view": "compound gate",
-      "fps": 3.8,
-      "frameMs": {
-        "n": 22,
-        "avg": 262.87,
-        "p50": 200,
-        "p95": 600,
-        "max": 1150
-      },
-      "cpuMs": {
-        "n": 22,
-        "avg": 1.59,
-        "p50": 1.2,
-        "p95": 3.5,
-        "max": 4.5
-      },
-      "canvas": [
-        1280,
-        720
-      ],
-      "draws": 79,
-      "tris": 101758
-    },
-    {
-      "quality": "low",
-      "view": "technical building",
-      "fps": 4.6,
-      "frameMs": {
-        "n": 30,
-        "avg": 218.33,
-        "p50": 216.6,
-        "p95": 350,
-        "max": 383.3
-      },
-      "cpuMs": {
-        "n": 30,
-        "avg": 2.51,
-        "p50": 1.8,
-        "p95": 6.5,
-        "max": 12.4
-      },
-      "canvas": [
-        1280,
-        720
-      ],
-      "draws": 72,
-      "tris": 152338
-    },
-    {
-      "quality": "low",
-      "view": "underground relay",
-      "fps": 6.7,
-      "frameMs": {
-        "n": 41,
-        "avg": 148.77,
-        "p50": 133.3,
-        "p95": 216.6,
-        "max": 433.3
-      },
-      "cpuMs": {
-        "n": 41,
-        "avg": 1.9,
-        "p50": 1.5,
-        "p95": 3.6,
-        "max": 7.3
-      },
-      "canvas": [
-        1280,
-        720
-      ],
-      "draws": 97,
-      "tris": 218268
-    },
-    {
-      "quality": "medium",
-      "view": "forest road",
-      "fps": 1.2,
-      "frameMs": {
-        "n": 7,
-        "avg": 857.1,
-        "p50": 816.6,
-        "p95": 1016.6,
-        "max": 1016.6
-      },
-      "cpuMs": {
-        "n": 7,
-        "avg": 2.13,
-        "p50": 2.1,
-        "p95": 3.5,
-        "max": 3.5
-      },
-      "canvas": [
-        1280,
-        720
-      ],
-      "draws": 200,
-      "tris": 703306
-    },
-    {
-      "quality": "medium",
-      "view": "compound gate",
-      "fps": 1.4,
-      "frameMs": {
-        "n": 9,
-        "avg": 694.41,
-        "p50": 633.3,
-        "p95": 916.6,
-        "max": 916.6
-      },
-      "cpuMs": {
-        "n": 9,
-        "avg": 1.97,
-        "p50": 1.5,
-        "p95": 4.1,
-        "max": 4.1
-      },
-      "canvas": [
-        1280,
-        720
-      ],
-      "draws": 210,
-      "tris": 717623
-    },
-    {
-      "quality": "medium",
-      "view": "technical building",
-      "fps": 1.4,
-      "frameMs": {
-        "n": 9,
-        "avg": 709.23,
-        "p50": 700,
-        "p95": 1033.3,
-        "max": 1033.3
-      },
-      "cpuMs": {
-        "n": 9,
-        "avg": 2.08,
-        "p50": 1.7,
-        "p95": 3.5,
-        "max": 3.5
-      },
-      "canvas": [
-        1280,
-        720
-      ],
-      "draws": 201,
-      "tris": 731202
-    },
-    {
-      "quality": "medium",
-      "view": "underground relay",
-      "fps": 2.2,
-      "frameMs": {
-        "n": 15,
-        "avg": 456.65,
-        "p50": 416.7,
-        "p95": 850,
-        "max": 850
-      },
-      "cpuMs": {
-        "n": 15,
-        "avg": 1.75,
-        "p50": 1.4,
+        "n": 12,
+        "avg": 2.06,
+        "p50": 2,
         "p95": 3.7,
         "max": 3.7
       },
@@ -207,98 +32,123 @@
         1280,
         720
       ],
-      "draws": 219,
-      "tris": 745152
+      "draws": 105,
+      "tris": 233952
     },
     {
-      "quality": "high",
-      "view": "forest road",
-      "fps": 0.8,
+      "quality": "low",
+      "view": "compound gate",
+      "fps": 2.5,
       "frameMs": {
-        "n": 5,
-        "avg": 1229.96,
-        "p50": 1216.6,
-        "p95": 1300,
-        "max": 1300
+        "n": 15,
+        "avg": 403.31,
+        "p50": 216.7,
+        "p95": 1049.8,
+        "max": 1049.8
       },
       "cpuMs": {
-        "n": 5,
-        "avg": 1.14,
-        "p50": 1.1,
-        "p95": 1.3,
-        "max": 1.3
+        "n": 15,
+        "avg": 1.58,
+        "p50": 1.2,
+        "p95": 4.3,
+        "max": 4.3
       },
       "canvas": [
         1280,
         720
       ],
-      "draws": 207,
-      "tris": 731474
+      "draws": 77,
+      "tris": 100380
     },
     {
-      "quality": "high",
-      "view": "compound gate",
+      "quality": "low",
+      "view": "technical building",
+      "fps": 5.4,
+      "frameMs": {
+        "n": 32,
+        "avg": 183.85,
+        "p50": 166.7,
+        "p95": 283.3,
+        "max": 350
+      },
+      "cpuMs": {
+        "n": 32,
+        "avg": 1.55,
+        "p50": 1.3,
+        "p95": 2.8,
+        "max": 2.9
+      },
+      "canvas": [
+        1280,
+        720
+      ],
+      "draws": 74,
+      "tris": 149582
+    },
+    {
+      "quality": "low",
+      "view": "underground relay",
+      "fps": 6.1,
+      "frameMs": {
+        "n": 37,
+        "avg": 164.41,
+        "p50": 150,
+        "p95": 333.3,
+        "max": 366.7
+      },
+      "cpuMs": {
+        "n": 37,
+        "avg": 1.71,
+        "p50": 1.3,
+        "p95": 4.1,
+        "max": 5.9
+      },
+      "canvas": [
+        1280,
+        720
+      ],
+      "draws": 66,
+      "tris": 12888
+    },
+    {
+      "quality": "medium",
+      "view": "forest road",
       "fps": 1.1,
       "frameMs": {
         "n": 7,
-        "avg": 923.79,
-        "p50": 900,
-        "p95": 983.2,
-        "max": 983.2
+        "avg": 952.33,
+        "p50": 883.4,
+        "p95": 1416.5,
+        "max": 1416.5
       },
       "cpuMs": {
         "n": 7,
-        "avg": 1.7,
-        "p50": 1.1,
-        "p95": 4.1,
-        "max": 4.1
-      },
-      "canvas": [
-        1280,
-        720
-      ],
-      "draws": 218,
-      "tris": 753401
-    },
-    {
-      "quality": "high",
-      "view": "technical building",
-      "fps": 1.3,
-      "frameMs": {
-        "n": 9,
-        "avg": 742.57,
-        "p50": 716.6,
-        "p95": 933.3,
-        "max": 933.3
-      },
-      "cpuMs": {
-        "n": 9,
-        "avg": 1.44,
-        "p50": 1.2,
-        "p95": 3.6,
-        "max": 3.6
-      },
-      "canvas": [
-        1280,
-        720
-      ],
-      "draws": 210,
-      "tris": 769638
-    },
-    {
-      "quality": "high",
-      "view": "underground relay",
-      "fps": 1.5,
-      "frameMs": {
-        "n": 10,
-        "avg": 651.64,
-        "p50": 633.4,
-        "p95": 783.3,
-        "max": 783.3
-      },
-      "cpuMs": {
-        "n": 10,
         "avg": 1.37,
+        "p50": 1.3,
+        "p95": 2.1,
+        "max": 2.1
+      },
+      "canvas": [
+        1280,
+        720
+      ],
+      "draws": 202,
+      "tris": 699140
+    },
+    {
+      "quality": "medium",
+      "view": "compound gate",
+      "fps": 1.4,
+      "frameMs": {
+        "n": 9,
+        "avg": 729.6,
+        "p50": 633.3,
+        "p95": 1166.7,
+        "max": 1166.7
+      },
+      "cpuMs": {
+        "n": 9,
+        "avg": 1.27,
         "p50": 1.3,
         "p95": 1.7,
         "max": 1.7
@@ -307,13 +157,163 @@
         1280,
         720
       ],
-      "draws": 230,
-      "tris": 779640
+      "draws": 203,
+      "tris": 677963
+    },
+    {
+      "quality": "medium",
+      "view": "technical building",
+      "fps": 2,
+      "frameMs": {
+        "n": 12,
+        "avg": 508.32,
+        "p50": 500,
+        "p95": 566.6,
+        "max": 566.6
+      },
+      "cpuMs": {
+        "n": 12,
+        "avg": 2.13,
+        "p50": 1.5,
+        "p95": 6.1,
+        "max": 6.1
+      },
+      "canvas": [
+        1280,
+        720
+      ],
+      "draws": 214,
+      "tris": 728446
+    },
+    {
+      "quality": "medium",
+      "view": "underground relay",
+      "fps": 3.1,
+      "frameMs": {
+        "n": 20,
+        "avg": 324.16,
+        "p50": 200,
+        "p95": 949.9,
+        "max": 949.9
+      },
+      "cpuMs": {
+        "n": 20,
+        "avg": 1.42,
+        "p50": 1.3,
+        "p95": 3.4,
+        "max": 3.4
+      },
+      "canvas": [
+        1280,
+        720
+      ],
+      "draws": 95,
+      "tris": 20618
+    },
+    {
+      "quality": "high",
+      "view": "forest road",
+      "fps": 0.8,
+      "frameMs": {
+        "n": 5,
+        "avg": 1256.62,
+        "p50": 1266.6,
+        "p95": 1416.6,
+        "max": 1416.6
+      },
+      "cpuMs": {
+        "n": 5,
+        "avg": 1.54,
+        "p50": 1.4,
+        "p95": 1.9,
+        "max": 1.9
+      },
+      "canvas": [
+        1280,
+        720
+      ],
+      "draws": 207,
+      "tris": 727308
+    },
+    {
+      "quality": "high",
+      "view": "compound gate",
+      "fps": 1,
+      "frameMs": {
+        "n": 7,
+        "avg": 980.91,
+        "p50": 899.9,
+        "p95": 1283.3,
+        "max": 1283.3
+      },
+      "cpuMs": {
+        "n": 7,
+        "avg": 2.29,
+        "p50": 1.2,
+        "p95": 8.6,
+        "max": 8.6
+      },
+      "canvas": [
+        1280,
+        720
+      ],
+      "draws": 211,
+      "tris": 710629
+    },
+    {
+      "quality": "high",
+      "view": "technical building",
+      "fps": 1.3,
+      "frameMs": {
+        "n": 8,
+        "avg": 762.48,
+        "p50": 733.3,
+        "p95": 900.1,
+        "max": 900.1
+      },
+      "cpuMs": {
+        "n": 8,
+        "avg": 2,
+        "p50": 2.2,
+        "p95": 3.2,
+        "max": 3.2
+      },
+      "canvas": [
+        1280,
+        720
+      ],
+      "draws": 223,
+      "tris": 766882
+    },
+    {
+      "quality": "high",
+      "view": "underground relay",
+      "fps": 2.6,
+      "frameMs": {
+        "n": 15,
+        "avg": 391.09,
+        "p50": 266.6,
+        "p95": 833.3,
+        "max": 833.3
+      },
+      "cpuMs": {
+        "n": 15,
+        "avg": 1.33,
+        "p50": 1,
+        "p95": 3.9,
+        "max": 3.9
+      },
+      "canvas": [
+        1280,
+        720
+      ],
+      "draws": 95,
+      "tris": 20618
     }
   ],
   "simulation": {
     "framesSimulated": 600,
-    "msPerUpdate": 0.152,
+    "msPerUpdate": 0.139,
     "creatureState": "search"
   }
 }

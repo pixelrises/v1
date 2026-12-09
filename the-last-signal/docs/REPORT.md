@@ -32,7 +32,28 @@ npm run perf         # mesure par preset et par zone → docs/perf-results.json
 
 18 scénarios dans un vrai Chromium. Les messages `console.error` et les `pageerror` sont collectés sur toute la session ; le dernier scénario échoue s'il y en a un seul. Un scénario en échec laisse une capture `FAIL_*.png`.
 
-E2E_TABLE
+**18/18 réussis** (exécution du 2026-12-09, page prête en 1399 ms).
+
+| Scénario | Résultat | Durée |
+|---|---|---|
+| startup: loads without errors and shows the main menu | réussi | 7.7 s |
+| menus: settings, how-to-play and persistence | réussi | 57.6 s |
+| new game: HUD, objective and intro radio | réussi | 18.4 s |
+| movement: walk, sprint (stamina), crouch with real key events | réussi | 28.9 s |
+| collisions: walls stop the player; crouching passes under the fallen tree | réussi | 20.5 s |
+| interaction: aim at the truck, take the flashlight (real E key), read and close the note | réussi | 22.8 s |
+| inventory & resources: pickups, bandage heals, battery swap, bottle throw | réussi | 15.6 s |
+| pause: Escape pauses and Resume returns to play | réussi | 21.5 s |
+| scripted sighting on the road | réussi | 17.0 s |
+| progression: compound entry, power, keypad, console | réussi | 99.5 s |
+| progression: keys, keycard, relay breakers (wrong order alarms), mast dial | réussi | 56.3 s |
+| progression: transmission, evacuation, beacon, survival, victory | réussi | 33.6 s |
+| AI: hears noise, investigates, chases on sight, loses the player, searches | réussi | 40.8 s |
+| AI: lockers hide an unseen player | réussi | 15.4 s |
+| defeat: the creature kills the player; retry restores the checkpoint | réussi | 18.7 s |
+| save & continue across a page reload | réussi | 31.3 s |
+| AI soak: 180 s of simulated play — no NaN, no fall-through, no long stalls, varied states | réussi | 1.7 s |
+| no console errors during the whole session | réussi | 0.0 s |
 
 Les résultats bruts sont dans `docs/e2e-results.json`.
 
@@ -75,13 +96,26 @@ Générées par la suite e2e dans `docs/screenshots/`, puis **inspectées visuel
 
 `npm run perf` : 1280 × 720, 6 s d'échantillonnage par vue, 4 vues (route en forêt, portail de l'enceinte, salle de contrôle, salle des relais), 3 presets.
 
-PERF_TABLE
+| Preset | Vue | FPS | Frame p50 | Frame p95 | CPU thread principal | Draw calls | Triangles |
+|---|---|---|---|---|---|---|---|
+| low | forest road | 2.1 | 450 ms | 750 ms | 2.06 ms | 105 | 233 k |
+| low | compound gate | 2.5 | 217 ms | 1050 ms | 1.58 ms | 77 | 100 k |
+| low | technical building | 5.4 | 167 ms | 283 ms | 1.55 ms | 74 | 149 k |
+| low | underground relay | 6.1 | 150 ms | 333 ms | 1.71 ms | 66 | 12 k |
+| medium | forest road | 1.1 | 883 ms | 1416 ms | 1.37 ms | 202 | 699 k |
+| medium | compound gate | 1.4 | 633 ms | 1167 ms | 1.27 ms | 203 | 677 k |
+| medium | technical building | 2 | 500 ms | 567 ms | 2.13 ms | 214 | 728 k |
+| medium | underground relay | 3.1 | 200 ms | 950 ms | 1.42 ms | 95 | 20 k |
+| high | forest road | 0.8 | 1267 ms | 1417 ms | 1.54 ms | 207 | 727 k |
+| high | compound gate | 1 | 900 ms | 1283 ms | 2.29 ms | 211 | 710 k |
+| high | technical building | 1.3 | 733 ms | 900 ms | 2.00 ms | 223 | 766 k |
+| high | underground relay | 2.6 | 267 ms | 833 ms | 1.33 ms | 95 | 20 k |
 
-- **Coût CPU du thread principal** (simulation, IA, culling, préparation des draw calls, hors attente du GPU) : PERF_CPU par frame.
-- **Coût d'une mise à jour de simulation seule** : PERF_SIM.
-- Chargement complet (génération du monde, des textures et de la navigation) : PERF_LOAD.
+- **Coût CPU du thread principal** (simulation, IA, culling, préparation des draw calls, hors attente du GPU) : de 1,27 à 2,29 ms en moyenne par frame.
+- **Coût d'une mise à jour de simulation seule** : 0,139 ms par mise à jour à 60 Hz (600 mises à jour, créature en état de recherche).
+- Chargement complet (génération du monde, des textures et de la navigation) : 1 460 ms.
 
-**Lecture honnête.** Le budget CPU du jeu tient largement dans 16,7 ms. Le FPS observé est entièrement limité par le rastériseur logiciel : SwiftShader dessine chaque pixel sur le CPU. **Aucun objectif de 60 FPS n'est revendiqué**, car il n'a pas pu être mesuré sur un GPU.
+**Lecture honnête.** Le budget CPU du jeu tient largement dans 16,7 ms. En sous-sol, le culling par couche ramène la géométrie de 700 000 à 21 000 triangles environ ; le FPS ne progresse pourtant que modérément, car SwiftShader reste limité par le remplissage des pixels et les ombres. Le FPS observé est entièrement limité par le rastériseur logiciel : SwiftShader dessine chaque pixel sur le CPU. **Aucun objectif de 60 FPS n'est revendiqué**, car il n'a pas pu être mesuré sur un GPU.
 
 ## 6. Auto-critique et corrections
 

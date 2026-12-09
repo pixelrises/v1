@@ -71,7 +71,7 @@ export class Game {
     this.bottleObj = { mesh: this.itemMeshes.bottle, model: mat4.create(), visible: false, castShadow: false };
     this.heli = { body: { mesh: R.createMesh(helicopterGeo()), model: mat4.create(), visible: false, castShadow: true, bsphere: [0, 0, 0, 8] }, rotor: { mesh: R.createMesh(rotorGeo()), model: mat4.create(), visible: false, castShadow: false, bsphere: [0, 0, 0, 8] } };
     this.heliLight = { pos: [0, -100, 0], color: [1, 0.95, 0.85], radius: 30, intensity: 0, on: false };
-    this.heliGlow = { pos: [0, -100, 0], color: [1, 0.95, 0.85], size: 3, intensity: 0, on: false, fogScale: 0.2 };
+    this.heliGlow = { pos: [0, -100, 0], color: [1, 0.95, 0.85], size: 1.3, intensity: 0, on: false, fogScale: 0.2 };
     this.world.lights.push(this.heliLight); this.world.glows.push(this.heliGlow);
     this.dynamicStatic = [...this.doors.objects(), ...Object.values(this.groupObjs), ...this.pickups.map((p) => p.obj), ...this.rig.objects, this.bottleObj, this.heli.body, this.heli.rotor, this.vmFlash];
     this.scene = {
@@ -561,7 +561,7 @@ export class Game {
     this.heliT += dt * 18; mat4.compose(H.rotor.model, [pos[0], pos[1] + 2.5, pos[2]], 0, this.heliT, 0); H.rotor.bsphere = [pos[0], pos[1], pos[2], 8];
     if (this.surviveT > SURVIVE_TIME - 45 || st !== 'survive') this.audio.loop('heli', 'helicopter', this.surviveT > SURVIVE_TIME - 30 ? pos : [pad[0] - 300, pad[1] + 80, pad[2] + 220], true);
     this.heliLight.on = H.body.visible; this.heliLight.pos = [pos[0] + fx * 1.5, pos[1] - 0.4, pos[2] + fz * 1.5]; this.heliLight.intensity = 6;
-    this.heliGlow.on = H.body.visible; this.heliGlow.pos = [pos[0] + fx * 2.6, pos[1] + 0.6, pos[2] + fz * 2.6]; this.heliGlow.intensity = 3;
+    this.heliGlow.on = H.body.visible; this.heliGlow.pos = [pos[0] + fx * 2.2, pos[1] + 0.45, pos[2] + fz * 2.2]; this.heliGlow.intensity = 1.6; // landing light under the nose
   }
 
   _updateCreature(dt) {

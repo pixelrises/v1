@@ -44,11 +44,11 @@ export function helicopterGeo() {
   const FWD = -Math.PI / 2, BACK = Math.PI / 2, cy = 1.2;
   // fuselage: surface of revolution from the tail joint (z=+2) to the nose (z=-2.7), slightly taller than wide
   const prof = [[0.0, -0.01], [0.5, 0], [0.88, 0.5], [1.0, 1.4], [1.0, 2.9], [0.86, 3.75], [0.55, 4.4], [0.12, 4.7]];
-  g.append(lathe(prof, 18, M.PLAIN, body), T([0, cy, 2.0], 0, [1, 1, 1.08], FWD));
+  g.append(lathe(prof, 18, M.PLAIN, body), T([0, cy, 2.0], 0, [0.9, 1, 1.08], FWD));
   // tinted canopy: same profile, raised so only its upper front shows
-  g.append(lathe([[0.0, 2.6], [0.9, 2.75], [0.88, 3.7], [0.56, 4.3], [0.1, 4.62]], 18, M.PLAIN, glass), T([0, cy + 0.2, 2.0], 0, [0.97, 1, 0.98], FWD));
+  g.append(lathe([[0.0, 2.6], [0.9, 2.75], [0.88, 3.7], [0.56, 4.3], [0.1, 4.62]], 18, M.PLAIN, glass), T([0, cy + 0.2, 2.0], 0, [0.87, 1, 0.98], FWD));
   // white livery band
-  g.append(cylinder(1.012, 1.012, 0.28, 18, M.PLAIN, white, { caps: false }), T([0, cy, 0.2], 0, [1, 1, 1.08], FWD));
+  g.append(cylinder(1.012, 1.012, 0.28, 18, M.PLAIN, white, { caps: false }), T([0, cy, 0.2], 0, [0.9, 1, 1.08], FWD));
   // engine housing and mast
   g.append(box(1.0, 0.42, 1.9, M.PLAIN, body, { bottom: true }), T([0, cy + 0.95, 0.6]));
   g.append(box(0.8, 0.12, 0.5, M.METAL, dark, { bottom: true }), T([0, cy + 1.2, 1.35]));
@@ -66,8 +66,8 @@ export function helicopterGeo() {
     for (const z of [-1.05, 0.95]) g.append(box(0.07, 0.52, 0.07, M.METAL, dark, { bottom: true }), T([s * 0.84, 0.05, z], 0, 1, 0, s * 0.35));
   }
   // nav lights: red port, green starboard, white tail
-  g.append(box(0.08, 0.08, 0.16, M.PLAIN | EMISSIVE, [1, 0.1, 0.05]), T([-1.03, cy + 0.1, -0.6]));
-  g.append(box(0.08, 0.08, 0.16, M.PLAIN | EMISSIVE, [0.1, 1, 0.2]), T([1.03, cy + 0.1, -0.6]));
+  g.append(box(0.08, 0.08, 0.16, M.PLAIN | EMISSIVE, [1, 0.1, 0.05]), T([-0.93, cy + 0.1, -0.6]));
+  g.append(box(0.08, 0.08, 0.16, M.PLAIN | EMISSIVE, [0.1, 1, 0.2]), T([0.93, cy + 0.1, -0.6]));
   g.append(box(0.08, 0.08, 0.08, M.PLAIN | EMISSIVE, [1, 1, 0.95]), T([0, cy + 1.12, 6.62]));
   return g;
 }

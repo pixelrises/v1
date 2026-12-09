@@ -121,7 +121,7 @@ Générées par la suite e2e dans `docs/screenshots/`, puis **inspectées visuel
 
 ## 6. Auto-critique et corrections
 
-Passes successives de QA (captures, soak, lecture du code). Problèmes trouvés et corrigés :
+Passes successives de QA (captures, soak, lecture du code), dont une session d'amélioration d'une heure (19 h 39 – 20 h 40 UTC) consacrée aux bugs et aux détails. Après chaque lot de corrections, les tests unitaires et la suite e2e complète ont été relancés. Problèmes trouvés et corrigés :
 
 | Problème | Cause | Correction |
 |---|---|---|

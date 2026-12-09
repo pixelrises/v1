@@ -27,7 +27,7 @@ Données brutes : `docs/perf-results.json`.
 ## Lecture honnête
 - En rendu logiciel le jeu **n'est pas fluide** (3–14 i/s). La galerie (31 k triangles) n'est pas plus rapide que la forêt (159 k) : le coût est dans le **remplissage de pixels** (shader par fragment), ce qu'un GPU traite en parallèle et pas un CPU.
 - Le budget géométrique (≤ ~220 k triangles, ≤ 83 appels de dessin) est modeste pour un GPU courant, mais **cela reste à vérifier sur du matériel réel**.
-- La simulation étant à pas fixe, un faible débit d'images ne change pas les règles ; au-delà de 5 pas en retard la simulation ralentit plutôt que de sauter.
+- Le pas de simulation est borné à 50 ms par image : sous 20 i/s (donc partout dans ce tableau) le jeu tourne **au ralenti** au lieu de sauter des étapes.
 
 ## Optimisations en place
 - Géométrie statique fusionnée par secteur et matériau (peu d'appels de dessin).

@@ -4,7 +4,7 @@ Modules ES natifs, pas de bundler, pas de dépendance d'exécution. ~4 800 ligne
 
 ```
 index.html, styles/ui.css      interface DOM
-src/main.js                    Game : modes, boucle à pas fixe (60 Hz), assemblage des systèmes
+src/main.js                    Game : modes, boucle (un pas de simulation par image), assemblage des systèmes
 src/core/      math.js, rng.js            mat4, interpolation, RNG déterministe, bruit
 src/render/    renderer.js, shaders.js, meshbuilder.js
 src/physics/   collision.js               grille spatiale, sol, résolution, ligne de vue
@@ -46,5 +46,7 @@ Sauvegarde locale à un emplacement (`localStorage`, repli mémoire), versionné
 changements d'objectif. Réglages persistés séparément.
 
 ## Temps
-Simulation à pas fixe découplée du rendu : c'est ce qui permet aux tests de jouer une partie
-entière en accéléré avec exactement les mêmes règles que le jeu.
+Un pas de simulation par image, de durée égale au temps écoulé, **borné à 50 ms** : sous 20 i/s
+le jeu ralentit au lieu de faire de grands sauts (pas de traversée de mur). La simulation
+(`Game.step(dt)`) est séparée du rendu : les tests appellent ce même `step` à 1/60 s pour jouer
+une partie entière en accéléré avec les règles du jeu.

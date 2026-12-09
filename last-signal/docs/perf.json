@@ -1,0 +1,33 @@
+{
+  "note": "Chromium headless + SwiftShader (rendu logiciel) — NON représentatif d'un GPU réel",
+  "viewport": "1280x720",
+  "perf": {
+    "low": {
+      "avgFps": 7.6,
+      "p95ms": 316.6,
+      "worstMs": 400,
+      "cpuMs": 0.9,
+      "draws": 44,
+      "tris": 99132,
+      "scale": 0.55
+    },
+    "medium": {
+      "avgFps": 6.4,
+      "p95ms": 383.3,
+      "worstMs": 450,
+      "cpuMs": 1,
+      "draws": 44,
+      "tris": 99132,
+      "scale": 0.75
+    },
+    "high": {
+      "avgFps": 3.7,
+      "p95ms": 866.6,
+      "worstMs": 1000,
+      "cpuMs": 1,
+      "draws": 44,
+      "tris": 99132,
+      "scale": 1
+    }
+  }
+}

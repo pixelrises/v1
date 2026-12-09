@@ -89,7 +89,7 @@ export class Game {
   }
   // ---------- boucle ----------
   loop(ts) {
-    requestAnimationFrame((t) => this.loop(t)); const dt = Math.min(0.1, Math.max(0.0005, (ts - this.last) / 1000)); this.last = ts; this.frame(dt);
+    requestAnimationFrame((t) => this.loop(t)); this.rawDt = Math.max(0.0005, (ts - this.last) / 1000); const dt = Math.min(0.1, this.rawDt); this.last = ts; this.frame(dt);
   }
   frame(dt) {
     const sim = this.sim, t0 = performance.now(); this.time += dt;
@@ -99,7 +99,7 @@ export class Game {
     if (this.state === 'menu') this.menuT += dt;
     this.dmg = Math.max(0, this.dmg - dt * 1.6); this.shake = Math.max(0, this.shake - dt * 2.2); this.fade = Math.max(0, this.fade - dt * 0.8);
     if (this.audio.ready && (this.state === 'play' || this.state === 'panel' || this.state === 'defeat')) { const p = sim.player; this.audio.update(sim, dt, { x: p.x, y: p.y + p.eye, z: p.z, yaw: this.view.yaw }); }
-    this.draw(dt); const ms = performance.now() - t0; const P = this.perf; P.ring[P.i] = dt * 1000; P.i = (P.i + 1) % P.ring.length; P.n = Math.min(P.n + 1, P.ring.length); P.cpu = ms;
+    this.draw(dt); const ms = performance.now() - t0; const P = this.perf; P.ring[P.i] = (this.rawDt || dt) * 1000; P.i = (P.i + 1) % P.ring.length; P.n = Math.min(P.n + 1, P.ring.length); P.cpu = ms;
     if (this.settings.showPerf && (P.i & 15) === 0) { const s = this.perfStats(); this.ui.perfEl.textContent = `${s.avgFps.toFixed(0)} fps (moy.)  p95 ${s.p95ms.toFixed(1)} ms\ncpu frame ${P.cpu.toFixed(1)} ms\ndraws ${s.draws}  tris ${(s.tris / 1000).toFixed(0)}k\nqualité ${s.quality} (${(s.scale * 100) | 0}%)`; }
   }
   perfStats() { const P = this.perf, a = Array.from(P.ring.subarray(0, P.n)).sort((x, y) => x - y), avg = a.reduce((s, v) => s + v, 0) / (a.length || 1); return { avgMs: avg, avgFps: 1000 / (avg || 1), p95ms: a[Math.floor(a.length * 0.95)] || 0, worstMs: a[a.length - 1] || 0, samples: a.length, draws: this.renderer.stats.draws, tris: this.renderer.stats.tris, quality: this.renderer.quality, scale: this.renderer.scale, cpuMs: P.cpu }; }

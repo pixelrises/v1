@@ -1,0 +1,32 @@
+# Rapport de livraison — THE LAST SIGNAL
+
+## Livré
+Jeu complet jouable de bout en bout (menu → partie → victoire/défaite → rejouer), 100 % procédural, sans dépendance, sans appel réseau, sans IA tierce, confiné au dossier `last-signal/`.
+
+Fait : monde (forêt, route, station, bâtiment technique, sous-sol, zone d'évacuation) ; contrôles FPS (marche, sprint, accroupi, endurance, lampe/batterie, interactions, collisions, pointer-lock, pause, sensibilité, réduction des mouvements de caméra) ; boucle complète (15 objectifs) ; créature procédurale « L'Écouteur » (modèle articulé, animations par état, identité sonore) ; IA à états avec navigation et anti-blocage ; survie (santé, endurance, batterie, piles/trousses/fusées limitées, bruit, défaite) ; audio procédural avec volumes ; UI complète (menu, nouvelle partie, continuer, paramètres, instructions, HUD, inventaire/journal, pause, défaite, victoire, rejouer) ; sauvegarde locale ; 3 niveaux de qualité.
+
+Non fait / limites connues : pas de contrôles tactiles ni manette (clavier + souris) ; pas de traduction (français seulement) ; textures et sons procéduraux, donc plus abstraits que des assets réalisés ; une seule créature ; pas de mode difficulté ; foliage plat (billboards/plans) ; pas de profilage GPU réel.
+
+## Tests exécutés
+- `node --test tests/unit` : **11/11** (terrain déterministe, puzzles, inventaire, collision portail, endurance, lampe/pile/soin, bruit, IA réactive et non omnisciente, défaite/rejeu, sauvegarde, boucle complète portail→hélico→victoire).
+- `node tests/e2e/run.cjs` (Chromium + Playwright réels, 1280×720) : **33/33** — démarrage, menus, instructions, réglages persistés, déplacement clavier, sprint, lampe, inventaire, utilisation de soin, pause (simulation gelée), collision du portail, ciblage + ramassage par `E`, checkpoint, retour menu, Continuer (progression restaurée), défaite, reprise, victoire, Rejouer, 4 viewports sans débordement (1920×1080, 820×1180, 390×844, 320×640), aucune erreur console. Détails : `docs/e2e-results.json`. Captures inspectées : `screenshots/e2e_*.png`, `t_*.png`.
+
+## Performance mesurée (honnêtement)
+Mesures faites uniquement en **Chromium headless avec SwiftShader (rendu logiciel CPU)** : elles ne représentent PAS un GPU réel. Aucun objectif de FPS n'est revendiqué.
+
+| Qualité | FPS moyen | p95 ms | pire ms | JS/frame ms | draws | triangles |
+|---|---|---|---|---|---|---|
+| low | 7.6 | 316.6 | 400 | 0.9 | 44 | 99132 |
+| medium | 6.4 | 383.3 | 450 | 1 | 44 | 99132 |
+| high | 3.7 | 866.6 | 1000 | 1 | 44 | 99132 |
+
+À retenir : le coût JS par frame est ≈ 1 ms ; le goulot en rendu logiciel est le fragment shading (il croît avec la résolution : 0,55 → 1,0). Le comportement sur GPU matériel n'a pas pu être testé ici.
+
+## Non testé
+GPU réel, mobile/tactile, Firefox/Safari, casque audio/spatialisation à l'oreille (l'audio n'est vérifié que par absence d'erreur), parties longues > 25 min, ressenti de difficulté de l'IA par un joueur humain.
+
+## Commandes exécutées
+`npx http-server -p 8765 -c-1 -s .` · `node --test tests/unit` · `NODE_PATH=$(npm root -g) node tests/e2e/run.cjs` · `node tools/tour.cjs scenes.json` (visites guidées pour captures).
+
+## Assets utilisés
+Aucun asset externe : géométrie, textures (bruit procédural + atlas d'étiquettes dessiné en canvas 2D), sons (WebAudio) générés au démarrage. Polices : piles système.

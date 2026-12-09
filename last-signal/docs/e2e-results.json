@@ -1,0 +1,167 @@
+[
+  {
+    "n": "démarrage sans erreur",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "menu : 4 boutons",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "Continuer désactivé sans sauvegarde",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "instructions",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "qualité basse appliquée",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "réglages persistés",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "nouvelle partie → play",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "déplacement clavier (W)",
+    "ok": true,
+    "d": "Δ=4.87 m"
+  },
+  {
+    "n": "sprint draine l'endurance",
+    "ok": true,
+    "d": "78"
+  },
+  {
+    "n": "lampe F",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "inventaire Tab",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "trousse de soin utilisée",
+    "ok": true,
+    "d": "100"
+  },
+  {
+    "n": "panneau fermé après usage",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "pause Esc",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "simulation gelée en pause",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "reprise",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "collision : portail fermé",
+    "ok": true,
+    "d": "z=-13.00"
+  },
+  {
+    "n": "cible d'interaction détectée",
+    "ok": true,
+    "d": "pickup"
+  },
+  {
+    "n": "ramassage via E",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "checkpoint écrit",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "retour menu",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "Continuer actif",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "continuer restaure la progression",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "défaite",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "reprise après défaite",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "victoire",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "victoire : écran + bouton menu",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "Rejouer après victoire",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "viewport 1920×1080 sans débordement",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "viewport 820×1180 sans débordement",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "viewport 390×844 sans débordement",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "viewport 320×640 sans débordement",
+    "ok": true,
+    "d": ""
+  },
+  {
+    "n": "aucune erreur console",
+    "ok": true,
+    "d": ""
+  }
+]

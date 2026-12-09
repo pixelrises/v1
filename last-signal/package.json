@@ -1,0 +1,1 @@
+{ "name": "last-signal", "version": "1.0.0", "private": true, "type": "module", "description": "THE LAST SIGNAL — jeu d'horreur de survie 3D (WebGL2 brut, zéro dépendance d'exécution)", "scripts": { "start": "npx --yes http-server -p 8765 -c-1 -s .", "test": "node --test tests/unit", "e2e": "node tests/e2e/run.cjs" } }

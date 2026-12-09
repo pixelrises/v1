@@ -103,7 +103,20 @@ export class Game {
     this.dmg = Math.max(0, this.dmg - dt * 1.6); this.shake = Math.max(0, this.shake - dt * 2.2); this.fade = Math.max(0, this.fade - dt * 0.8);
     if (this.audio.ready && (this.state === 'play' || this.state === 'panel' || this.state === 'defeat')) { const p = sim.player; this.audio.update(sim, dt, { x: p.x, y: p.y + p.eye, z: p.z, yaw: this.view.yaw }); }
     this.draw(dt); const ms = performance.now() - t0; const P = this.perf; P.ring[P.i] = (this.rawDt || dt) * 1000; P.i = (P.i + 1) % P.ring.length; P.n = Math.min(P.n + 1, P.ring.length); P.cpu = ms;
+    this.adaptRes(this.rawDt || dt);
     if (this.settings.showPerf && (P.i & 15) === 0) { const s = this.perfStats(); this.ui.perfEl.textContent = `${s.avgFps.toFixed(0)} fps (moy.)  p95 ${s.p95ms.toFixed(1)} ms\ncpu frame ${P.cpu.toFixed(1)} ms\ndraws ${s.draws}  tris ${(s.tris / 1000).toFixed(0)}k\nqualité ${s.quality} (${(s.scale * 100) | 0}%)`; }
+  }
+  // Résolution dynamique : vise ~60 fps en réduisant l'échelle de rendu (et les ombres en dernier recours), puis la remonte si la marge existe.
+  adaptRes(rdt) {
+    if (this.fixedRes === undefined) this.fixedRes = /[?&]fixedres/.test(location.search);
+    if (this.fixedRes || this.state !== 'play') { this.ad = null; return; }
+    const A = this.ad || (this.ad = { t: 0, n: 0, sum: 0, cool: 3 });
+    if (rdt > 0.25) return; // pause d'onglet, chargement : on ignore
+    A.t += rdt; A.n++; A.sum += rdt; if (A.t < 1.2) return;
+    const avg = (A.sum / A.n) * 1000, r = this.renderer; A.t = A.n = A.sum = 0;
+    if (A.cool > 0) { A.cool--; return; }
+    if (avg > 21) { if (r.setScale(r.scale - (avg > 30 ? 0.1 : 0.05))) A.cool = 1; else if (avg > 26 && r.shadows) { r.shadows = false; A.cool = 2; } }
+    else if (avg < 13.5 && r.scale < r.scaleCap) { if (r.setScale(r.scale + 0.05)) A.cool = 2; }
   }
   perfStats() { const P = this.perf, a = Array.from(P.ring.subarray(0, P.n)).sort((x, y) => x - y), avg = a.reduce((s, v) => s + v, 0) / (a.length || 1); return { avgMs: avg, avgFps: 1000 / (avg || 1), p95ms: a[Math.floor(a.length * 0.95)] || 0, worstMs: a[a.length - 1] || 0, samples: a.length, draws: this.renderer.stats.draws, tris: this.renderer.stats.tris, quality: this.renderer.quality, scale: this.renderer.scale, cpuMs: P.cpu }; }
   handleEvents(evs) {

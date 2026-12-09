@@ -45,3 +45,9 @@ Aucun asset externe : géométrie, textures (bruit procédural + atlas d'étique
 - Identifiant d'interaction dupliqué `note_rules` (poste forestier / porte du bâtiment) renommé ; la cachette dupliquée n'était pas atteignable mais faussait les index.
 - Vérifications : test audio hors-écran (18 sons nommés, aucune exception, aucun NaN, crête 0,51 avant sortie), tests unitaires 12/12, e2e navigateur 33/33 (captures `screenshots/`), erreurs console : aucune.
 - Limites inchangées : mesures FPS faites sous SwiftShader (logiciel), pas de tactile ; manette ajoutée (mapping standard : sticks, A interagir, X lampe, Y pile, B soins, RB fusée, LB sprint, L3 accroupi, Start pause), vérifiée seulement avec une manette simulée, intérieurs volontairement très sombres (lampe indispensable).
+
+## Performance — retour d'un test réel (« ça rame un peu »)
+- Ajout d'une **résolution dynamique** (`Game.adaptRes`) : mesure le temps d'image par fenêtre de 1,2 s en jeu ; au-dessus de ~21 ms l'échelle de rendu baisse par pas de 0,05–0,1 (plancher 0,4, puis ombres de la lampe coupées en dernier recours), elle remonte sous ~13,5 ms jusqu'au plafond de la qualité choisie. Désactivable avec `?fixedres` (utilisé par l'e2e pour des mesures stables).
+- **Budget de pixels** : rendu interne plafonné à 1,5 Mpx (2,6 Mpx en Haute) pour les écrans 2K/4K à DPR élevé.
+- Culling des chunks au-delà de la distance où le brouillard masque tout.
+- Mesure sous SwiftShader inchangée en ordre de grandeur (pas de GPU) : l'effet réel de ces correctifs n'est pas chiffré ; à confirmer par un nouveau test sur machine réelle.

@@ -63,10 +63,13 @@ export class Renderer {
     this.fbo = null; this.w = 0; this.h = 0; this.setQuality('medium');
     this.lostCtx = false; canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.lostCtx = true; });
   }
-  setQuality(q) { this.quality = q; this.scale = QUALITY[q].scale; this.shadows = QUALITY[q].shadow; this.maxParticles = QUALITY[q].particles; if (this.cw) this.resize(this.cw, this.ch); }
+  setQuality(q) { this.quality = q; this.scale = this.scaleCap = QUALITY[q].scale; this.shadows = QUALITY[q].shadow; this.maxParticles = QUALITY[q].particles; if (this.cw) this.resize(this.cw, this.ch); }
+  // Résolution dynamique : ajuste l'échelle de rendu interne (pas de 0,05) sans toucher à la taille du canevas.
+  setScale(sc) { sc = Math.max(0.4, Math.min(this.scaleCap, sc)); if (Math.abs(sc - this.scale) < 0.01) return false; this.scale = sc; if (this.cw) this.resize(this.cw, this.ch); return true; }
   resize(cw, ch) {
     const gl = this.gl; this.cw = cw; this.ch = ch; this.canvas.width = cw; this.canvas.height = ch;
-    const w = Math.max(64, Math.round(cw * this.scale)), h = Math.max(64, Math.round(ch * this.scale)); if (w === this.w && h === this.h && this.fbo) return;
+    let fw = cw * this.scale, fh = ch * this.scale; const cap = this.quality === 'high' ? 2.6e6 : 1.5e6; if (fw * fh > cap) { const k = Math.sqrt(cap / (fw * fh)); fw *= k; fh *= k; } // budget de pixels (écrans 2K/4K)
+    const w = Math.max(64, Math.round(fw)), h = Math.max(64, Math.round(fh)); if (w === this.w && h === this.h && this.fbo) return;
     this.w = w; this.h = h;
     if (this.fbo) { gl.deleteFramebuffer(this.fbo); gl.deleteTexture(this.colTex); gl.deleteRenderbuffer(this.depRb); }
     this.colTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.colTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -114,6 +117,7 @@ export class Renderer {
     // --- scène
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo); gl.viewport(0, 0, this.w, this.h);
     const e = s.env; gl.clearColor(e.fog[0], e.fog[1], e.fog[2], 1); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+    const cullD = 2.3 / Math.max(e.fogDen, 0.005); // au-delà, le brouillard (≥ 99 %) masque tout : on n'envoie pas la géométrie
     const P = this.main, u = P.u; gl.useProgram(P.p);
     gl.uniformMatrix4fv(u.uVP, false, this.vp); gl.uniform3f(u.uCam, cam.x, cam.y, cam.z); gl.uniform1f(u.uTime, s.time); gl.uniform1f(u.uExposure, e.exposure);
     gl.uniform3fv(u.uFogCol, e.fog); gl.uniform1f(u.uFogDen, e.fogDen); gl.uniform1f(u.uFogH, e.fogH);
@@ -132,7 +136,7 @@ export class Renderer {
     this._frustum(this.vp);
     for (const c of s.chunks) {
       const dx = c.center[0] - cam.x, dz = c.center[2] - cam.z; if (Math.hypot(dx, dz) - c.radius > e.drawDist) continue;
-      if (!this._vis(c.center, c.radius)) continue; this.stats.chunks++; this._draw(P, c.mesh, null);
+      if (!this._vis(c.center, c.radius)) continue; if (Math.hypot(c.center[0] - cam.x, c.center[2] - cam.z) - c.radius > cullD) continue; this.stats.chunks++; this._draw(P, c.mesh, null);
     }
     for (const d of s.dyn) {
       if (d.radius && !this._vis([d.model[12], d.model[13], d.model[14]], d.radius)) continue;

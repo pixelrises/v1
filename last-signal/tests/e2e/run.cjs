@@ -1,6 +1,6 @@
 // Test e2e navigateur réel (Chromium + SwiftShader). usage: node tests/e2e/run.cjs   (serveur sur :8765)
 const { chromium } = require('playwright'); const fs = require('fs');
-const URL = process.env.URL || 'http://localhost:8765/index.html?debug'; const R = []; const logs = [];
+const URL = process.env.URL || 'http://localhost:8765/index.html?debug&fixedres'; const R = []; const logs = [];
 const ok = (n, c, d = '') => { R.push({ n, ok: !!c, d }); console.log((c ? 'PASS ' : 'FAIL ') + n + (d ? ' — ' + d : '')); };
 (async () => {
   fs.mkdirSync('screenshots', { recursive: true });

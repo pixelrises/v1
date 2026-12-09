@@ -40,8 +40,9 @@ export function buildForest(ctx) {
     const d = fbm(x * 0.03 + 7, z * 0.03 - 3, 3); // clairières naturelles
     if (d < 0.33 && rnd() < 0.8) continue;
     if (rnd() > 0.78 + d * 0.3) continue;
-    const t = rnd(), type = t < 0.58 ? 0 : t < 0.7 ? 1 : t < 0.85 ? 2 : 3;
-    tree(x, z, type, 0.85 + rnd() * 0.5);
+    const t = rnd(), type = t < 0.58 ? 0 : t < 0.7 ? 1 : t < 0.85 ? 2 : 3, sc = 0.85 + rnd() * 0.5;
+    if (type === 0 && (roadDist(x, z) < 3.2 + sc * 3.0 || trailDist(x, z) < 1.8 + sc * 1.8)) continue; // les étages basses des pins ne surplombent pas la route
+    tree(x, z, type, sc);
   }
   // rochers
   for (let k = 0; k < 320; k++) {

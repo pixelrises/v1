@@ -1,0 +1,12 @@
+{
+  "name": "the-last-signal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "THE LAST SIGNAL — survival horror 3D pour navigateur, moteur WebGL2 sans dépendance.",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/unit/",
+    "test:e2e": "node tests/e2e/run.mjs"
+  }
+}

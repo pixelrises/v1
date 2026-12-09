@@ -1,0 +1,1089 @@
+{
+ "date": "2026-12-09T15:22:11.937Z",
+ "environment": {
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36"
+ },
+ "summary": {
+  "total": 144,
+  "passed": 144,
+  "failed": 0
+ },
+ "results": [
+  {
+   "group": "Démarrage et menus",
+   "name": "le jeu atteint le menu sans erreur",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "group": "Démarrage et menus",
+   "name": "contexte WebGL2 actif",
+   "pass": true
+  },
+  {
+   "group": "Démarrage et menus",
+   "name": "titre affiché",
+   "pass": true
+  },
+  {
+   "group": "Démarrage et menus",
+   "name": "« Continuer » désactivé sans sauvegarde",
+   "pass": true
+  },
+  {
+   "group": "Démarrage et menus",
+   "name": "Instructions s'ouvre",
+   "pass": true
+  },
+  {
+   "group": "Démarrage et menus",
+   "name": "retour au menu depuis Instructions",
+   "pass": true
+  },
+  {
+   "group": "Démarrage et menus",
+   "name": "Réglages s'ouvre",
+   "pass": true
+  },
+  {
+   "group": "Démarrage et menus",
+   "name": "qualité graphique appliquée au moteur",
+   "pass": true
+  },
+  {
+   "group": "Démarrage et menus",
+   "name": "sensibilité, volume et mouvements réduits enregistrés",
+   "pass": true
+  },
+  {
+   "group": "Démarrage et menus",
+   "name": "valeurs par défaut rétablies",
+   "pass": true
+  },
+  {
+   "group": "Démarrage et menus",
+   "name": "Nouvelle partie → carte d'introduction",
+   "pass": true
+  },
+  {
+   "group": "Démarrage et menus",
+   "name": "clic → partie en cours, HUD visible",
+   "pass": true
+  },
+  {
+   "group": "Démarrage et menus",
+   "name": "contexte audio créé au premier geste",
+   "pass": true
+  },
+  {
+   "group": "Démarrage et menus",
+   "name": "objectif initial affiché",
+   "pass": true
+  },
+  {
+   "group": "Démarrage et menus",
+   "name": "point de contrôle initial écrit",
+   "pass": true
+  },
+  {
+   "group": "Déplacement et commandes",
+   "name": "touche W réelle : le joueur avance",
+   "pass": true,
+   "detail": {
+    "p0": {
+     "x": -1.2,
+     "y": -1.48,
+     "z": 133,
+     "layer": 0
+    },
+    "p1": {
+     "x": -1.25,
+     "y": -1.68,
+     "z": 131.95,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Déplacement et commandes",
+   "name": "souris : la caméra tourne",
+   "pass": true
+  },
+  {
+   "group": "Déplacement et commandes",
+   "name": "F éteint la lampe",
+   "pass": true
+  },
+  {
+   "group": "Déplacement et commandes",
+   "name": "F rallume la lampe",
+   "pass": true
+  },
+  {
+   "group": "Déplacement et commandes",
+   "name": "marche : ~2,9 m/s",
+   "pass": true
+  },
+  {
+   "group": "Déplacement et commandes",
+   "name": "course : plus rapide, consomme le souffle",
+   "pass": true
+  },
+  {
+   "group": "Déplacement et commandes",
+   "name": "souffle épuisé → course impossible puis récupération",
+   "pass": true
+  },
+  {
+   "group": "Déplacement et commandes",
+   "name": "accroupi : œil plus bas, plus lent, bruit réduit",
+   "pass": true
+  },
+  {
+   "group": "Déplacement et commandes",
+   "name": "la lampe consomme la pile",
+   "pass": true
+  },
+  {
+   "group": "Déplacement et commandes",
+   "name": "lampe éteinte : la pile ne baisse pas",
+   "pass": true
+  },
+  {
+   "group": "Déplacement et commandes",
+   "name": "option « réduire les mouvements » : ni roulis ni balancement",
+   "pass": true
+  },
+  {
+   "group": "Déplacement et commandes",
+   "name": "Échap → pause",
+   "pass": true
+  },
+  {
+   "group": "Déplacement et commandes",
+   "name": "la simulation est figée en pause",
+   "pass": true
+  },
+  {
+   "group": "Déplacement et commandes",
+   "name": "Reprendre → partie",
+   "pass": true
+  },
+  {
+   "group": "Collisions",
+   "name": "l'arbre couché barre la route",
+   "pass": true
+  },
+  {
+   "group": "Collisions",
+   "name": "la clôture arrête le joueur",
+   "pass": true
+  },
+  {
+   "group": "Collisions",
+   "name": "un mur de bâtiment arrête le joueur",
+   "pass": true
+  },
+  {
+   "group": "Collisions",
+   "name": "le joueur reste posé sur le sol",
+   "pass": true
+  },
+  {
+   "group": "Collisions",
+   "name": "une porte fermée bloque, ouverte laisse passer",
+   "pass": true
+  },
+  {
+   "group": "Objets, inventaire et ressources",
+   "name": "ramasser la pile près du camion (viser + E)",
+   "pass": true
+  },
+  {
+   "group": "Objets, inventaire et ressources",
+   "name": "rien à viser → aucune invite",
+   "pass": true
+  },
+  {
+   "group": "Objets, inventaire et ressources",
+   "name": "lire un document ouvre le lecteur et l'ajoute au journal",
+   "pass": true
+  },
+  {
+   "group": "Objets, inventaire et ressources",
+   "name": "le document est lisible à l'écran",
+   "pass": true
+  },
+  {
+   "group": "Objets, inventaire et ressources",
+   "name": "E referme le document",
+   "pass": true
+  },
+  {
+   "group": "Objets, inventaire et ressources",
+   "name": "Tab ouvre le sac et le journal",
+   "pass": true
+  },
+  {
+   "group": "Objets, inventaire et ressources",
+   "name": "Tab referme le sac",
+   "pass": true
+  },
+  {
+   "group": "Objets, inventaire et ressources",
+   "name": "R : pile encore bonne → rien n'est consommé",
+   "pass": true
+  },
+  {
+   "group": "Objets, inventaire et ressources",
+   "name": "R : pile faible → remplacée, stock décrémenté",
+   "pass": true
+  },
+  {
+   "group": "Objets, inventaire et ressources",
+   "name": "H : sans blessure, la trousse n'est pas consommée",
+   "pass": true
+  },
+  {
+   "group": "Objets, inventaire et ressources",
+   "name": "H : blessé → +50 santé, trousse consommée",
+   "pass": true
+  },
+  {
+   "group": "Objets, inventaire et ressources",
+   "name": "limite de portage respectée",
+   "pass": true
+  },
+  {
+   "group": "Objets, inventaire et ressources",
+   "name": "G sans leurre : rien n'est lancé",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : virage de la route (en suivant la chaussée)",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 15.9,
+    "len": 19,
+    "doors": 0,
+    "at": {
+     "x": 9.59,
+     "y": -1.79,
+     "z": 70.39,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : portail sud",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 13.5,
+    "len": 3,
+    "doors": 0,
+    "at": {
+     "x": 0.39,
+     "y": 0.02,
+     "z": 24.41,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "message radio d'ouverture et apparition scriptée déclenchés en route",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "objectif « rejoindre la station » accompli",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "avant le courant, la créature ne chasse pas",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : poste de garde",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 5.6,
+    "len": 7,
+    "doors": 0,
+    "at": {
+     "x": 7.56,
+     "y": 0.08,
+     "z": 12.69,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "lire la main courante fait avancer l'objectif",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "nouvel objectif : courant + badge",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "lecteur de badge sans courant : refus",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : conteneur C-2",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 7.9,
+    "len": 7,
+    "doors": 0,
+    "at": {
+     "x": -29.08,
+     "y": 0.12,
+     "z": 3.28,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "prendre le jerrycan",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : groupe électrogène",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 16,
+    "len": 7,
+    "doors": 0,
+    "at": {
+     "x": 28.82,
+     "y": 0.06,
+     "z": -4.76,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "lanceur réservoir vide → pas de courant",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "verser le gazole",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "séquence incomplète (sans starter) → moteur noyé",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "séquence complète → courant rétabli",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "l'éclairage du site s'allume",
+   "pass": true,
+   "detail": {
+    "grid": 27,
+    "on": 27,
+    "broken": 0,
+    "power": 0.85
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "la créature se réveille et vient vers le bruit du groupe",
+   "pass": true,
+   "detail": {
+    "state": "investigate",
+    "active": true,
+    "x": -17.2,
+    "z": -35.2,
+    "layer": 0,
+    "awareness": 0,
+    "dist": 55.2
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "point de contrôle écrit après un objectif",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : brèche de la clôture est",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 5.3,
+    "len": 28,
+    "doors": 0,
+    "at": {
+     "x": 47.35,
+     "y": -0.08,
+     "z": -11.76,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : arbre aux câbles (site d'Achter)",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 15.4,
+    "len": 7,
+    "doors": 0,
+    "at": {
+     "x": 90.12,
+     "y": -6.23,
+     "z": -18.88,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "prendre le badge de Noor Achter",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : entrée du bâtiment technique",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 25.1,
+    "len": 16,
+    "doors": 0,
+    "at": {
+     "x": 6.9,
+     "y": 0.13,
+     "z": -16.62,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "badge + courant → la porte s'ouvre",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : salle de contrôle",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 6.4,
+    "len": 14,
+    "doors": 1,
+    "at": {
+     "x": 0.27,
+     "y": 0.15,
+     "z": -31.07,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "console hors ligne : diagnostic affiché",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "objectif : trois fusibles à réunir",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : vestiaire",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 6.2,
+    "len": 20,
+    "doors": 1,
+    "at": {
+     "x": 11.17,
+     "y": 0.15,
+     "z": -22.1,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "le casier demande un code",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "mauvais code refusé",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "code 1703 (indice : carte d'anniversaire) → fusible n° 1",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : bas de l'escalier (galerie −1)",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 9.1,
+    "len": 31,
+    "doors": 2,
+    "at": {
+     "x": 16.75,
+     "y": -5,
+     "z": -36.56,
+     "layer": 1
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "le joueur est bien en sous-sol",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : salle de couplage",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 11.3,
+    "len": 57,
+    "doors": 0,
+    "at": {
+     "x": 3.78,
+     "y": -5,
+     "z": -57.06,
+     "layer": 1
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "mauvaise combinaison → disjoncteur, sélecteurs remis à zéro",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "L1>B, L2>C, L3>A puis levier → ligne recouplée",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "fusible n° 2 (galerie)",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : échelle du puits ouest",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 18.8,
+    "len": 78,
+    "doors": 0,
+    "at": {
+     "x": -30.63,
+     "y": -5,
+     "z": -35.88,
+     "layer": 1
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "trappe verrouillée de l'intérieur → tirer le verrou",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "l'échelle remonte dans la cour",
+   "pass": true,
+   "detail": {
+    "x": -31.3,
+    "y": 0,
+    "z": -34.25,
+    "layer": 0
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : pied du pylône",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 3.7,
+    "len": 4,
+    "doors": 0,
+    "at": {
+     "x": -23.86,
+     "y": 0,
+     "z": -41.62,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "l'échelle mène à la plateforme (9 m)",
+   "pass": true,
+   "detail": {
+    "x": -24,
+    "y": 9,
+    "z": -44.75,
+    "layer": 0
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "fusible n° 3 (harnais de Varga)",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "le garde-corps empêche de tomber de la plateforme",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "redescendre par l'échelle",
+   "pass": true,
+   "detail": {
+    "x": -24,
+    "y": 0,
+    "z": -41.95,
+    "layer": 0
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : armoire relais",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 0.9,
+    "len": 2,
+    "doors": 0,
+    "at": {
+     "x": -21.92,
+     "y": 0,
+     "z": -40.38,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "poser les trois fusibles arme le relais",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "marcher jusqu'à : console d'émission",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 21.5,
+    "len": 42,
+    "doors": 0,
+    "at": {
+     "x": 0.27,
+     "y": 0.15,
+     "z": -31.07,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "la console propose maintenant l'accord",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "émettre hors canal de secours : refusé, et ça s'entend",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "accord sur 151,30 MHz au clavier",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "message émis : phase finale, compte à rebours lancé",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "la créature devient agressive et se dirige vers l'émetteur",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "le portail nord s'ouvre (collision et navigation)",
+   "pass": true
+  },
+  {
+   "group": "Progression complète (le bot marche réellement)",
+   "name": "compte à rebours visible dans le HUD",
+   "pass": true
+  },
+  {
+   "group": "Sauvegarde et reprise",
+   "name": "point de contrôle écrit après l'émission",
+   "pass": true
+  },
+  {
+   "group": "Sauvegarde et reprise",
+   "name": "après rechargement de la page : « Continuer » actif",
+   "pass": true
+  },
+  {
+   "group": "Sauvegarde et reprise",
+   "name": "la partie reprend avec les mêmes drapeaux et le même inventaire",
+   "pass": true,
+   "detail": {
+    "flags": {
+     "z_radio_intro": true,
+     "z_sighting_road": true,
+     "z_arrive_gate": true,
+     "arrived": true,
+     "tip_fuel": true,
+     "power": true,
+     "z_achter_site": true,
+     "tip_keycard": true,
+     "entered": true,
+     "console": true,
+     "locker": true,
+     "line": true,
+     "tip_fuse": true,
+     "hatch": true,
+     "fuses": true,
+     "transmitted": true
+    },
+    "inv": {
+     "battery": 2,
+     "medkit": 0,
+     "decoy": 0,
+     "fuel": 0,
+     "keycard": 1,
+     "fuse": 0,
+     "flare": 0
+    },
+    "notes": 1,
+    "phase": 3,
+    "evac": 149.69999999999993,
+    "gen": {
+     "fuel": true,
+     "valve": true,
+     "choke": true,
+     "ignition": true
+    },
+    "sel": [
+     1,
+     2,
+     0
+    ],
+    "time": 225.06666666673658,
+    "stats": {
+     "hits": 0,
+     "decoys": 0,
+     "deaths": 0
+    }
+   }
+  },
+  {
+   "group": "Sauvegarde et reprise",
+   "name": "position restaurée (salle de contrôle)",
+   "pass": true,
+   "detail": {
+    "before": {
+     "x": 0.27,
+     "y": 0.15,
+     "z": -31.08,
+     "layer": 0
+    },
+    "after": {
+     "x": 0.27,
+     "y": 0.15,
+     "z": -31.08,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Sauvegarde et reprise",
+   "name": "état du monde restauré (portes, portail, objets pris, groupe)",
+   "pass": true
+  },
+  {
+   "group": "Sauvegarde et reprise",
+   "name": "la créature repart loin du joueur après un chargement",
+   "pass": true,
+   "detail": {
+    "state": "patrol",
+    "active": true,
+    "x": -32,
+    "z": 6,
+    "layer": 0,
+    "awareness": 0,
+    "dist": 49.2
+   }
+  },
+  {
+   "group": "Évacuation et victoire",
+   "name": "marcher jusqu'à : portail nord",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 21.1,
+    "len": 67,
+    "doors": 0,
+    "at": {
+     "x": -17.69,
+     "y": 0.09,
+     "z": -62.07,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Évacuation et victoire",
+   "name": "marcher jusqu'à : coffre de balisage",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 12.1,
+    "len": 8,
+    "doors": 0,
+    "at": {
+     "x": -31.11,
+     "y": 2.5,
+     "z": -103.09,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Évacuation et victoire",
+   "name": "hélisurface atteinte",
+   "pass": true
+  },
+  {
+   "group": "Évacuation et victoire",
+   "name": "prendre les fusées",
+   "pass": true
+  },
+  {
+   "group": "Évacuation et victoire",
+   "name": "monter à bord impossible tant que l'hélicoptère n'est pas posé",
+   "pass": true
+  },
+  {
+   "group": "Évacuation et victoire",
+   "name": "marcher jusqu'à : centre du H",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "t": 1.8,
+    "len": 2,
+    "doors": 0,
+    "at": {
+     "x": -40.57,
+     "y": 2.56,
+     "z": -105.18,
+     "layer": 0
+    }
+   }
+  },
+  {
+   "group": "Évacuation et victoire",
+   "name": "planter les fusées",
+   "pass": true
+  },
+  {
+   "group": "Évacuation et victoire",
+   "name": "les fusées attirent la créature",
+   "pass": true
+  },
+  {
+   "group": "Évacuation et victoire",
+   "name": "l'hélicoptère arrive, descend sur les fusées et se pose",
+   "pass": true,
+   "detail": {
+    "evac": 0,
+    "heli": "landed",
+    "mode": "play"
+   }
+  },
+  {
+   "group": "Évacuation et victoire",
+   "name": "monter à bord → victoire",
+   "pass": true
+  },
+  {
+   "group": "Évacuation et victoire",
+   "name": "écran de fin avec statistiques",
+   "pass": true
+  },
+  {
+   "group": "Évacuation et victoire",
+   "name": "la sauvegarde est effacée après la victoire",
+   "pass": true
+  },
+  {
+   "group": "Évacuation et victoire",
+   "name": "retour au menu, « Continuer » de nouveau désactivé",
+   "pass": true
+  },
+  {
+   "group": "Créature : sens, états, poursuite",
+   "name": "immobile, accroupi, lampe éteinte : elle patrouille sans vous trouver",
+   "pass": true
+  },
+  {
+   "group": "Créature : sens, états, poursuite",
+   "name": "un bruit de course à 15 m → elle écoute puis vient voir",
+   "pass": true
+  },
+  {
+   "group": "Créature : sens, états, poursuite",
+   "name": "elle n'est pas omnisciente : un pas accroupi à 15 m n'est pas entendu",
+   "pass": true
+  },
+  {
+   "group": "Créature : sens, états, poursuite",
+   "name": "lampe allumée dans son champ à 14 m → alerte puis poursuite",
+   "pass": true
+  },
+  {
+   "group": "Créature : sens, états, poursuite",
+   "name": "lampe éteinte, accroupi, à 14 m dans le noir → pas vu",
+   "pass": true
+  },
+  {
+   "group": "Créature : sens, états, poursuite",
+   "name": "un mur coupe la vue",
+   "pass": true
+  },
+  {
+   "group": "Créature : sens, états, poursuite",
+   "name": "poursuite → attaque → blessure (40 points)",
+   "pass": true
+  },
+  {
+   "group": "Créature : sens, états, poursuite",
+   "name": "après un coup elle marque un temps (fenêtre de fuite)",
+   "pass": true
+  },
+  {
+   "group": "Créature : sens, états, poursuite",
+   "name": "rompre le contact → elle cherche, puis retourne patrouiller",
+   "pass": true
+  },
+  {
+   "group": "Créature : sens, états, poursuite",
+   "name": "un leurre lancé l'attire, elle le détruit",
+   "pass": true
+  },
+  {
+   "group": "Créature : sens, états, poursuite",
+   "name": "elle enfonce une porte fermée sur son chemin",
+   "pass": true
+  },
+  {
+   "group": "Créature : sens, états, poursuite",
+   "name": "elle ne grimpe pas aux échelles : sur le pylône, vous êtes hors d'atteinte",
+   "pass": true
+  },
+  {
+   "group": "Créature : sens, états, poursuite",
+   "name": "là-haut, lampe éteinte : elle finit par renoncer",
+   "pass": true
+  },
+  {
+   "group": "Créature : sens, états, poursuite",
+   "name": "elle descend l'escalier une fois la ligne rétablie",
+   "pass": true
+  },
+  {
+   "group": "Défaite, reprise et redémarrage",
+   "name": "santé à zéro → écran de défaite",
+   "pass": true
+  },
+  {
+   "group": "Défaite, reprise et redémarrage",
+   "name": "écran « Elle vous a entendu » affiché",
+   "pass": true
+  },
+  {
+   "group": "Défaite, reprise et redémarrage",
+   "name": "reprise au point de contrôle : en vie, mort comptée",
+   "pass": true
+  },
+  {
+   "group": "Défaite, reprise et redémarrage",
+   "name": "pause → « Dernier point de contrôle » recharge",
+   "pass": true
+  },
+  {
+   "group": "Défaite, reprise et redémarrage",
+   "name": "pause → quitter vers le menu",
+   "pass": true
+  },
+  {
+   "group": "Défaite, reprise et redémarrage",
+   "name": "nouvelle partie avec sauvegarde existante → confirmation",
+   "pass": true
+  },
+  {
+   "group": "Défaite, reprise et redémarrage",
+   "name": "redémarrage : état, inventaire, monde et créature remis à zéro",
+   "pass": true
+  },
+  {
+   "group": "Robustesse",
+   "name": "aucune erreur console ni exception pendant toute la session",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "group": "Robustesse",
+   "name": "adaptation à une fenêtre étroite (900×600) sans débordement",
+   "pass": true
+  }
+ ],
+ "consoleErrors": []
+}

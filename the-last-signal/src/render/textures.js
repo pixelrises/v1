@@ -58,7 +58,7 @@ const generators = {
   },
   [M.METAL]: (u, v) => {
     const n = fbmTile(u * 6, v * 6, 6, 4, 9);
-    const scratches = vnoiseTile(u * 128, v * 6, 128, 10) > 0.83 ? 1.25 : 1;
+    const sn = vnoiseTile(u * 128, v * 6, 128, 10); const scratches = 1 + 0.08 * Math.min(1, Math.max(0, (sn - 0.8) / 0.12)); // faint, soft-edged brushed scratches
     // small, soft-edged paint chips with a rust halo (not big black blots)
     const f = fbmTile(u * 24, v * 24, 24, 3, 11);
     const chip = Math.min(1, Math.max(0, (f - 0.75) / 0.05));

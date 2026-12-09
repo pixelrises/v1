@@ -60,6 +60,7 @@ tools/serve.mjs     serveur statique minimal (no-cache)
   | high | 1,0 | 2048 | 1024 | oui | 120 m |
 
 - **Culling par couche (surface / sous-sol).** Chaque chunk statique porte une couche : 0 pour la surface, 1 pour le sous-sol. Toute la géométrie souterraine est forcée en couche 1 (`builder.forceLayer`), même la partie haute d'une salle dont l'origine dépasse `UNDERGROUND_Y`. Le renderer reçoit des « portails » (`setPortals`) : les trémies d'escalier (`HOLES`) et la rampe d'évacuation. À moins de 12 m d'un portail, les deux couches sont dessinées ; ailleurs, seule celle de la caméra l'est. Mesuré sous SwiftShader : environ 780 000 triangles soumis dans la salle des relais avant, 13 000 à 20 000 après.
+- **Intérieurs** : dans le bâtiment technique, la distance d'affichage de la passe principale est ramenée à 55 m (`setInteriors`). Les fenêtres ne donnent que sur l'enceinte, et le brouillard masque le reste. Mesuré : 15 à 25 % de triangles en moins selon la vue ; le reste vient surtout des ombres de la lune, conservées pour éviter les fuites de lumière.
 - **Objets dynamiques** (portes, créature, pickups, hélicoptère, viewmodel) : liste `scene.dynamic`, avec culling par sphère englobante. Le viewmodel est rendu dans une passe à part, avec un near plane court, pour ne pas traverser les murs.
 
 ## Collisions et déplacement

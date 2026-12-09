@@ -134,6 +134,7 @@ Passes successives de QA (captures, soak, lecture du code). Problèmes trouvés 
 | Hall trop sombre, plafonds noirs | lumières trop hautes, plafonds trop sombres | lumières abaissées, plafonds éclaircis |
 | Créature peu lisible | silhouette trop simple | collerette de 9 plaques barbelées avec membranes, palette os et peau retravaillée |
 | Textures métal, rouille et route trop uniformes | bruit trop régulier | éclats et halos, acier patiné, fissures déformées |
+| Écrans de console et panneaux muraux à l'envers (triangle « danger » pointe en bas, texte des consoles illisible) | UV des boîtes en mètres, origine en bas, alors que les textures canvas ont l'origine en haut | option `fit` de `box()` : une copie de la texture par face, à l'endroit |
 | Hélicoptère en « boîte rouge » | modèle fait de boîtes | fuselage de révolution, verrière, poutre de queue effilée, patins, livrée et feux de navigation |
 
 ## 7. Fonctionnalités

@@ -104,8 +104,12 @@ export class Renderer {
       const dx = Math.max(b.minX - camPos[0], 0, camPos[0] - b.maxX), dz = Math.max(b.minZ - camPos[2], 0, camPos[2] - b.maxZ);
       if (Math.hypot(dx, dz) < 12) { both = true; break; }
     }
-    this.layerCull = { layer, both };
+    // interiors: windows only show nearby surroundings (fog hides the rest), so draw less of the world
+    let indoorDist = Infinity;
+    if (layer === 0) for (const r of this.interiors || []) if (camPos[0] > r.minX && camPos[0] < r.maxX && camPos[2] > r.minZ && camPos[2] < r.maxZ) indoorDist = Math.min(indoorDist, r.dist);
+    this.layerCull = { layer, both, indoorDist };
   }
+  setInteriors(rects) { this.interiors = rects; }
   setStaticChunks(chunks) {
     this.staticChunks = chunks.map((c) => ({
       min: c.min, max: c.max, layer: c.layer || 0,
@@ -333,7 +337,7 @@ export class Renderer {
     gl.uniform3fv(w.u.uTint, [1, 1, 1]); gl.uniform1f(w.u.uEmissive, 1);
     gl.uniformMatrix4fv(w.u.uModel, false, this.identity);
 
-    const maxDist = q.drawDist;
+    const maxDist = Math.min(q.drawDist, this.layerCull?.indoorDist ?? Infinity);
     gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
     this._drawStatic(w, planes, cam.pos, maxDist, false);
     this._drawDynamic(w, scene.dynamic, false, false, planes);

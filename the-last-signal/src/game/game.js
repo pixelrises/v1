@@ -45,6 +45,7 @@ export class Game {
     this.renderer.setStaticChunks(this.world.chunks);
     // portals between the surface and the underground (both levels are drawn near them only)
     const es = this.world.exitStair;
+    this.renderer.setInteriors([{ ...SPOTS.tech, dist: 55 }]);
     this.renderer.setPortals([...HOLES, ...(es ? [{ minX: es.x0 - 4, maxX: es.x1 + 4, minZ: es.z0 - 2, maxZ: es.z1 + 2 }] : [])], UNDERGROUND_Y);
     this.world.chunks = null; // free CPU copies
     onProgress(0.94, 'Waking things up');

@@ -34,11 +34,14 @@ const generators = {
   [M.ROCK]: (u, v) => {
     const n = fbmTile(u * 6, v * 6, 6, 5, 2);
     const [d1, d2] = worleyTile(u * 5, v * 5, 5, 3);
-    const crack = Math.min(1, (d2 - d1) * 6);
+    // fractures fade in and out along their length (a uniform worley net reads as paving at wall scale)
+    const mask = Math.min(1, Math.max(0, (fbmTile(u * 4, v * 4, 4, 3, 18) - 0.42) / 0.2));
+    const crack = 1 - (1 - Math.min(1, (d2 - d1) * 6)) * mask;
     const lichen = fbmTile(u * 10, v * 10, 10, 3, 4) > 0.62 ? 1 : 0;
     let c = mix3([70, 70, 72], [128, 126, 120], n);
     c = mix3(c, [96, 104, 80], lichen * 0.5);
-    return [c[0] * (0.55 + crack * 0.45), c[1] * (0.55 + crack * 0.45), c[2] * (0.55 + crack * 0.45), 40 + n * 60];
+    const k = 0.72 + crack * 0.28;
+    return [c[0] * k, c[1] * k, c[2] * k, 40 + n * 60];
   },
   [M.BARK]: (u, v) => {
     const n = fbmTile(u * 16, v * 2, 16, 4, 5);

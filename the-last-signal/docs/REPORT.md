@@ -92,7 +92,7 @@ Générées par la suite e2e dans `docs/screenshots/`, puis **inspectées visuel
 | 14_stairs_down, 15_relay_chamber, 16_breakers, 17_relay_on | sous-sol, salle des relais, disjoncteurs |
 | 18_mast_dial | puzzle du cadran du mât |
 | 19_ridge_trail, 20_survive, 21_helicopter, 22_victory | chemin de crête, attente sur l'héliport, hélicoptère, victoire |
-| 23_chase, 24_locker, 25_death | poursuite, cachette, mort |
+| 23_chase, 24_locker, 25_death | poursuite (avec le sous-titre de bruitage « [A shriek, close — ahead] »), cachette, mort |
 
 ## 5. Performance mesurée
 
@@ -143,6 +143,7 @@ Passes successives de QA (captures, soak, lecture du code), dont une session d'a
 | Nombre de morts perdu en quittant puis en reprenant la partie | compteur gardé seulement en mémoire | compteur réécrit dans la sauvegarde |
 | Réglage système « réduire les animations » ignoré | aucune lecture de `prefers-reduced-motion` | appliqué au premier lancement, tant que le joueur n'a rien choisi |
 | Lampes de secours du sous-sol en simples pavés lumineux | modèle réduit à une boîte émissive | boîtier métallique et grille de protection |
+| Parois rocheuses de la crête en « dallage » de cellules géantes | réseau de fractures uniforme et très sombre | fractures qui s'estompent le long de leur tracé, contraste réduit |
 | Hélicoptère en « boîte rouge » | modèle fait de boîtes | fuselage de révolution, verrière, poutre de queue effilée, patins, livrée et feux de navigation |
 
 ## 7. Fonctionnalités

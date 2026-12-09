@@ -37,7 +37,7 @@ src/game/           game.js (orchestration), story.js (textes et étapes), state
                     inventaire, sauvegarde), doors.js, content.js (pickups, hélicoptère, viewmodel)
 src/ui/ui.js        couche DOM, sans logique de jeu
 tests/unit/         node --test
-tests/e2e/          run.mjs (17 scénarios), perf.mjs, lib.mjs (Playwright préinstallé)
+tests/e2e/          run.mjs (19 scénarios), perf.mjs, lib.mjs (Playwright préinstallé)
 tools/serve.mjs     serveur statique minimal (no-cache)
 ```
 

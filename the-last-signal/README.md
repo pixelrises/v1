@@ -10,7 +10,7 @@ Survival horror à la première personne, en 3D, jouable dans le navigateur. Dur
 
 ## Lancer le jeu
 
-Prérequis : Node.js ≥ 18 (pour le petit serveur statique) et un navigateur récent avec WebGL2 (Chrome, Edge, Firefox, Safari 15+).
+Prérequis : Node.js ≥ 18 (pour le petit serveur statique) et un navigateur récent avec WebGL2 (Chrome, Edge, Firefox, Safari 15+ ; seul Chromium a été testé).
 
 ```bash
 cd the-last-signal

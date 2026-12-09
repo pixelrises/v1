@@ -14,6 +14,7 @@ Un serveur HTTP est nécessaire (modules ES) ; `file://` ne fonctionne pas. `?de
 
 ## Contrôles
 ZQSD/WASD/flèches (touches physiques, compatible AZERTY) · Maj sprint · Ctrl/C accroupi · E interagir (maintenir pour les actions longues) · F lampe · B pile · H soin · G fusée · Tab/I inventaire & journal · Échap pause · F3 compteur de performance. Souris pour regarder (verrouillage du pointeur ; pause automatique si perdu).
+Manette (mapping standard, détectée automatiquement) : stick gauche déplacer · stick droit regarder · A interagir · X lampe · Y pile · B soin · RB fusée · LB/LT sprint · L3 accroupi · Start pause.
 
 ## Boucle de jeu
 Cisaille (abri à outils du poste forestier) → couper le cadenas du portail → bidon de carburant (garage) → démarrer le groupe (très bruyant) → code du clavier (indice dans le journal du garde : *19 mars* → `0319`) → terminal → trappe vers le sous-sol → disjoncteurs (5 interrupteurs, puzzle logique) → fusible dans la chambre de résonance → installer l'amplificateur → régler 140,7 MHz (plaque sur la tour) → émettre (38 s, très bruyant) → zone d'évacuation → allumer la balise → tenir 60 s → hélicoptère.

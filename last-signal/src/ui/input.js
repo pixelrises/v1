@@ -24,7 +24,23 @@ export class Input {
     I.mx = (k.has('KeyD') ? 1 : 0) - (k.has('KeyA') ? 1 : 0); I.mz = (k.has('KeyW') ? 1 : 0) - (k.has('KeyS') ? 1 : 0);
     I.sprint = k.has('ShiftLeft') || k.has('ShiftRight'); I.crouch = this.crouchToggle ? this.crouchState : (k.has('ControlLeft') || k.has('KeyC') || k.has('ControlRight'));
     const ar = (k.has('ArrowRight') ? 1 : 0) - (k.has('ArrowLeft') ? 1 : 0), au = (k.has('ArrowDown') ? 1 : 0) - (k.has('ArrowUp') ? 1 : 0); I.dyaw += ar * 1.9 * dt * this.sens; I.dpitch += au * 1.5 * dt * this.sens;
+    this.pad(dt, I);
     return I;
+  }
+  // Manette (mapping standard) : stick gauche = déplacement, stick droit = regard, A = interagir (maintenir), X = lampe,
+  // Y = pile, B = trousse de soin, RB = fusée, LB/LT = sprint, L3 = accroupi, Start = pause. Zone morte 0,18, courbe quadratique.
+  pad(dt, I) {
+    const list = navigator.getGamepads ? navigator.getGamepads() : []; let g = null; for (const x of list) if (x && x.connected && x.mapping === 'standard') { g = x; break; }
+    if (!g) { this.padPrev = null; return; }
+    const dz = (v) => { const a = Math.abs(v); return a < 0.18 ? 0 : Math.sign(v) * ((a - 0.18) / 0.82) ** 2; }, b = g.buttons.map((x) => x.pressed), pv = this.padPrev || [], edge = (i) => b[i] && !pv[i];
+    const mx = dz(g.axes[0]), mz = -dz(g.axes[1]); I.mx = Math.max(-1, Math.min(1, I.mx + mx)); I.mz = Math.max(-1, Math.min(1, I.mz + mz));
+    I.dyaw += dz(g.axes[2]) * 2.6 * dt * this.sens; I.dpitch += dz(g.axes[3]) * 2.0 * dt * this.sens * (this.invertY ? -1 : 1);
+    if (b[4] || b[6]) I.sprint = true;
+    if (this.crouchToggle) { if (edge(10)) this.crouchState = !this.crouchState; } else if (b[10]) I.crouch = true;
+    if (edge(0)) I.interactPressed = true; if (b[0]) I.interactHeld = true; else if (pv[0]) I.interactHeld = false;
+    if (edge(2)) I.flashPressed = true; if (edge(3)) I.batPressed = true; if (edge(1)) I.medPressed = true; if (edge(5)) I.flarePressed = true;
+    if (edge(9) && this.handlers.key) this.handlers.key('Escape', { preventDefault() {} });
+    this.padPrev = b;
   }
   reset() { this.keys.clear(); const I = this.I; I.dyaw = I.dpitch = 0; I.interactPressed = I.interactHeld = I.flashPressed = I.batPressed = I.medPressed = I.flarePressed = false; this.crouchState = false; }
 }

@@ -5,7 +5,7 @@ Jeu complet jouable de bout en bout (menu → partie → victoire/défaite → r
 
 Fait : monde (forêt, route, station, bâtiment technique, sous-sol, zone d'évacuation) ; contrôles FPS (marche, sprint, accroupi, endurance, lampe/batterie, interactions, collisions, pointer-lock, pause, sensibilité, réduction des mouvements de caméra) ; boucle complète (15 objectifs) ; créature procédurale « L'Écouteur » (modèle articulé, animations par état, identité sonore) ; IA à états avec navigation et anti-blocage ; survie (santé, endurance, batterie, piles/trousses/fusées limitées, bruit, défaite) ; audio procédural avec volumes ; UI complète (menu, nouvelle partie, continuer, paramètres, instructions, HUD, inventaire/journal, pause, défaite, victoire, rejouer) ; sauvegarde locale ; 3 niveaux de qualité.
 
-Non fait / limites connues : pas de contrôles tactiles ni manette (clavier + souris) ; pas de traduction (français seulement) ; textures et sons procéduraux, donc plus abstraits que des assets réalisés ; une seule créature ; pas de mode difficulté ; foliage plat (billboards/plans) ; pas de profilage GPU réel.
+Non fait / limites connues : pas de contrôles tactiles (clavier + souris, manette standard basique non testée sur matériel réel) ; pas de traduction (français seulement) ; textures et sons procéduraux, donc plus abstraits que des assets réalisés ; une seule créature ; pas de mode difficulté ; foliage plat (billboards/plans) ; pas de profilage GPU réel.
 
 ## Tests exécutés
 - `node --test tests/unit/sim.test.mjs` : **11/11** (terrain déterministe, puzzles, inventaire, collision portail, endurance, lampe/pile/soin, bruit, IA réactive et non omnisciente, défaite/rejeu, sauvegarde, boucle complète portail→hélico→victoire).
@@ -44,4 +44,4 @@ Aucun asset externe : géométrie, textures (bruit procédural + atlas d'étique
 - IA : cachette = pari (la créature qui vous a vu entrer fouille la cachette et vous en éjecte), rayon de perception ajusté, anti-blocage, navigation escaliers/trappe corrigée (le bot physique termine la boucle complète).
 - Identifiant d'interaction dupliqué `note_rules` (poste forestier / porte du bâtiment) renommé ; la cachette dupliquée n'était pas atteignable mais faussait les index.
 - Vérifications : test audio hors-écran (18 sons nommés, aucune exception, aucun NaN, crête 0,51 avant sortie), tests unitaires 12/12, e2e navigateur 33/33 (captures `screenshots/`), erreurs console : aucune.
-- Limites inchangées : mesures FPS faites sous SwiftShader (logiciel), pas de gamepad/tactile, intérieurs volontairement très sombres (lampe indispensable).
+- Limites inchangées : mesures FPS faites sous SwiftShader (logiciel), pas de tactile ; manette ajoutée (mapping standard : sticks, A interagir, X lampe, Y pile, B soins, RB fusée, LB sprint, L3 accroupi, Start pause), vérifiée seulement avec une manette simulée, intérieurs volontairement très sombres (lampe indispensable).

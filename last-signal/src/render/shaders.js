@@ -77,7 +77,7 @@ void main(){
       }
     }
     float k = spot*att*uFlOn*sh;
-    diff += uFlCol*ndl*k*7.0;
+    diff += uFlCol*ndl*k*11.0;
     vec3 Hh = normalize(L+V); sp += pow(max(dot(N,Hh),0.0),shin)*k*3.0;
     // halo dans le brouillard
     float fogA = 1.0-exp(-pow(dist*uFogDen,2.0)); emis += uFlCol*spot*att*uFlOn*0.035*fogA;

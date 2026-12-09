@@ -133,6 +133,7 @@ export class Game {
     let cx, cy, cz, yaw, pitch;
     if (menu) { const a = this.menuT * 0.06; cx = 0.6 + Math.sin(a) * 1.2; cz = 118; cy = this.level.H.at(cx, cz) + 1.7; yaw = Math.sin(a * 0.7) * 0.28 - 0.1; pitch = -0.04 + Math.sin(a * 1.3) * 0.02; }
     else { cx = p.x; cz = p.z; cy = p.y + this.view.eye; yaw = this.view.yaw; pitch = this.view.pitch; if (p.hidden) { cy = p.y + 1.45; } }
+    if (this.debugCam) { const d = this.debugCam; cx = d.x; cy = d.y; cz = d.z; yaw = d.yaw; pitch = d.pitch; }
     let fovDeg = S_.fov; const rm = S_.reduceMotion;
     if (!menu && !rm && this.state !== 'defeat') {
       const sp = clamp(p.speed / 5, 0, 1); cy += Math.sin(p.bob * 2.0) * 0.032 * sp * (p.crouch ? 0.6 : 1); cx += Math.cos(p.bob) * 0.012 * sp * Math.cos(yaw); cz += Math.cos(p.bob) * 0.012 * sp * Math.sin(yaw); if (p.sprint) fovDeg += 4;
@@ -143,7 +144,7 @@ export class Game {
     // environnement
     const u = clamp((-p.y - 1) / 6, 0, 1); this.under = menu ? 0 : damp(this.under, u, 6, dt); const w = this.under, br = S_.bright;
     const mix = (a, b) => a.map((v, i) => lerp(v, b[i], w));
-    const env = { fog: mix([0.027, 0.042, 0.064], [0.012, 0.014, 0.018]), fogDen: lerp(0.016, 0.034, w), fogH: lerp(1.5, 0, w), ambS: mix([0.055, 0.08, 0.125], [0.03, 0.034, 0.042]), ambG: mix([0.026, 0.026, 0.023], [0.02, 0.02, 0.022]), ambIn: mix([0.045, 0.047, 0.055], [0.05, 0.054, 0.064]), moonDir: [-0.5, 0.6, -0.6], moonCol: mix([0.13, 0.18, 0.32], [0, 0, 0]), exposure: lerp(1.75, 1.9, w) * br, drawDist: lerp(135, 80, w) };
+    const env = { fog: mix([0.027, 0.042, 0.064], [0.012, 0.014, 0.018]), fogDen: lerp(0.014, 0.034, w), fogH: lerp(1.5, 0, w), ambS: mix([0.1, 0.135, 0.2], [0.03, 0.034, 0.042]), ambG: mix([0.04, 0.04, 0.036], [0.02, 0.02, 0.022]), ambIn: mix([0.045, 0.047, 0.055], [0.05, 0.054, 0.064]), moonDir: [-0.5, 0.6, -0.6], moonCol: mix([0.24, 0.32, 0.52], [0, 0, 0]), exposure: lerp(2.3, 2.2, w) * br, drawDist: lerp(135, 80, w) };
     // lampe torche (retard de visée)
     const fs = this.fd, k = Math.min(1, dt * 14); fs[0] = lerp(fs[0], fx, k); fs[1] = lerp(fs[1], fy, k); fs[2] = lerp(fs[2], fz, k); const fl = Math.hypot(fs[0], fs[1], fs[2]) || 1;
     const rx = Math.cos(yaw), rz = Math.sin(yaw); const flash = { on: menu ? 0.8 : sim.flash.flick, x: cx + rx * 0.16 + fx * 0.25, y: cy - 0.14, z: cz + rz * 0.16 + fz * 0.25, dx: fs[0] / fl, dy: fs[1] / fl, dz: fs[2] / fl, col: [1, 0.93, 0.78], innerAngle: 0.2, outerAngle: 0.44, range: 36 };
@@ -176,7 +177,7 @@ export class Game {
     for (let i = 0; i < pc; i++) { const s = i * 7.13; const ox = ((hash(s) * 16 + t * (0.15 + hash(s + 1) * 0.2)) % 16) - 8, oy = ((hash(s + 2) * 6 + t * 0.08) % 6) - 2.2, oz = ((hash(s + 3) * 16 + t * 0.1 * hash(s + 4)) % 16) - 8; const o = n * 8; pd[o] = cx + ox; pd[o + 1] = cy + oy; pd[o + 2] = cz + oz; pd[o + 3] = 0.035 + hash(s + 5) * 0.03; pd[o + 4] = 0.6; pd[o + 5] = 0.65; pd[o + 6] = 0.7; pd[o + 7] = 0.35 * (0.5 + 0.5 * Math.sin(t * 0.7 + s)); n++; }
     // post
     const hurt = menu ? 0 : (1 - p.health / 100); const near_c = Math.max(0, 1 - Math.hypot(c.x - p.x, c.z - p.z) / 16) * (Math.abs(c.y - p.y) < 3 ? 1 : 0);
-    const post = { vig: p.hidden ? 1.0 : 0.85, grain: 0.022 + 0.02 * p.fear, aberr: 0.25 + 0.6 * p.fear + this.dmg * 0.6, hurt: clamp(hurt * 0.9 - 0.15, 0, 0.8), dmg: this.dmg * 0.8, static: clamp(near_c * 0.35 * (menu ? 0 : 1) + (c.state === S.STUNNED ? 0.5 : 0), 0, 1), fade: this.state === 'defeat' ? clamp((this.defT || 0) / 2.0, 0, 1) * 0.85 : this.fade, fear: rm ? 0 : p.fear, bright: 1.0 };
+    const post = { vig: p.hidden ? 1.0 : 0.85, grain: 0.011 + 0.02 * p.fear, aberr: 0.25 + 0.6 * p.fear + this.dmg * 0.6, hurt: clamp(hurt * 0.9 - 0.15, 0, 0.8), dmg: this.dmg * 0.8, static: clamp(near_c * 0.35 * (menu ? 0 : 1) + (c.state === S.STUNNED ? 0.5 : 0), 0, 1), fade: this.state === 'defeat' ? clamp((this.defT || 0) / 2.0, 0, 1) * 0.85 : this.fade, fear: rm ? 0 : p.fear, bright: 1.0 };
     r.render({ cam, chunks: this.chunks, dyn, lights, flash, env, particles: { data: pd, count: n }, post, time: t, sky: this.skyMesh });
   }
 }

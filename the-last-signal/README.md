@@ -55,6 +55,7 @@ trois volumes (général, ambiance, effets), qualité graphique (basse / moyenne
 ```bash
 npm test             # 19 tests unitaires Node (règles, collisions, navigation, IA) — sans navigateur
 npm run test:e2e     # 144 vérifications dans Chromium headless : la partie entière jouée par un bot
+node tests/e2e/survival.mjs   # partie complète avec la créature active (bot limité aux informations du joueur)
 node tools/perf.mjs  # mesure des images/seconde → docs/perf-results.json
 node tools/screenshots.mjs   # captures cadrées → screenshots/vue-*.jpg
 ```

@@ -5,8 +5,8 @@
 import { boot } from '../tests/e2e/helpers.mjs';
 import { fileURLToPath } from 'node:url';
 import { mkdirSync } from 'node:fs';
-const out = fileURLToPath(new URL('../screenshots', import.meta.url)); const only = process.argv.slice(2); mkdirSync(out, { recursive: true });
-const B = await boot({ dpr: 2 }); const { page, errors } = B;
+const oi = process.argv.indexOf('--out'); const out = oi > 0 ? process.argv[oi + 1] : fileURLToPath(new URL('../screenshots', import.meta.url)); const only = process.argv.slice(2).filter((a, i, arr) => a !== '--out' && arr[i - 1] !== '--out'); mkdirSync(out, { recursive: true });
+const B = await boot({ dpr: process.env.DPR ? +process.env.DPR : 2 }); const { page, errors } = B;
 await page.click('[data-act="new"]'); await page.click('.intro');
 await page.evaluate(() => { const g = __game; g.ui.clearTransient(); });
 // [name, x, z, lookX, lookY, lookZ, opts]
@@ -19,7 +19,9 @@ const V = [
   ['gen', 27.6, -3.6, 29.7, 1.1, -5.2, {}],
   ['yard_on', -4, 10, -20, 6, -40, { power: 1 }],
   ['building', 14, -8, 5, 1.6, -18, { power: 1 }],
-  ['achter', 84, -14, 90, 1, -20, { power: 1 }],
+  ['achter', 84.6, -14.2, 88.2, -5.6, -18.4, { power: 1 }],
+  ['bivouac', 90.6, -17.4, 89.9, -6.1, -19.6, { power: 1 }],
+  ['crates', 5.2, -21, 3.2, 0.45, -22.6, { power: 1, doors: 1 }],
   ['hall', 6, -19.5, 6, 1.5, -25, { power: 1, doors: 1 }],
   ['control', 1.5, -27.5, 0, 1.2, -32, { power: 1, doors: 1 }],
   ['locker', 10.5, -21.8, 12, 1.3, -24, { power: 1, doors: 1 }],

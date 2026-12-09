@@ -90,7 +90,7 @@ void main(){
     if(cone>0.0){
       float ring=0.9+0.1*smoothstep(0.0,0.5,abs(fract((1.0-cd)*38.0)-0.5));
       float att=uSpotPos.w*cone*ring/(1.0+0.05*d+0.011*d*d)*smoothstep(46.0,30.0,d);
-      att=1.3*att/(1.0+0.62*att); // shoulder: close surfaces stop burning out, distant ones keep their reach
+      att=1.3*att/(1.0+0.95*att); // shoulder: close surfaces stop burning out, distant ones keep their reach
       float sh=1.0;
       if(uShadowOn>0.5){
         vec4 sc=uShadowMat*vec4(vW+N*0.03,1.0); vec3 pc=sc.xyz/sc.w;

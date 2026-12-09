@@ -62,7 +62,19 @@ export function buildOutskirts(ctx) {
     ctx.addLight(x + 2.5, y + 2.4, z - 1.5, LIGHT.sodium, 8, 0.7, { group: 'always', flicker: 0.8 });
     // collapsed tent, pack, jacket
     const c = ctx.chunkFor(x, z); c.use(M.GENERIC, 0);
-    c.at(x - 2.2, y, z + 1.6, 0.6, (q) => { const t = k3(C.orange, 0.7); q.quad([-1.1, 0, -0.9], [1.1, 0, -0.9], [0.9, 0.55, 0.1], [-0.6, 0.35, 0], t); q.quad([1.1, 0, -0.9], [-1.1, 0, -0.9], [-0.6, 0.35, 0], [0.9, 0.55, 0.1], k3(t, 0.5)); q.quad([-0.6, 0.35, 0], [0.9, 0.55, 0.1], [1.1, 0, 0.9], [-1.1, 0, 0.9], k3(t, 0.85)); q.quad([0.9, 0.55, 0.1], [-0.6, 0.35, 0], [-1.1, 0, 0.9], [1.1, 0, 0.9], k3(t, 0.5)); q.use(M.METAL, 0); q.tube(0.9, 0, 0.1, 0.95, 0.9, 0.2, 0.012, 0.012, 3, C.steel); });
+    c.at(x - 2.2, y, z + 1.6, 0.6, (q) => { // ridge tent: one pole still standing, the far end collapsed
+      const t = k3(C.orange, 0.7), sh = k3(t, 0.55), A = [0, 1.05, 0.95], Bq = [0.15, 0.22, -1.0]; // ridge: high front → sagging back
+      const L0 = [-0.95, 0, 1.0], R0 = [0.95, 0, 1.0], L1 = [-1.0, 0, -1.2], R1 = [0.85, 0, -1.25], Lm = [-1.05, 0, -0.1], Rm = [1.0, 0, -0.15], Mid = [0.05, 0.5, -0.1];
+      const two = (a, b, c2, d, col) => { q.quad(a, b, c2, d, col); q.quad(d, c2, b, a, k3(col, 0.45)); };
+      two(L0, Lm, Mid, A, t); two(Lm, L1, Bq, Mid, k3(t, 0.8)); two(A, Mid, Rm, R0, sh); two(Mid, Bq, R1, Rm, k3(sh, 0.8));   // two slopes, each in two folds
+      q.tri(L1, R1, Bq, k3(t, 0.6)); q.tri(R1, L1, Bq, k3(t, 0.3));                                                   // back wall
+      two(L0, [-0.35, 0, 1.0], [-0.12, 0.62, 0.97], A, k3(t, 0.9)); two([0.5, 0, 1.6], R0, A, [0.3, 0.5, 1.3], k3(t, 0.65)); // door: one flap closed, one thrown open
+      q.box(0, 0.012, -0.1, 1.7, 0.02, 2.0, [0.1, 0.12, 0.12]);                                                       // groundsheet
+      q.blob(-0.25, 0.1, 0.2, 0.3, 0.1, 0.85, [0.1, 0.2, 0.26], r, { rings: 4, segs: 7, noise: 0.12 });                // sleeping bag
+      q.use(M.METAL, 0); q.tube(0, 0, 0.97, 0, 1.08, 0.95, 0.014, 0.014, 4, C.steel); q.tube(0.2, 0.02, -1.05, 0.9, 0.05, -1.7, 0.014, 0.014, 4, C.steel); // standing pole, fallen pole
+      for (const [gx, gz] of [[-1.5, 1.7], [1.5, 1.7], [0, 2.2]]) { q.tube(0, 1.05, 0.95, gx, 0.02, gz, 0.004, 0.004, 3, [0.5, 0.5, 0.45]); q.tube(gx, 0.14, gz, gx * 1.03, -0.05, gz * 1.02, 0.012, 0.006, 3, C.steel); } // guy lines + pegs
+      q.use(M.GENERIC, 0); q.box(0.75, 0.09, 1.55, 0.1, 0.18, 0.1, [0.14, 0.15, 0.15]); q.box(0.75, 0.2, 1.55, 0.13, 0.03, 0.13, C.metalDark); // dead lantern
+      q.box(1.05, 0.05, 1.2, 0.16, 0.1, 0.16, C.metal); q.box(1.3, 0.035, 1.42, 0.09, 0.07, 0.09, [0.55, 0.52, 0.45]); });  // stove, mug
     c.at(x - 0.3, y + 0.03, z + 0.6, 2.2, (q) => P.backpack(q));
     c.use(M.GENERIC, 0); c.blob(x + 0.5, y + 0.07, z + 0.2, 0.5, 0.08, 0.3, k3(C.teal, 1.1), r, { rings: 3, segs: 6, noise: 0.2 });
     ctx.addPickup('keycard', x + 0.5, y + 0.16, z + 0.2, { id: 'keycard', ry: 0.6 });

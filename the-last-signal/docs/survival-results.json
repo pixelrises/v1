@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-09T19:51:11.219Z",
+ "note": "Creature active for the whole run. Bot decisions use only HUD-visible information. Simulation stepped at 1/60 s.",
+ "consoleErrors": [],
+ "runs": [
+  {
+   "run": 1,
+   "deaths": 1,
+   "stalls": 0,
+   "steps": [
+    {
+     "death": 1,
+     "during": "diagnostic à la console",
+     "at": {
+      "x": 2.74,
+      "y": 0.15,
+      "z": -25.31,
+      "layer": 0
+     },
+     "time": 164
+    }
+   ],
+   "won": true,
+   "gameTime": 421,
+   "hits": 0,
+   "decoysThrown": 0,
+   "notes": 1,
+   "policy": {
+    "hides": 0,
+    "hideTime": 0,
+    "flees": 0,
+    "decoys": 0,
+    "heals": 0,
+    "batteries": 1,
+    "lastHealth": 100,
+    "fleeT": 0
+   }
+  }
+ ]
+}

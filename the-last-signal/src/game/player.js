@@ -103,7 +103,7 @@ export class Player {
     const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw);
     out.pos[0] = cam.pos[0] + cy * 0.2 + this.lightDir[0] * 0.15; out.pos[1] = cam.pos[1] - 0.2; out.pos[2] = cam.pos[2] - sy * 0.2 + this.lightDir[2] * 0.15;
     out.dir[0] = this.lightDir[0]; out.dir[1] = this.lightDir[1]; out.dir[2] = this.lightDir[2];
-    out.intensity = this.light && this.battery > 0 ? 1.3 * this.flick * (0.55 + 0.45 * clamp(this.battery / 35, 0, 1)) : 0;
+    out.intensity = this.light && this.battery > 0 ? 2.0 * this.flick * (0.55 + 0.45 * clamp(this.battery / 35, 0, 1)) : 0;
     return out;
   }
 }

@@ -92,10 +92,15 @@ export function doorFrame(g, w, col) { // around an opening centred on local ori
 
 // ---- small props (local origin on the floor) ----
 export function crate(g, s, rnd, col = C.wood) {
-  g.use(M.WOOD, 0); const c = k3(col, 0.7 + rnd() * 0.5);
-  g.box(0, s / 2, 0, s, s, s, c);
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.box(sx * s * 0.47, s / 2, sz * s * 0.47, s * 0.09, s * 1.02, s * 0.09, k3(c, 0.7));
-  g.box(0, s * 0.98, 0, s * 1.03, s * 0.07, s * 1.03, k3(c, 0.8));
+  g.use(M.WOOD, 0); const c = k3(col, 0.7 + rnd() * 0.5), d = k3(c, 0.68), e = s * 0.012;
+  g.box(0, s / 2, 0, s * 0.94, s * 0.94, s * 0.94, k3(c, 0.82)); // recessed core
+  for (let i = 0; i < 4; i++) { const y = s * (0.14 + i * 0.24); // four boards per side, with gaps
+    g.box(0, y, s * 0.48, s * 0.96, s * 0.2, e * 2, c); g.box(0, y, -s * 0.48, s * 0.96, s * 0.2, e * 2, c);
+    g.box(s * 0.48, y, 0, e * 2, s * 0.2, s * 0.96, k3(c, 0.92)); g.box(-s * 0.48, y, 0, e * 2, s * 0.2, s * 0.96, k3(c, 0.92)); }
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.box(sx * s * 0.47, s / 2, sz * s * 0.47, s * 0.09, s * 1.02, s * 0.09, d); // corner posts
+  g.box(0, s * 0.985, 0, s * 1.03, s * 0.06, s * 1.03, k3(c, 0.8)); // lid
+  for (const sx of [-0.3, 0.3]) g.box(sx * s, s * 1.02, 0, s * 0.1, s * 0.03, s * 1.03, d); // lid battens
+  g.use(M.METAL, 0); for (const sx of [-1, 1]) g.box(sx * s * 0.3, s * 0.5, s * 0.5, s * 0.04, s * 0.98, e, C.metalDark); // steel straps
 }
 export function drum(g, rnd, col = C.teal) {
   g.use(M.RUST, 0); const c = k3(col, 0.7 + rnd() * 0.5);
@@ -233,7 +238,15 @@ export function tarpShape(g, rnd, col = C.cloth) { // something left under a tar
   g.use(M.GENERIC, 0); g.blob(0, 0.16, 0, 0.95, 0.24, 0.42, col, rnd, { rings: 4, segs: 8, noise: 0.18 });
 }
 export function backpack(g, col = C.orange) {
-  g.use(M.GENERIC, 0); g.box(0, 0.24, 0, 0.36, 0.48, 0.22, col); g.box(0, 0.2, 0.13, 0.26, 0.26, 0.06, k3(col, 0.75)); g.box(0, 0.5, 0, 0.3, 0.06, 0.2, k3(col, 0.6));
+  const d = k3(col, 0.6), k = C.black;
+  g.use(M.GENERIC, 0);
+  g.box(0, 0.25, 0, 0.36, 0.5, 0.2, col); g.box(0, 0.5, 0, 0.3, 0.07, 0.17, k3(col, 0.85));       // body + lid
+  g.box(0, 0.19, 0.125, 0.27, 0.24, 0.06, k3(col, 0.75)); g.box(0, 0.3, 0.157, 0.2, 0.012, 0.004, k); // front pocket + zip
+  for (const sx of [-1, 1]) { g.box(sx * 0.2, 0.18, 0.02, 0.05, 0.2, 0.12, d);                      // side pockets
+    g.box(sx * 0.1, 0.27, -0.108, 0.045, 0.42, 0.016, k); g.box(sx * 0.1, 0.5, 0.0, 0.03, 0.02, 0.2, k); } // shoulder straps + lid straps
+  g.box(0, 0.56, -0.02, 0.4, 0.11, 0.11, [0.12, 0.2, 0.16]);                                       // rolled mat on top
+  for (const sx of [-0.13, 0.13]) g.box(sx, 0.56, -0.02, 0.02, 0.12, 0.12, k);
+  g.use(M.METAL, 0); g.box(0.2, 0.36, 0.09, 0.012, 0.05, 0.03, C.steel);                            // carabiner
 }
 export function handRadio(g, emi = 0) {
   g.use(M.METAL, 0); g.box(0, 0.09, 0, 0.07, 0.18, 0.04, C.metalDark); g.cyl(0.02, 0.18, 0, 0.14, 0.006, 0.004, 4, C.black);

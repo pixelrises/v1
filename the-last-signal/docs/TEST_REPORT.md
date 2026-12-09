@@ -43,6 +43,12 @@ sans échelle (soubassement peint + cimaise) ; pupitre de couplage aux repères 
 interférences qui masquaient la créature ; membres de la créature trop filiformes.
 Reste perfectible : voir « Limites connues ».
 
+## Séance de finition (objets, lampe, partie avec créature active)
+- **Objets remodelés** : caisses (planches, montants, sangles acier), tente du bivouac (faîtière, rabats, tapis de sol, sac de couchage, haubans, piquets, lanterne, réchaud), sac à dos, trousse de soin, pile. Vérifiés sur les vues `vue-crates`, `vue-bivouac`, `vue-achter`.
+- **Lampe torche** : la passe précédente l'avait rendue trop faible dehors (le sol du site d'Achter restait noir). Puissance relevée (1,3 → 2,0) et épaulement resserré dans le shader pour que les murs proches ne brûlent pas. Compromis assumé : un point chaud subsiste au centre du faisceau à moins d'un mètre d'une surface claire.
+- **Partie complète avec la créature active** (`node tests/e2e/survival.mjs`, résultat dans `docs/survival-results.json`) : un bot qui ne lit que ce qu'un joueur perçoit (interférences du récepteur, santé, inventaire), sans téléportation ni état forcé. Dernière exécution : **victoire, 7 min 1 s de temps de jeu, 1 mort** (dans le hall, pendant le trajet vers la console), 0 blocage, 0 erreur console. Une seule partie a été jouée : ce n'est pas une mesure statistique de la difficulté. Le bot sprinte et ne lit pas les documents, d'où une durée bien inférieure aux 15–25 min visées pour un humain. Les compteurs « coups reçus / mises à couvert » du fichier sont remis à zéro au rechargement du point de contrôle et sous-estiment donc la partie.
+- **Défauts du bot corrigés en route** (pas du jeu) : boucle infinie quand une fenêtre de document était ouverte, et boucle infinie en fin de chemin quand le joueur se trouvait entre 0,5 et 0,6 m de la cible. Une première exécution a tourné 30 min sans rien produire à cause de cela.
+
 ## Ce qui n'a PAS pu être testé
 - **Le son à l'oreille.** Le test vérifie seulement que le contexte audio démarre et qu'aucune erreur n'est levée. Mixage, niveaux et qualité de la synthèse n'ont été entendus par personne.
 - **Les performances sur GPU réel** (voir PERFORMANCE.md : rendu logiciel uniquement).
@@ -75,10 +81,11 @@ sauvegarde ; niveaux de difficulté ; localisation (français uniquement) ; sous
 npm test
 npm run test:e2e
 node tools/perf.mjs
-node tools/screenshots.mjs road gate yard_on building guard gen control under1 coupling tower pad creature_far
+node tools/screenshots.mjs
+node tests/e2e/survival.mjs 1
 ```
 
 ## Preuves
-- `docs/test-results.json`, `docs/perf-results.json` (générés par les commandes ci-dessus).
+- `docs/test-results.json`, `docs/perf-results.json`, `docs/survival-results.json` (générés par les commandes ci-dessus).
 - `screenshots/01…14-*.png` : pris **pendant** la partie jouée par le bot (cadrage brut du bot ; les sous-titres s'y accumulent parce que la simulation est accélérée).
 - `screenshots/vue-*.jpg` : vues **mises en scène** (téléportation, état forcé) pour montrer chaque zone.

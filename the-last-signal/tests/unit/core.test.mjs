@@ -115,3 +115,13 @@ test('navgrid: nearestWalkablePoint returns a finite world point next to an obst
   assert.ok(Math.hypot(p[0] - 10, p[2] - 10) < 3.5);
   assert.equal(nav.nearestWalkablePoint(10, 10, 1, 0), null); // nothing walkable within 1 cell
 });
+
+test('models: procedural props have finite vertices and in-range indices', async () => {
+  const { helicopterGeo, rotorGeo, viewFlashlightGeo } = await import('../../src/game/content.js');
+  for (const [name, g] of [['helicopter', helicopterGeo()], ['rotor', rotorGeo()], ['flashlight', viewFlashlightGeo()]]) {
+    const n = g.pos.length / 3;
+    assert.ok(n > 0, `${name}: empty`);
+    assert.ok(g.pos.every(Number.isFinite) && g.nrm.every(Number.isFinite), `${name}: non-finite vertex data`);
+    assert.ok(g.idx.length % 3 === 0 && g.idx.every((i) => i >= 0 && i < n), `${name}: bad index`);
+  }
+});

@@ -209,7 +209,7 @@ function buildTechBuilding(b) {
   b.place({ o: box(2.2, 1.0, 1.4, M.METAL, [0.6, 0.62, 0.6], { bottom: true }) }, [8, top + 0.24, -104]);
   b.place({ o: cylinder(0.25, 0.25, 1.4, 10, M.METAL, [0.6, 0.6, 0.6]) }, [22, top + 0.24, -95]);
   // ceiling (inside) — thin slab under the roof gives interiors a proper ceiling
-  b.place({ o: box(x1 - x0, 0.04, z1 - z0, M.PLAIN, [0.6, 0.6, 0.58]) }, [(x0 + x1) / 2, top - 0.02, (z0 + z1) / 2]);
+  b.place({ o: box(x1 - x0, 0.04, z1 - z0, M.PLAIN, [0.42, 0.42, 0.41]) }, [(x0 + x1) / 2, top - 0.02, (z0 + z1) / 2]);
   // entrance canopy + step
   b.place({ o: box(3.4, 0.15, 1.6, M.CONCRETE, [0.7, 0.7, 0.68]) }, [15, fy + 2.7, z1 + 0.8]);
   b.light([15, fy + 2.4, z1 + 1.0], [1, 0.9, 0.75], 7, 1.8, 'power');
@@ -229,7 +229,7 @@ function buildTechBuilding(b) {
   const roomLights = [[15, -93.5], [6, -93.5], [24, -93.5], [9, -98.5], [20, -98.5], [6, -105], [12, -105], [22, -105]];
   for (const [x, z] of roomLights) {
     b.group('power').append(box(1.2, 0.04, 0.3, M.PLAIN | EMISSIVE, [0.95, 1.0, 0.95]), T([x, top - 0.05, z]));
-    b.light([x, top - 0.4, z], [0.92, 0.97, 1.0], 8, 1.6, 'power', { flicker: x === 20 ? 0.5 : 0 });
+    b.light([x, top - 0.9, z], [0.92, 0.97, 1.0], 8, 1.35, 'power', { flicker: x === 20 ? 0.5 : 0 });
   }
 
   // ---- Lobby ----

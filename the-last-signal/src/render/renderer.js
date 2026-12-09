@@ -94,9 +94,21 @@ export class Renderer {
   }
 
   // chunks: [{ opaque: Geo|null, cutout: Geo|null, min, max }]
+  // Level culling: the other layer is only drawn near a portal (stairwells) where both can be seen.
+  setPortals(boxes, undergroundY) { this.portals = boxes; this.undergroundY = undergroundY; }
+  _updateLayerCull(camPos) {
+    if (!this.portals) { this.layerCull = null; return; }
+    const layer = camPos[1] < this.undergroundY + 0.5 ? 1 : 0;
+    let both = false;
+    for (const b of this.portals) {
+      const dx = Math.max(b.minX - camPos[0], 0, camPos[0] - b.maxX), dz = Math.max(b.minZ - camPos[2], 0, camPos[2] - b.maxZ);
+      if (Math.hypot(dx, dz) < 12) { both = true; break; }
+    }
+    this.layerCull = { layer, both };
+  }
   setStaticChunks(chunks) {
     this.staticChunks = chunks.map((c) => ({
-      min: c.min, max: c.max,
+      min: c.min, max: c.max, layer: c.layer || 0,
       opaque: c.opaque && c.opaque.idx.length ? this.createMesh(c.opaque) : null,
       cutout: c.cutout && c.cutout.idx.length ? this.createMesh(c.cutout) : null,
       tris: ((c.opaque?.idx.length || 0) + (c.cutout?.idx.length || 0)) / 3,
@@ -193,7 +205,9 @@ export class Renderer {
 
   _drawStatic(prog, planes, camPos, maxDist, cutoutPass) {
     const gl = this.gl;
+    const lc = this.layerCull; // { layer, both } computed once per frame from the camera
     for (const c of this.staticChunks) {
+      if (lc && !lc.both && c.layer !== lc.layer) continue;
       if (planes && !aabbInFrustum(planes, c.min, c.max)) continue;
       if (camPos) {
         const cx = Math.max(c.min[0], Math.min(camPos[0], c.max[0])), cz = Math.max(c.min[2], Math.min(camPos[2], c.max[2]));
@@ -253,6 +267,7 @@ export class Renderer {
     const gl = this.gl; const q = this.q;
     this._ensureTargets();
     this.stats.draws = 0; this.stats.tris = 0; this.stats.chunks = 0;
+    this._updateLayerCull(cam.pos);
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
 
     // --- Moon shadow: ortho box around the camera, texel-snapped to avoid shimmering

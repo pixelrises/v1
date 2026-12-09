@@ -86,7 +86,7 @@ export class UI {
   }
   saving(label) { const s = $('saving'); s.hidden = false; s.textContent = label; s.style.animation = 'none'; void s.offsetWidth; s.style.animation = ''; clearTimeout(this.saveT); this.saveT = setTimeout(() => { s.hidden = true; }, 3000); }
   _hud(h) {
-    const hp = $('hpFill'); hp.style.width = `${h.health}%`; hp.classList.toggle('low', h.health < 35);
+    const hp = $('hpFill'); hp.style.width = `${Math.max(0, Math.min(100, h.health))}%`; hp.classList.toggle('low', h.health < 35);
     const st = $('stFill'); st.style.width = `${h.stamina}%`; st.classList.toggle('low', h.exhausted);
     const bat = $('battery'); bat.style.visibility = h.hasFlash ? 'visible' : 'hidden'; bat.classList.toggle('off', !h.flashOn);
     const bf = $('batFill'); bf.style.width = `${h.battery}%`; bf.classList.toggle('low', h.battery < 15);
@@ -119,7 +119,7 @@ export class UI {
   closeNote() { if (!this.isOpen('note')) return; this.show('note', false); const f = this.noteClose; this.noteClose = null; f?.(); }
 
   // ---------- puzzles ----------
-  closePuzzle() { for (const id of ['keypad', 'breakers', 'dial']) this.show(id, false); if (this.puzzleKeys) { window.removeEventListener('keydown', this.puzzleKeys, true); this.puzzleKeys = null; } if (this.dialWheel) { window.removeEventListener('wheel', this.dialWheel); this.dialWheel = null; } cancelAnimationFrame(this.dialRaf); }
+  closePuzzle() { for (const id of ['keypad', 'breakers', 'dial']) this.show(id, false); if (this.puzzleKeys) { window.removeEventListener('keydown', this.puzzleKeys, true); this.puzzleKeys = null; } if (this.dialWheel) { window.removeEventListener('wheel', this.dialWheel); this.dialWheel = null; } cancelAnimationFrame(this.dialRaf); if (this.dialKeyUp) { window.removeEventListener('keyup', this.dialKeyUp); this.dialKeyUp = null; } }
   _puzzleKeys(fn) {
     if (this.puzzleKeys) window.removeEventListener('keydown', this.puzzleKeys, true); // never stack handlers
     this.puzzleKeys = (e) => { if (fn(e) !== false) { e.preventDefault(); e.stopPropagation(); } }; window.addEventListener('keydown', this.puzzleKeys, true); }
@@ -182,11 +182,12 @@ export class UI {
     let v = start, vel = 0; const keys = new Set();
     const cv = $('dialScope'); const ctx = cv.getContext('2d'); const needle = $('dialNeedle'); const read = $('dialRead');
     const strength = () => Math.max(0, Math.cos(Math.min(Math.PI / 2, Math.abs(v - target) * 5.2))) ** 3;
-    let t = 0, tickT = 0;
-    const frame = () => {
-      t += 1 / 60; tickT -= 1 / 60;
+    let t = 0, tickT = 0, last = performance.now(), acc = 0;
+    const frame = (now = performance.now()) => {
+      // fixed 60 Hz sub-steps: the dial turns at the same speed on 60 Hz and 144 Hz screens
+      acc = Math.min(0.1, acc + (now - last) / 1000); last = now;
       const dir = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
-      vel = vel * 0.86 + dir * 0.0009; v = Math.min(1, Math.max(0, v + vel));
+      while (acc >= 1 / 60) { acc -= 1 / 60; t += 1 / 60; tickT -= 1 / 60; vel = vel * 0.86 + dir * 0.0009; v = Math.min(1, Math.max(0, v + vel)); }
       const s = strength();
       needle.style.left = `${v * 100}%`; read.textContent = `SIGNAL ${Math.round(s * 100)}%${s > 0.95 ? '  — PRESS E TO LOCK' : ''}`;
       // oscilloscope: noise collapses into a clean carrier as alignment improves
@@ -201,11 +202,11 @@ export class UI {
     const exit = () => { this.closePuzzle(); close(); };
     this.dialWheel = (e) => { v = Math.min(1, Math.max(0, v + Math.sign(e.deltaY) * 0.006)); };
     window.addEventListener('wheel', this.dialWheel, { passive: true });
-    const up = (e) => keys.delete(e.code); window.addEventListener('keyup', up);
+    const up = (e) => keys.delete(e.code); this.dialKeyUp = up; window.addEventListener('keyup', up);
     this._puzzleKeys((e) => {
       if (['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight'].includes(e.code)) keys.add(e.code);
-      else if (e.code === 'KeyE' || e.key === 'Enter') { if (strength() > 0.95) { window.removeEventListener('keyup', up); this.closePuzzle(); lock(); } }
-      else if (e.key === 'Escape' || e.code === 'Tab') { window.removeEventListener('keyup', up); exit(); }
+      else if (e.code === 'KeyE' || e.key === 'Enter') { if (strength() > 0.95) { this.closePuzzle(); lock(); } }
+      else if (e.key === 'Escape' || e.code === 'Tab') { exit(); }
       else return false;
     });
     this._dialSet = (x) => { v = x; }; this._dialTarget = target;

@@ -6,7 +6,8 @@ import { Renderer } from '../render/renderer.js';
 import { ITEM_MODELS } from '../world/props.js';
 import { T } from '../render/geometry.js';
 import { mat4, clamp, dist, damp, lerp, norm } from '../core/math.js';
-import { SPOTS, UG, inRect, COMPOUND, PLATEAU, HELIPAD } from '../world/layout.js';
+import { SPOTS, UG, inRect, COMPOUND, PLATEAU, HELIPAD, HOLES } from '../world/layout.js';
+import { UNDERGROUND_Y } from '../world/builder.js';
 import { Player } from '../player/player.js';
 import { Doors } from './doors.js';
 import { Creature, regionOf } from '../ai/creature.js';
@@ -42,6 +43,9 @@ export class Game {
     await new Promise((r) => setTimeout(r, 0));
     onProgress(0.88, 'Uploading geometry');
     this.renderer.setStaticChunks(this.world.chunks);
+    // portals between the surface and the underground (both levels are drawn near them only)
+    const es = this.world.exitStair;
+    this.renderer.setPortals([...HOLES, ...(es ? [{ minX: es.x0 - 4, maxX: es.x1 + 4, minZ: es.z0 - 2, maxZ: es.z1 + 2 }] : [])], UNDERGROUND_Y);
     this.world.chunks = null; // free CPU copies
     onProgress(0.94, 'Waking things up');
     this._initDynamic();
@@ -96,7 +100,7 @@ export class Game {
   }
   hasSave() { return !!parseSave(this.storage?.getItem(SAVE_KEY)); }
   continueGame() { const s = parseSave(this.storage?.getItem(SAVE_KEY)); if (!s) return false; this._reset(s); this.toast('Checkpoint loaded'); return true; }
-  retry() { const s = this.checkpoint || parseSave(this.storage?.getItem(SAVE_KEY)); if (!s) { this.newGame(); return; } s.stats = { ...s.stats, deaths: (this.stats?.deaths || 0) + 0 }; this._reset(JSON.parse(JSON.stringify(s))); }
+  retry() { const s = this.checkpoint || parseSave(this.storage?.getItem(SAVE_KEY)); if (!s) { this.newGame(); return; } s.stats = { ...s.stats, deaths: this.stats?.deaths || 0 }; this._reset(JSON.parse(JSON.stringify(s))); }
 
   _reset(s) {
     this.stage = s.stage; this.flags = { ...s.flags }; this.inv = new Inventory(s.inventory);
@@ -551,11 +555,13 @@ export class Game {
     const pos = [lerp(start[0], pad[0], ease), lerp(start[1], pad[1] + 0.05, Math.pow(t, 0.6) * ease), lerp(start[2], pad[2], ease)];
     if (st === 'board' || st === 'done') { pos[0] = pad[0]; pos[1] = pad[1] + 0.05; pos[2] = pad[2]; }
     const yaw = Math.atan2(start[0] - pad[0], start[2] - pad[2]);
-    mat4.compose(H.body.model, pos, 0, yaw, 0); H.body.bsphere = [pos[0], pos[1], pos[2], 8];
+    const fx = -Math.sin(yaw), fz = -Math.cos(yaw); // nose direction (model faces -Z)
+    const flying = st === 'survive' ? 1 - t : 0; // nose-down while approaching, level once landed
+    mat4.compose(H.body.model, pos, -0.14 * flying, yaw, 0); H.body.bsphere = [pos[0], pos[1], pos[2], 8];
     this.heliT += dt * 18; mat4.compose(H.rotor.model, [pos[0], pos[1] + 2.5, pos[2]], 0, this.heliT, 0); H.rotor.bsphere = [pos[0], pos[1], pos[2], 8];
     if (this.surviveT > SURVIVE_TIME - 45 || st !== 'survive') this.audio.loop('heli', 'helicopter', this.surviveT > SURVIVE_TIME - 30 ? pos : [pad[0] - 300, pad[1] + 80, pad[2] + 220], true);
-    this.heliLight.on = H.body.visible; this.heliLight.pos = [pos[0], pos[1] - 0.5, pos[2] - 1]; this.heliLight.intensity = 6;
-    this.heliGlow.on = H.body.visible; this.heliGlow.pos = [pos[0], pos[1] + 0.3, pos[2] - 2]; this.heliGlow.intensity = 3;
+    this.heliLight.on = H.body.visible; this.heliLight.pos = [pos[0] + fx * 1.5, pos[1] - 0.4, pos[2] + fz * 1.5]; this.heliLight.intensity = 6;
+    this.heliGlow.on = H.body.visible; this.heliGlow.pos = [pos[0] + fx * 2.6, pos[1] + 0.6, pos[2] + fz * 2.6]; this.heliGlow.intensity = 3;
   }
 
   _updateCreature(dt) {
@@ -600,6 +606,9 @@ export class Game {
     this.closePuzzle(); this.ui.closeNote?.();
     this.state = 'dead'; this.deadT = 0; this.stats.deaths++;
     if (this.checkpoint) this.checkpoint.stats = { ...this.checkpoint.stats, deaths: this.stats.deaths };
+    // keep the death count if the player quits and continues later
+    const stored = parseSave(this.storage?.getItem(SAVE_KEY));
+    if (stored && stored.stage === this.checkpoint?.stage) { stored.stats = { ...stored.stats, deaths: this.stats.deaths }; try { this.storage.setItem(SAVE_KEY, serializeSave(stored)); } catch { /* storage full or disabled */ } }
     this.input.unlock?.(); this.audio.play('screech', [this.creature.pos[0], this.creature.pos[1] + 2, this.creature.pos[2]]);
     setTimeout(() => this.ui.showDeath(), 1600);
   }
@@ -689,7 +698,7 @@ export class Game {
     // post
     const pp = S.post;
     pp.exposure = 1.0 * set.brightness; pp.gamma = 1;
-    pp.fear = this.fear; pp.damage = P.damageFlash; pp.health = P.health / 100;
+    pp.fear = this.fear; pp.damage = P.damageFlash; pp.health = clamp(P.health / 100, 0, 1);
     pp.grain = 0.05 + this.fear * 0.04;
     const c = this.creature; const cd = c.active && c.visible ? dist(c.pos, P.pos) : 99;
     pp.static = clamp(1 - cd / 14, 0, 1) * 0.6 + (this.flags.transmitting ? 0.15 : 0);

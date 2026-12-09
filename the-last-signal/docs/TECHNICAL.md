@@ -59,6 +59,7 @@ tools/serve.mjs     serveur statique minimal (no-cache)
   | medium | 0,85 | 1536 | 1024 | oui | 95 m |
   | high | 1,0 | 2048 | 1024 | oui | 120 m |
 
+- **Culling par couche (surface / sous-sol).** Chaque chunk statique porte une couche : 0 pour la surface, 1 pour le sous-sol. Toute la géométrie souterraine est forcée en couche 1 (`builder.forceLayer`), même la partie haute d'une salle dont l'origine dépasse `UNDERGROUND_Y`. Le renderer reçoit des « portails » (`setPortals`) : les trémies d'escalier (`HOLES`) et la rampe d'évacuation. À moins de 12 m d'un portail, les deux couches sont dessinées ; ailleurs, seule celle de la caméra l'est. Mesuré sous SwiftShader : environ 780 000 triangles soumis dans la salle des relais avant, 13 000 à 20 000 après.
 - **Objets dynamiques** (portes, créature, pickups, hélicoptère, viewmodel) : liste `scene.dynamic`, avec culling par sphère englobante. Le viewmodel est rendu dans une passe à part, avec un near plane court, pour ne pas traverser les murs.
 
 ## Collisions et déplacement
@@ -73,6 +74,7 @@ tools/serve.mjs     serveur statique minimal (no-cache)
 - `NavGrid` : grille de 0,5 m sur toute la carte (600 × 850 cellules), avec une hauteur de sol par cellule (terrain, planchers, escaliers inclinés).
 - Les obstacles sont rastérisés avec une érosion du rayon de la créature. Une couche de blocage dynamique gère les portes.
 - A* octile sur tableaux typés avec tas binaire, puis lissage du chemin par ligne de vue. `findPath` renvoie un chemin partiel (`.partial`) s'il ne trouve pas de chemin complet.
+- `nearestWalkable` renvoie un **index** de cellule (ou -1) ; `nearestWalkablePoint` renvoie le centre `[x, y, z]` de cette cellule (ou `null`). Les points de patrouille et la récupération quand la créature est bloquée passent par `nearestWalkablePoint` : l'ancien usage d'un index comme vecteur produisait des points `NaN`.
 - `nearestWalkable` et `randomPointNear` font les recherches locales, filtrées par bande de hauteur pour distinguer surface et sous-sol.
 
 ## IA de la créature (`src/ai/creature.js`)

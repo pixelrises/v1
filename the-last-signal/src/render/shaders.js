@@ -393,14 +393,15 @@ void main(){
   // grade: cool shadows, slight warm highlights
   float l = dot(col, vec3(0.299, 0.587, 0.114));
   col = mix(col, col * vec3(0.92, 1.0, 1.08), (1.0 - l) * 0.35);
-  float sat = mix(1.0, 0.25, (1.0 - uHealth) * 0.8);
+  float hp = clamp(uHealth, 0.0, 1.0);
+  float sat = mix(1.0, 0.25, (1.0 - hp) * 0.8);
   col = mix(vec3(l), col, sat);
   col = pow(max(col, 0.0), vec3(1.0 / (2.2 * uGamma)));
   // vignette, fear pulse, damage
   float vig = smoothstep(0.85, 0.2, r2 * (1.6 + uFear * 1.2));
   col *= mix(0.55, 1.0, vig);
   float pulse = 0.5 + 0.5 * sin(uTime * 7.0);
-  col = mix(col, vec3(0.25, 0.0, 0.0), smoothstep(0.15, 0.6, r2) * (uDamage * 0.85 + (1.0 - uHealth) * 0.35 * pulse));
+  col = mix(col, vec3(0.25, 0.0, 0.0), smoothstep(0.15, 0.6, r2) * (uDamage * 0.85 + (1.0 - hp) * 0.35 * pulse));
   // signal interference
   if (uStatic > 0.0) {
     float line = step(0.5, fract(uv.y * uRes.y * 0.25 + uTime * 30.0)) * 0.05;

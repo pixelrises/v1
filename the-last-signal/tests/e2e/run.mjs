@@ -6,6 +6,7 @@ import { launch } from './lib.mjs';
 
 const SHOTS = new URL('../../docs/screenshots/', import.meta.url).pathname;
 fs.mkdirSync(SHOTS, { recursive: true });
+for (const f of fs.readdirSync(SHOTS)) if (f.startsWith('FAIL_')) fs.unlinkSync(SHOTS + f); // stale failures from older runs
 const results = [];
 let page, ctx;
 const ev = (fn, arg) => page.evaluate(fn, arg);
@@ -357,6 +358,31 @@ await test('save & continue across a page reload', async () => {
   await page.keyboard.press('Escape'); await page.waitForTimeout(150);
   await clickUI('#pause [data-action="quit"]'); await page.waitForTimeout(200);
   assert(await ev(() => document.getElementById('menu').classList.contains('show')), 'quit to menu failed');
+});
+
+await test('AI soak: 180 s of simulated play — no NaN, no fall-through, no long stalls, varied states', async () => {
+  const r = await ev(() => {
+    const T = window.__TLS, g = T.game; T.startNew();
+    Object.assign(g.flags, { power: true, generator: true, frontDoor: true }); g.setStage('repairs', { save: false });
+    g.player.health = 1e9; g.player.hasFlashlight = true; g.creature.spawn([-20, 0, -80], 'patrol');
+    const spots = [[-20, 0, -60], [15, 0.12, -93], [21, -8, -130], [40, -8, -141], [0, 0, -45], [30, 0, -70]];
+    const states = new Set(); const bad = []; let still = 0, maxStill = 0, prev = g.creature.pos.slice();
+    for (let t = 0; t < 180; t++) {
+      if (t % 30 === 0) { const s = spots[(t / 30) % spots.length]; T.teleport(s[0], s[1], s[2], t); g.player.flashOn = t % 60 === 0; }
+      T.hold('forward', t % 7 < 4); T.hold('sprint', t % 20 < 3); if (t % 5 === 0) g.player.yaw += 1.3;
+      T.step(1); g.player.health = 1e9;
+      const c = g.creature; states.add(c.state);
+      if (!c.pos.every(Number.isFinite)) bad.push('nan@' + t);
+      if (c.visible && c.pos[1] < -12) bad.push('fell@' + t);
+      const mv = Math.hypot(c.pos[0] - prev[0], c.pos[2] - prev[2]); prev = c.pos.slice();
+      if (mv < 0.05 && ['patrol', 'investigate', 'search', 'return', 'chase'].includes(c.state)) maxStill = Math.max(maxStill, ++still); else still = 0;
+    }
+    T.hold('forward', false); T.hold('sprint', false);
+    return { states: [...states], bad, maxStill };
+  });
+  assert(r.bad.length === 0, 'invalid creature positions: ' + r.bad.join(','));
+  assert(r.maxStill <= 8, 'creature stalled for ' + r.maxStill + ' s');
+  assert(r.states.length >= 4, 'too few behaviour states: ' + r.states.join(','));
 });
 
 await test('no console errors during the whole session', async () => {

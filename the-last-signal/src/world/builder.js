@@ -7,6 +7,7 @@ import { MAP, ROAD_INFO, ROAD_WIDTH, COMPOUND, inRect, closestOnPolyline, TRAIL_
 import { highMask } from './terrain.js';
 
 export const CHUNK = 32;
+export const UNDERGROUND_Y = -3.2; // geometry below this belongs to the underground layer
 
 export class WorldBuilder {
   constructor(terrain, collision) {
@@ -15,11 +16,13 @@ export class WorldBuilder {
     this.navFloors = []; this.lights = []; this.glows = []; this.anchors = {};
     this.doors = []; this.groups = {}; this.sounds = []; this.hidingSpots = []; this.zones = [];
   }
-  _chunk(x, z) {
+  // layer 0 = surface, 1 = underground (lets the renderer skip a whole level that cannot be seen)
+  _chunk(x, z, y = 0) {
     const ix = Math.floor((x - MAP.minX) / CHUNK), iz = Math.floor((z - MAP.minZ) / CHUNK);
-    const k = ix + ',' + iz;
+    const layer = this.forceLayer ?? (y < UNDERGROUND_Y ? 1 : 0);
+    const k = ix + ',' + iz + ',' + layer;
     let c = this.chunks.get(k);
-    if (!c) { c = { opaque: new Geo(), cutout: new Geo(), min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] }; this.chunks.set(k, c); }
+    if (!c) { c = { opaque: new Geo(), cutout: new Geo(), min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity], layer }; this.chunks.set(k, c); }
     return c;
   }
   _grow(c, g, from) {
@@ -29,7 +32,7 @@ export class WorldBuilder {
   }
   // Add a prop part {o, c} with matrix m. Chunk chosen by the transformed origin.
   add(p, m) {
-    const x = m[12], z = m[14]; const c = this._chunk(x, z);
+    const x = m[12], z = m[14]; const c = this._chunk(x, z, m[13]);
     if (p.o && p.o.idx.length) { const n = c.opaque.vertexCount; c.opaque.append(p.o, m); this._grow(c, c.opaque, n); }
     if (p.c && p.c.idx.length) { const n = c.cutout.vertexCount; c.cutout.append(p.c, m); this._grow(c, c.cutout, n); }
   }
@@ -158,7 +161,8 @@ export class WorldBuilder {
     for (let i = 0; i < g.idx.length; i += 3) {
       const a = g.idx[i], b = g.idx[i + 1], c = g.idx[i + 2];
       const x = (g.pos[a * 3] + g.pos[b * 3] + g.pos[c * 3]) / 3, z = (g.pos[a * 3 + 2] + g.pos[b * 3 + 2] + g.pos[c * 3 + 2]) / 3;
-      const ch = this._chunk(x, z);
+      const y = (g.pos[a * 3 + 1] + g.pos[b * 3 + 1] + g.pos[c * 3 + 1]) / 3;
+      const ch = this._chunk(x, z, y);
       let bk = buckets.get(ch); if (!bk) { bk = { map: new Map(), geo: new Geo() }; buckets.set(ch, bk); }
       const nidx = [];
       for (const v of [a, b, c]) {

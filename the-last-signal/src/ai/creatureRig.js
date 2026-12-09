@@ -4,7 +4,8 @@
 import { Geo, M, EMISSIVE, box, cylinder, sphere, T } from '../render/geometry.js';
 import { mat4, lerp, clamp } from '../core/math.js';
 
-const SKIN = [0.27, 0.25, 0.25], SKIN_D = [0.18, 0.17, 0.17], BONE = [0.78, 0.74, 0.66];
+// dark, damp hide; bone is yellowed and only catches the light at the edges (no white stick figure)
+const SKIN = [0.2, 0.19, 0.2], SKIN_D = [0.12, 0.115, 0.12], BONE = [0.5, 0.46, 0.39];
 
 function seg(len, r0, r1, mat = M.FLESH, col = SKIN, segs = 7) {
   // limb segment hanging from the origin down to y = -len
@@ -43,18 +44,26 @@ function buildParts() {
   for (let i = 0; i < 3; i++) P.neck.append(box(0.04, 0.04, 0.05, M.BONE, BONE), T([0, 0.06 + i * 0.11, -0.06]));
   // head: eyeless elongated skull with a lipless jaw slit
   P.head = new Geo();
-  P.head.append(sphere(0.11, 10, 7, M.BONE, [0.7, 0.66, 0.6], bumpy(3)), T([0, 0.06, 0.07], 0, [0.9, 1.0, 1.55]));
+  P.head.append(sphere(0.11, 10, 7, M.BONE, [0.55, 0.51, 0.45], bumpy(3)), T([0, 0.06, 0.07], 0, [0.9, 1.0, 1.55]));
   P.head.append(box(0.13, 0.025, 0.2, M.FLESH, [0.05, 0.03, 0.03]), T([0, 0.0, 0.14]));
   P.head.append(sphere(0.06, 7, 5, M.FLESH, SKIN_D), T([0, -0.03, 0.12], 0, [1, 0.6, 1.6]));
   // the fan: a crown of bone plates radiating around the back of the skull (spread by scaling)
   P.fan = new Geo();
-  const N = 11;
+  // irregular plates (broken, uneven lengths) joined by a dark membrane: reads as an organ, not a sun
+  const N = 9, LEN = [0.3, 0.42, 0.36, 0.5, 0.44, 0.52, 0.34, 0.4, 0.28];
+  const MEMB = [0.16, 0.09, 0.09];
   for (let i = 0; i < N; i++) {
-    const a = -Math.PI * 0.62 + (i / (N - 1)) * Math.PI * 1.24;
-    const len = 0.34 + 0.1 * Math.cos(a * 1.4);
-    const g = new Geo(); g.append(box(0.035, len, 0.012, M.BONE, BONE, { bottom: true }));
-    g.append(box(0.012, len * 0.9, 0.02, M.FLESH, [0.32, 0.18, 0.16], { bottom: true }), T([0, 0, -0.012]));
+    const a = -Math.PI * 0.58 + (i / (N - 1)) * Math.PI * 1.16;
+    const len = LEN[i];
+    const g = new Geo();
+    g.append(box(0.026, len, 0.012, M.BONE, BONE, { bottom: true }));
+    g.append(cylinder(0.013, 0.0, 0.06, 4, M.BONE, BONE), T([0, len, 0])); // barbed tip
     P.fan.append(g, T([0, 0, 0], 0, 1, -0.35, -a));
+    if (i < N - 1) { // membrane between this plate and the next, slightly recessed
+      const a2 = -Math.PI * 0.58 + ((i + 0.5) / (N - 1)) * Math.PI * 1.16;
+      const ml = Math.min(LEN[i], LEN[i + 1]) * 0.78;
+      P.fan.append(box(0.15 * ml / 0.4, ml, 0.006, M.FLESH, MEMB, { bottom: true }), T([0, 0, -0.008], 0, 1, -0.35, -a2));
+    }
   }
   P.fan.append(sphere(0.05, 6, 4, M.BONE, BONE));
   // limbs

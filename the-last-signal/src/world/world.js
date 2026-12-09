@@ -17,7 +17,7 @@ export function buildWorld(onStage = () => {}) {
   const collision = new CollisionWorld(terrain);
   const b = new WorldBuilder(terrain, collision);
   // underground first: it registers the service-exit terrain hole before the terrain mesh is built
-  buildUnderground(b); mark('underground');
+  b.forceLayer = 1; buildUnderground(b); b.forceLayer = null; mark('underground');
   buildCompound(b); mark('compound');
   buildRidge(b); mark('ridge');
   buildForest(b); mark('forest');

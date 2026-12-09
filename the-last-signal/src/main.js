@@ -4,7 +4,7 @@ import { Game } from './game/game.js';
 import { UI } from './ui/ui.js';
 import { Input } from './player/input.js';
 import { AudioEngine } from './audio/audio.js';
-import { loadSettings, saveSettings, DEFAULT_SETTINGS, SAVE_KEY, parseSave } from './game/state.js';
+import { loadSettings, saveSettings, DEFAULT_SETTINGS, SAVE_KEY, SETTINGS_KEY, parseSave } from './game/state.js';
 import { STAGES, NOTES } from './game/story.js';
 
 const params = new URLSearchParams(location.search);
@@ -16,6 +16,8 @@ const ui = new UI();
 const input = new Input(canvas);
 const audio = new AudioEngine();
 const settings = loadSettings(storage);
+// first launch: follow the OS "reduce motion" preference until the player chooses otherwise
+try { if (!storage?.getItem(SETTINGS_KEY) && window.matchMedia('(prefers-reduced-motion: reduce)').matches) settings.reduceMotion = true; } catch { /* matchMedia unavailable */ }
 const game = new Game({ canvas, ui, audio, input, settings, storage, test: TEST });
 let mode = 'loading'; // loading | menu | playing | paused | journal | over
 let returnTo = 'menu';

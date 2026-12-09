@@ -1,0 +1,133 @@
+# THE LAST SIGNAL : rapport de livraison
+
+Rapport factuel du benchmark. Tout ce qui est affirmé ici a été exécuté dans ce dépôt. Ce qui n'a pas pu être vérifié est listé à part, en fin de document.
+
+## 1. Environnement de test
+
+| Élément | Valeur |
+|---|---|
+| Machine | conteneur Linux, Intel Xeon 2,30 GHz, 4 cœurs, **aucun GPU** |
+| Navigateur | Chromium préinstallé, piloté par Playwright (installation globale, aucune dépendance ajoutée) |
+| WebGL | ANGLE sur **SwiftShader** (rastériseur logiciel, CPU) |
+| Node.js | serveur statique `server.mjs`, tests unitaires `node --test` |
+
+Conséquence : tous les chiffres de FPS ci-dessous mesurent un rendu **logiciel**. Ils ne disent rien du FPS sur une vraie carte graphique (voir § 8).
+
+## 2. Commandes
+
+```bash
+npm start            # jeu sur http://localhost:5173
+npm test             # tests unitaires
+npm run test:e2e     # scénarios navigateur + captures → docs/screenshots/, résultats → docs/e2e-results.json
+npm run perf         # mesure par preset et par zone → docs/perf-results.json
+```
+
+## 3. Tests exécutés
+
+### Tests unitaires (`tests/unit/core.test.mjs`)
+
+10 tests, **10 réussis** : maths (clamp, lerp, smoothstep, angleDiff, inversion de matrice), collisions (mur, marches basses franchissables et hautes bloquantes, cylindres), navigation (A* qui contourne un obstacle, portes bloquantes, `nearestWalkablePoint`), inventaire, sauvegardes (aller-retour, contrôle de version, données corrompues), réglages (valeurs par défaut, persistance, stockage corrompu), modèles procéduraux (sommets finis, indices valides).
+
+### Tests navigateur (`tests/e2e/run.mjs`)
+
+18 scénarios dans un vrai Chromium. Les messages `console.error` et les `pageerror` sont collectés sur toute la session ; le dernier scénario échoue s'il y en a un seul. Un scénario en échec laisse une capture `FAIL_*.png`.
+
+E2E_TABLE
+
+Les résultats bruts sont dans `docs/e2e-results.json`.
+
+**Couverture par exigence du brief** :
+
+| Exigence | Où c'est vérifié |
+|---|---|
+| Démarrage, menus | startup, menus (réglages, aide, persistance après rechargement) |
+| Déplacements, collisions | movement (marche, sprint et endurance, accroupi, vraies touches clavier), collisions (murs ; l'arbre tombé ne se passe qu'accroupi) |
+| Interactions, inventaire, ressources | interaction (viser le camion, prendre la lampe avec la vraie touche E, lire et fermer la note), inventory & resources (ramassages, bandage, changement de pile, lancer de bouteille) |
+| Objectifs, progression | new game (HUD, objectif, radio d'intro), apparition scriptée, trois scénarios de progression : enceinte, courant, clavier, console, clés, badge, relais, disjoncteurs (mauvais ordre = alarme), cadran du mât, transmission, balise, survie, victoire |
+| IA | AI (entend un bruit, enquête, poursuit à vue, perd le joueur, cherche), cachettes (un joueur caché et non vu n'est pas trouvé), soak de 180 s |
+| Défaite, checkpoint, redémarrage | defeat (la créature tue le joueur, retry restaure le checkpoint) |
+| Sauvegarde | save (Continue après rechargement complet de la page) |
+| Pause | pause (Esc, puis reprise) |
+| Erreurs console | scénario final sur toute la session |
+
+### Soak de l'IA
+
+En plus du test de 180 s intégré à la suite, un soak de 600 s simulées a été lancé à part (script de travail, non livré). Résultat : tous les états visités, aucune position `NaN`, aucune chute sous le terrain, blocages de 3 s au maximum (récupérés par la logique anti-blocage), distance médiane au joueur de 27 m.
+
+## 4. Captures
+
+Générées par la suite e2e dans `docs/screenshots/`, puis **inspectées visuellement** une par une :
+
+| Fichier | Contenu |
+|---|---|
+| 01_menu, 02_settings, 03_help | menu principal, réglages, aide |
+| 04_start, 05_prompt_truck, 06_note, 07_journal | début de partie, prompt d'interaction, document, journal |
+| 08_pause | pause |
+| 09_sighting | apparition scriptée sur la route |
+| 10_compound_power, 11_keypad | enceinte, clavier à code |
+| 12_lobby, 13_control_room | intérieur du bâtiment technique |
+| 14_stairs_down, 15_relay_chamber, 16_breakers, 17_relay_on | sous-sol, salle des relais, disjoncteurs |
+| 18_mast_dial | puzzle du cadran du mât |
+| 19_ridge_trail, 20_survive, 21_helicopter, 22_victory | chemin de crête, attente sur l'héliport, hélicoptère, victoire |
+| 23_chase, 24_locker, 25_death | poursuite, cachette, mort |
+
+## 5. Performance mesurée
+
+`npm run perf` : 1280 × 720, 6 s d'échantillonnage par vue, 4 vues (route en forêt, portail de l'enceinte, salle de contrôle, salle des relais), 3 presets.
+
+PERF_TABLE
+
+- **Coût CPU du thread principal** (simulation, IA, culling, préparation des draw calls, hors attente du GPU) : PERF_CPU par frame.
+- **Coût d'une mise à jour de simulation seule** : PERF_SIM.
+- Chargement complet (génération du monde, des textures et de la navigation) : PERF_LOAD.
+
+**Lecture honnête.** Le budget CPU du jeu tient largement dans 16,7 ms. Le FPS observé est entièrement limité par le rastériseur logiciel : SwiftShader dessine chaque pixel sur le CPU. **Aucun objectif de 60 FPS n'est revendiqué**, car il n'a pas pu être mesuré sur un GPU.
+
+## 6. Auto-critique et corrections
+
+Passes successives de QA (captures, soak, lecture du code). Problèmes trouvés et corrigés :
+
+| Problème | Cause | Correction |
+|---|---|---|
+| Le clavier à code restait affiché dans le hall et la salle de contrôle ; le cadran du mât se refermait sans valider | après un code juste, le panneau ne se fermait pas, et son écouteur clavier restait actif et capturait les touches du puzzle suivant | fermeture automatique après succès ; un seul écouteur de puzzle à la fois ; nettoyage du `keyup` du cadran |
+| Cadran du mât sensible au framerate | rotation intégrée par frame | accumulateur à pas fixe de 1/60 s |
+| Patrouille de la créature avec des points `NaN` | un index de cellule utilisé comme vecteur | `NavGrid.nearestWalkablePoint` |
+| La créature de l'apparition scriptée pouvait rester sur la route | vitesse trop faible, délai trop long | vitesse 2,4 m/s, retrait au bout de 30 s |
+| ≈ 780 000 triangles soumis dans le sous-sol | toute la surface était dessinée sous terre | culling par couche avec portails (13 000 à 20 000 triangles) |
+| Plafond de la salle des relais absent (ciel visible) après ce culling | une partie de la salle était classée en surface | toute la géométrie souterraine forcée en couche 1 |
+| Image postérisée et couleurs saturées en cas de santé hors bornes | santé non bornée envoyée au shader | bornes 0 à 1 dans le jeu, le shader et la barre de vie |
+| Clic sur « Resume » parfois intercepté | translation du bouton au survol | survol en couleur seulement |
+| Hall trop sombre, plafonds noirs | lumières trop hautes, plafonds trop sombres | lumières abaissées, plafonds éclaircis |
+| Créature peu lisible | silhouette trop simple | collerette de 9 plaques barbelées avec membranes, palette os et peau retravaillée |
+| Textures métal, rouille et route trop uniformes | bruit trop régulier | éclats et halos, acier patiné, fissures déformées |
+| Hélicoptère en « boîte rouge » | modèle fait de boîtes | fuselage de révolution, verrière, poutre de queue effilée, patins, livrée et feux de navigation |
+
+## 7. Fonctionnalités
+
+### Fait
+
+- Monde continu : route en forêt, enceinte, bâtiment technique, sous-sol, chemin de crête, héliport (zone d'évacuation).
+- Contrôles complets : marche, sprint avec endurance, accroupi (maintien ou bascule), lampe torche avec batterie, interaction et maintien, regard à la souris, pause, sensibilité, inversion Y, FOV, réduction des mouvements de caméra.
+- Puzzles intégrés au lieu : clés, badge, code trouvé dans un document, ordre des disjoncteurs (l'erreur déclenche une alarme), cadran de fréquence du mât, transmission, balise.
+- Créature originale procédurale (modèle, rig animé, sons), IA à états (patrouille, écoute, enquête, détection, poursuite, recherche, perte, retour), non omnisciente (vue en cône, occlusion, ouïe atténuée), navigation A*, règles exploitables : bouteilles lancées, cachettes, accroupi, lumière éteinte.
+- Survie : santé, endurance, batterie, bandages, piles, inventaire, bruit, défaite, checkpoints et sauvegarde persistante.
+- Audio procédural (WebAudio) : ambiance, pas selon la surface, créature, radio, musique dynamique, quatre volumes.
+- UI complète : menu, réglages, aide, HUD, journal, documents, prompts, sous-titres, pause, mort, victoire.
+- Code modulaire, sans dépendance, tests unitaires et e2e, mesure de performance.
+
+### Non fait ou partiel
+
+- Pas de manette.
+- Pas de traduction de l'interface (anglais seulement).
+- Aucun mixage audio validé à l'oreille (voir § 8).
+- Les arbres sont des modèles procéduraux simples, sans LOD dédié ni instanciation.
+- Un seul emplacement de sauvegarde.
+
+## 8. Limites et ce qui n'a pas pu être testé
+
+- **FPS sur un vrai GPU** : non mesuré, aucun GPU dans l'environnement. Les chiffres du § 5 sont ceux d'un rastériseur logiciel.
+- **Écoute réelle de l'audio** : le graphe WebAudio est construit et testé (aucune erreur, nœuds actifs), mais personne n'a écouté le rendu sonore.
+- **Pointer lock réel** : les navigateurs headless ne le capturent pas. En mode test, sa perte ne met pas le jeu en pause. Le chemin réel (clic, capture, `Esc`) est codé mais n'a pas été vérifié par un humain.
+- **Playtest humain** : la durée de 15 à 25 minutes est une estimation construite à partir des distances et des puzzles, pas une mesure sur des joueurs. La difficulté de la créature n'a pas été éprouvée par des joueurs.
+- **Navigateurs autres que Chromium** : non testés.
+- Le hall du bâtiment garde une bande de plafond claire près des lampes, jugée acceptable.

@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>preview</title><body style="margin:0;background:#000"><canvas id="c" style="width:100vw;height:100vh"></canvas>
+<script type="module">
+import { Renderer } from '../src/render/renderer.js';
+import { buildLevel } from '../src/world/level.js';
+import { buildSky } from '../src/render/sky.js';
+const q = new URLSearchParams(location.search);
+const c = document.getElementById('c'); c.width = innerWidth; c.height = innerHeight;
+const r = new Renderer(c); r.setQuality(q.get('q') || 'medium'); r.resize(innerWidth, innerHeight);
+const t0 = performance.now(); const lv = buildLevel(); const tb = performance.now() - t0;
+const chunks = lv.chunks.map((d) => ({ mesh: r.mesh(d), center: d.center, radius: d.radius }));
+const sky = r.mesh(buildSky());
+const cam = { x: +(q.get('x') || 0), y: 1.7, z: +(q.get('z') || 125), fov: 1.15, fx: 0, fy: 0, fz: -1 };
+const yaw = +(q.get('yaw') || 0), pit = +(q.get('p') || 0); cam.fx = Math.sin(yaw) * Math.cos(pit); cam.fz = -Math.cos(yaw) * Math.cos(pit); cam.fy = Math.sin(pit);
+cam.y = lv.H.at(cam.x, cam.z) + 1.7;
+const env = { fog: [0.025, 0.04, 0.06], fogDen: 0.016, fogH: 1.5, ambS: [0.05, 0.075, 0.12], ambG: [0.025, 0.025, 0.022], ambIn: [0.02, 0.02, 0.02], moonDir: [-0.5, 0.6, -0.6], moonCol: [0.12, 0.17, 0.3], exposure: 1.6, drawDist: 130 };
+const flash = { on: 1, x: cam.x, y: cam.y - 0.2, z: cam.z, dx: cam.fx, dy: cam.fy, dz: cam.fz, col: [1, 0.92, 0.75], innerAngle: 0.22, outerAngle: 0.42, range: 32 };
+const post = { vig: 1, grain: 0.04, aberr: 0.4, hurt: 0, dmg: 0, static: 0, fade: 0, fear: 0, bright: 1 };
+let n = 0; const times = [];
+function frame(t) { const a = performance.now(); r.render({ cam, chunks, dyn: [], lights: [], flash, env, particles: null, post, time: t / 1000, sky }); times.push(performance.now() - a); if (++n < 3) requestAnimationFrame(frame); else { window.__done = { buildMs: tb, stats: lv.stats, draws: r.stats, avgMs: times.reduce((a, b) => a + b) / times.length }; } }
+requestAnimationFrame(frame);
+</script>

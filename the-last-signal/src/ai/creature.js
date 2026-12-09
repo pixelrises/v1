@@ -34,7 +34,7 @@ export class Creature {
   constructor(world, nav, difficulty) {
     this.world = world; this.nav = nav; this.col = world.collision; this.diff = difficulty;
     this.points = patrolPoints();
-    for (const k in this.points) this.points[k] = this.points[k].map((p) => { const w = nav.nearestWalkable(p[0], p[2], 6, p[1]); return w ? [w[0], w[1], w[2]] : p; });
+    for (const k in this.points) this.points[k] = this.points[k].map((p) => { const w = nav.nearestWalkablePoint(p[0], p[2], 6, p[1]); return w || p; });
     this.pos = [0, -500, 0]; this.yaw = 0; this.speed = 0; this.vy = 0;
     this.state = 'dormant'; this.stateT = 0; this.path = null; this.pathI = 0; this.target = null; this.repathT = 0;
     this.awareness = 0; this.lastKnown = null; this.lastSeenT = -99; this.seesPlayer = false; this.memory = 0;
@@ -172,7 +172,7 @@ export class Creature {
       if (moved < 0.4 && this.target && !['listen', 'alert', 'attack', 'stunned', 'dormant', 'scripted'].includes(this.state)) {
         this.stuckCount++; this.path = null; this.debug.stuck = this.stuckCount;
         if (this.stuckCount >= 3) { // last resort: snap to nearest walkable cell
-          const w = this.nav.nearestWalkable(this.pos[0], this.pos[2], 4, this.pos[1]);
+          const w = this.nav.nearestWalkablePoint(this.pos[0], this.pos[2], 4, this.pos[1]);
           if (w) this.pos = [w[0], w[1], w[2]];
           this.stuckCount = 0;
           if (this.state === 'investigate' || this.state === 'return') this.setState('search', 'unstuck');

@@ -242,8 +242,12 @@ await test('progression: keys, keycard, relay breakers (wrong order alarms), mas
   assert(await ev(() => document.getElementById('dial').classList.contains('show')), 'dial UI');
   await ev(() => window.__TLS.ui._dialSet(window.__TLS.ui._dialTarget)); await page.waitForTimeout(200);
   await shot('18_mast_dial');
-  await page.keyboard.press('KeyE'); await step(0.2);
-  s = await snap(); assert(s.flags.mast && s.stage === 'transmit', 'mast: ' + JSON.stringify(s.flags) + ' ' + s.stage);
+  const dialInfo = () => ev(() => JSON.stringify({ read: document.getElementById('dialRead').textContent, dial: window.__TLS.ui.isOpen('dial'), gs: window.__TLS.game.state, mode: window.__TLS.mode, screens: [...document.querySelectorAll('.screen.show')].map((x) => x.id), hp: window.__TLS.game.player.health, c: window.__TLS.game.creature.state }));
+  const before = await dialInfo();
+  await page.keyboard.press('KeyE'); await page.waitForTimeout(100);
+  const after = await dialInfo();
+  await step(0.2);
+  s = await snap(); assert(s.flags.mast && s.stage === 'transmit', 'mast: ' + JSON.stringify(s.flags) + ' ' + s.stage + ' before ' + before + ' after ' + after);
   void alarmed;
 });
 
@@ -277,6 +281,13 @@ await test('AI: hears noise, investigates, chases on sight, loses the player, se
   else await ev(() => window.__TLS.startNew());
   await page.waitForTimeout(300);
   assert((await snap()).mode === 'playing', 'new game after victory');
+  // patrol points are real walkable positions and patrol actually moves the creature along A* paths
+  const pts = await ev(() => Object.values(window.__TLS.game.creature.points).flat());
+  assert(pts.length > 6 && pts.every((p) => p.every(Number.isFinite)), 'bad patrol points');
+  await ev(() => { const g = window.__TLS.game; g.player.hidden = false; g.creature.spawn([-20, 0, -80], 'patrol'); });
+  await tp(-20, 0, -40, 0); // far and behind cover so it is not alerted
+  const p0 = (await snap()).creature.pos; await step(12); const s0 = await snap();
+  assert(Math.hypot(s0.creature.pos[0] - p0[0], s0.creature.pos[2] - p0[2]) > 3 && s0.creature.pos.every(Number.isFinite), 'patrol did not move: ' + JSON.stringify(s0.creature));
   // set up the compound with power and the creature patrolling
   await ev(() => { const g = window.__TLS.game; g.flags.generator = g.flags.power = true; g.stage = 4; g.player.hasFlashlight = true; });
   await tp(-20, 0, -60, 0);
@@ -297,7 +308,10 @@ await test('AI: hears noise, investigates, chases on sight, loses the player, se
   await step(14); await ev(() => window.__TLS.input.setVirtual('crouch', false));
   s = await snap(); assert(['search', 'listen', 'return', 'patrol', 'investigate'].includes(s.creature.state), 'still chasing after losing the player: ' + s.creature.state);
   // a bottle lure pulls it to the impact point
-  await ev(() => window.__TLS.game.noise([-30, 0, -50], 22, 'glass', false, true));
+  // (a chase always outranks a lure, so the player is moved far out of sight first; the bottle
+  //  lands within earshot: 9 m from wherever the search took the creature)
+  await tp(4, 0, 60, 0); await ev(() => { const c = window.__TLS.game.creature; c.awareness = 0; c.memory = 0; if (c.state === 'chase') c.setState('search'); });
+  await ev(() => { const g = window.__TLS.game; const c = g.creature.pos; const p = g.world.nav.randomPointNear(c[0], c[2], 9, Math.random, c[1]); g.noise(p || [c[0] + 6, c[1], c[2] + 6], 22, 'glass', false, true); });
   await step(1.2); s = await snap(); assert(['investigate', 'alert'].includes(s.creature.state), 'ignored the lure: ' + s.creature.state);
   // stun on direct hit
   await ev(() => window.__TLS.game.creature.stun()); s = await snap(); assert(s.creature.state === 'stunned', 'stun');

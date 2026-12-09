@@ -103,3 +103,15 @@ test('settings: defaults, persistence and corrupt storage', () => {
   assert.deepEqual(loadSettings(storage), DEFAULT_SETTINGS);
   assert.deepEqual(loadSettings(null), DEFAULT_SETTINGS);
 });
+
+test('navgrid: nearestWalkablePoint returns a finite world point next to an obstacle', () => {
+  const cw = new CollisionWorld(flat);
+  cw.addBox(10, 1.5, 10, 4, 3, 4);
+  const nav = new NavGrid(flat, cw, []);
+  assert.equal(nav.isWalkable(10, 10), false);
+  const p = nav.nearestWalkablePoint(10, 10, 8, 0);
+  assert.ok(Array.isArray(p) && p.every(Number.isFinite), 'point: ' + JSON.stringify(p));
+  assert.ok(nav.isWalkable(p[0], p[2]));
+  assert.ok(Math.hypot(p[0] - 10, p[2] - 10) < 3.5);
+  assert.equal(nav.nearestWalkablePoint(10, 10, 1, 0), null); // nothing walkable within 1 cell
+});

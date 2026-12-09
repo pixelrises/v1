@@ -120,14 +120,23 @@ export class UI {
 
   // ---------- puzzles ----------
   closePuzzle() { for (const id of ['keypad', 'breakers', 'dial']) this.show(id, false); if (this.puzzleKeys) { window.removeEventListener('keydown', this.puzzleKeys, true); this.puzzleKeys = null; } if (this.dialWheel) { window.removeEventListener('wheel', this.dialWheel); this.dialWheel = null; } cancelAnimationFrame(this.dialRaf); }
-  _puzzleKeys(fn) { this.puzzleKeys = (e) => { if (fn(e) !== false) { e.preventDefault(); e.stopPropagation(); } }; window.addEventListener('keydown', this.puzzleKeys, true); }
+  _puzzleKeys(fn) {
+    if (this.puzzleKeys) window.removeEventListener('keydown', this.puzzleKeys, true); // never stack handlers
+    this.puzzleKeys = (e) => { if (fn(e) !== false) { e.preventDefault(); e.stopPropagation(); } }; window.addEventListener('keydown', this.puzzleKeys, true); }
 
   openKeypad({ beep, submit, close }) {
     let code = ''; const disp = $('kpDisplay'); const grid = $('kpKeys');
     const render = (cls = '') => { disp.textContent = (code + '----').slice(0, 4); disp.className = 'lcd mono ' + cls; };
     const press = (k) => {
       if (k === 'C') { code = ''; render(); beep(); return; }
-      if (k === 'OK') { if (code.length < 4) return; const ok = submit(code); render(ok ? 'good' : 'bad'); if (!ok) { setTimeout(() => { code = ''; render(); }, 700); } return; }
+      if (k === 'OK') {
+        if (code.length < 4) return;
+        const ok = submit(code); render(ok ? 'good' : 'bad');
+        // success: show the green read-out briefly, then close the panel and release its key handler
+        if (ok) setTimeout(() => { if (this.isOpen('keypad')) this.closePuzzle(); }, 450);
+        else setTimeout(() => { code = ''; render(); }, 700);
+        return;
+      }
       if (code.length < 4) { code += k; beep(); render(); }
     };
     grid.innerHTML = '';

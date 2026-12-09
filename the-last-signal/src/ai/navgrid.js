@@ -75,6 +75,12 @@ export class NavGrid {
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) this.block[j * this.nx + i] = on ? 1 : 0;
   }
 
+  // nearest walkable cell centre as a world point [x, y, z], or null
+  nearestWalkablePoint(x, z, maxR = 8, nearY = null) {
+    const k = this.nearestWalkable(x, z, maxR, nearY);
+    return k < 0 ? null : this.center(k % this.nx, (k / this.nx) | 0);
+  }
+  // nearest walkable cell index (or -1)
   nearestWalkable(x, z, maxR = 8, nearY = null) {
     const [ci, cj] = this.cellOf(x, z);
     let best = -1, bd = Infinity;

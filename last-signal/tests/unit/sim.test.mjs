@@ -97,3 +97,9 @@ test('boucle complète : du portail à la victoire', () => {
   tp(s, LM.lz.x - 20, LM.lz.z, 0); run(s, 0.2); s.useBeacon(); assert.ok(s.flags.beaconOn);
   tp(s, LM.lz.x - 10, LM.lz.z, 0); run(s, 62); assert.ok(s.flags.heliLanded); assert.equal(s.mode, 'victory');
 });
+
+test('cachette : sûre si non vu, dangereuse si la créature vous voit entrer', () => {
+  const outcome = (dist) => { const s = mk(); const h = s.hides.get('cabin_wardrobe'), p = s.player; p.x = h.ex; p.z = h.ez; p.y = h.y ?? s.level.H.at(p.x, p.z); const c = s.creature; c.place({ x: h.x + dist, y: p.y, z: h.z }, 0); c.state = S.CHASE; s.enterHide(h); let hit = false; for (let i = 0; i < 60 * 20; i++) { s.update(1 / 60, {}); if (p.health < 100) { hit = true; break; } s.drain(); } return hit; };
+  assert.equal(outcome(18), false, 'hors de portée de vue : la cachette protège');
+  assert.equal(outcome(5), true, 'vu en train de se cacher : la créature vérifie et frappe');
+});

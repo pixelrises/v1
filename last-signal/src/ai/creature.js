@@ -83,7 +83,7 @@ export class Creature {
     }
     // lumière : recul
     this.lightUpdate(dt, dx, dz, dist, near);
-    if (p.hidden && dist < 2.4) this.hideT += dt; else this.hideT = Math.max(0, this.hideT - dt * 0.5);
+    if (p.hidden && dist < 2.4) this.hideT += dt * (this.knowsHide ? 3 : 1); else this.hideT = Math.max(0, this.hideT - dt * 0.5);
     switch (this.state) {
       case S.PATROL: {
         this.nextListen -= dt;
@@ -134,8 +134,10 @@ export class Creature {
     const sim = this.sim, p = sim.player, e = this.e, n = p.noiseNow;
     // perçoit-il le joueur ce tick ? (bruit courant avec occultation, ou contact)
     let r = n * (this.sim.time < 40 ? 0.6 : 1); if (r > 0) { const blk = sim.level.C.countBlockers(e.x, e.y + 1.6, e.z, p.x, p.y + 1.2, p.z); r *= Math.pow(0.6, Math.min(blk, 3)); }
-    const perceives = near && !p.hidden && (dist < r * 1.2 || dist < 2.4);
+    const perceives = near && !p.hidden && (dist < r * 1.2 || dist < 3.0);
     if (perceives) this.noteTarget(p.x, p.z, p.y); else this.loseT += dt;
+    if (p.hidden && this.knowsHide) { this.loseT = 0; this.last = { x: p.x, z: p.z, y: p.y }; }
+    if (!p.hidden) this.knowsHide = false;
     if (p.hidden && this.hideT > 3.2) { this.hideT = 0; this.setState(S.ATTACK); this.sub = 'windup'; this.atkT = 0; this.struck = false; sim.emit('cattack', {}); return; }
     if (!this.last) this.last = { x: p.x, z: p.z, y: p.y };
     this.goal = this.last; this.repathT += dt;
@@ -148,7 +150,7 @@ export class Creature {
     const sim = this.sim, p = sim.player, e = this.e; this.atkT += dt; this.speed = 0;
     if (this.sub === 'windup') {
       const w = Math.atan2(p.x - e.x, p.z - e.z); let da = w - this.yaw; da = Math.atan2(Math.sin(da), Math.cos(da)); this.yaw += da * Math.min(1, dt * 10);
-      if (this.atkT > 0.5) { this.sub = 'recover'; this.atkT = 0; if (dist < 2.3 && near) sim.hurt(45, 'creature'); }
+      if (this.atkT > 0.5) { this.sub = 'recover'; this.atkT = 0; if (dist < 2.3 && near) { if (p.hidden) sim.exitHide(); sim.hurt(45, 'creature'); } }
     } else if (this.atkT > 2.0) { this.noteTarget(p.x, p.z, p.y); this.setState(S.CHASE); this.repath(); }
   }
   search(dt) {

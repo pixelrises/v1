@@ -143,7 +143,7 @@ export class Sim {
     }
   }
   readNote(id, silent = false) { if (!this.notes.has(id)) { this.notes.add(id); this.emit('noteNew', { id }); } if (!silent) this.emit('ui', { panel: 'note', id }); }
-  enterHide(h) { const p = this.player; p.hidden = true; p.hideId = h.id; p.x = h.x; p.z = h.z; p.y = h.y ?? p.y; p.yaw = h.yaw ?? p.yaw; this.stats.hides++; this.flash.wasOn = this.flash.on; this.flash.on = false; this.emit('hide', { in: true }); }
+  enterHide(h) { const p = this.player; p.hidden = true; p.hideId = h.id; p.x = h.x; p.z = h.z; p.y = h.y ?? p.y; p.yaw = h.yaw ?? p.yaw; this.stats.hides++; { const c = this.creature, d = Math.hypot(c.x - p.x, c.z - p.z); c.knowsHide = (c.state === S.CHASE || c.state === S.DETECT || c.state === S.ATTACK) && d < 10 && Math.abs(c.y - p.y) < 2.5; } this.flash.wasOn = this.flash.on; this.flash.on = false; this.emit('hide', { in: true }); }
   exitHide() { const p = this.player, h = this.hides.get(p.hideId); p.hidden = false; if (h) { p.x = h.ex; p.z = h.ez; } p.hideId = null; if (this.flash.wasOn && this.flash.charge > 0) this.flash.on = true; this.emit('hide', { in: false }); }
   // ---------- énigmes (appelées par l'UI) ----------
   tryCode(s) { if (checkCode(s)) { this.setFlag('keypadOpen'); this.setDoor(this.doorById.get('d_front'), true, 'player'); this.emit('sfx', { name: 'keyok' }); this.msg('Code accepté.'); return true; } this.emit('sfx', { name: 'keybad' }); return false; }

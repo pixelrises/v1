@@ -169,7 +169,7 @@ Passes successives de QA (captures, soak, lecture du code). Problèmes trouvés 
 ## 8. Limites et ce qui n'a pas pu être testé
 
 - **FPS sur un vrai GPU** : non mesuré, aucun GPU dans l'environnement. Les chiffres du § 5 sont ceux d'un rastériseur logiciel.
-- **Écoute réelle de l'audio** : le graphe WebAudio est construit et testé (aucune erreur, nœuds actifs), mais personne n'a écouté le rendu sonore.
+- **Audio** : le code WebAudio s'exécute pendant toute la suite e2e sans erreur console. En revanche, aucun test ne vérifie le signal produit, et personne n'a écouté le rendu (mixage, niveaux, spatialisation).
 - **Pointer lock réel** : les navigateurs headless ne le capturent pas. En mode test, sa perte ne met pas le jeu en pause. Le chemin réel (clic, capture, `Esc`) est codé mais n'a pas été vérifié par un humain.
 - **Playtest humain** : la durée de 15 à 25 minutes est une estimation construite à partir des distances et des puzzles, pas une mesure sur des joueurs. La difficulté de la créature n'a pas été éprouvée par des joueurs.
 - **Navigateurs autres que Chromium** : non testés.

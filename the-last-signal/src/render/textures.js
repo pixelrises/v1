@@ -59,16 +59,25 @@ const generators = {
   [M.METAL]: (u, v) => {
     const n = fbmTile(u * 6, v * 6, 6, 4, 9);
     const scratches = vnoiseTile(u * 128, v * 6, 128, 10) > 0.83 ? 1.25 : 1;
-    const chip = fbmTile(u * 12, v * 12, 12, 3, 11) > 0.68;
-    let c = chip ? [90, 80, 70] : mix3([150, 150, 146], [176, 176, 170], n);
-    return [c[0] * scratches, c[1] * scratches, c[2] * scratches, chip ? 70 : 170 + n * 50];
+    // small, soft-edged paint chips with a rust halo (not big black blots)
+    const f = fbmTile(u * 24, v * 24, 24, 3, 11);
+    const chip = Math.min(1, Math.max(0, (f - 0.75) / 0.05));
+    const halo = Math.min(1, Math.max(0, (f - 0.69) / 0.06)) * (1 - chip);
+    let c = mix3([150, 150, 146], [176, 176, 170], n);
+    c = mix3(c, [128, 104, 84], halo * 0.5);
+    c = mix3(c, [96, 70, 52], chip);
+    const k = scratches * (0.94 + n * 0.08);
+    return [c[0] * k, c[1] * k, c[2] * k, 170 + n * 50 - chip * 110];
   },
   [M.RUST]: (u, v) => {
+    // weathered steel: grey base, rust streaking downward (v) and blooming from soft-edged patches
     const n = fbmTile(u * 8, v * 8, 8, 5, 12);
-    const r = fbmTile(u * 4, v * 4, 4, 4, 13);
-    let c = mix3([70, 42, 26], [140, 78, 40], n);
-    c = mix3(c, [96, 96, 96], Math.max(0, r - 0.6) * 2.2);
-    return [c[0], c[1], c[2], 30 + Math.max(0, r - 0.6) * 300];
+    const r = fbmTile(u * 6, v * 6, 6, 4, 13);
+    const streak = fbmTile(u * 24, v * 3, 24, 3, 16);
+    const rust = Math.min(1, Math.max(0, (r - 0.5) / 0.18) * 0.8 + Math.max(0, streak - 0.55) * 1.2);
+    let c = mix3([104, 102, 98], [124, 122, 117], n);
+    c = mix3(c, mix3([92, 56, 34], [128, 74, 40], n), rust * 0.85);
+    return [c[0], c[1], c[2], 150 - rust * 120];
   },
   [M.ASPHALT]: (u, v) => {
     const n = fbmTile(u * 16, v * 16, 16, 4, 14);
@@ -142,8 +151,12 @@ const generators = {
     // u across the road (0..1), v along (tiles)
     const n = fbmTile(u * 4, v * 16, 4, 4, 29);
     const grain = vnoiseTile(u * 64, v * 128, 64, 30);
-    const [d1, d2] = worleyTile(u * 3, v * 6, 3, 31);
-    const crack = d2 - d1 < 0.025 ? 0.45 : 1;
+    // sparse, wandering cracks: domain-warped cells, thin seams, masked so most of the surface is intact
+    const w = fbmTile(u * 8, v * 8, 8, 3, 33) - 0.5;
+    const [d1, d2] = worleyTile(u * 3 + w * 0.35, v * 6 + w * 0.5, 3, 31);
+    const mask = Math.max(0, fbmTile(u * 2, v * 3, 2, 3, 34) - 0.52) * 4;
+    const seam = Math.max(0, 1 - (d2 - d1) / 0.014);
+    const crack = 1 - Math.min(1, mask) * seam * 0.5;
     let c = 36 + n * 28 + grain * 16;
     const center = Math.abs(u - 0.5) < 0.012 && (v * 4) % 1 < 0.55;
     const edge = Math.abs(u - 0.06) < 0.01 || Math.abs(u - 0.94) < 0.01;

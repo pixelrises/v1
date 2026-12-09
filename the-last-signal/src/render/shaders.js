@@ -148,8 +148,9 @@ void main(){
     if (cosA > uFlashCone.x && d < uFlashRange) {
       float spot = smoothstep(uFlashCone.x, uFlashCone.y, cosA);
       float ang = acos(clamp(cosA, -1.0, 1.0));
-      float cookie = 0.82 + 0.18 * sin(ang * 90.0) + 0.35 * smoothstep(0.06, 0.0, ang);
-      float att = 1.0 / (1.0 + d * d * 0.09) * smoothstep(uFlashRange, uFlashRange * 0.5, d);
+      // subtle reflector rings + hot centre (kept faint: strong rings read as a target on flat walls)
+      float cookie = 0.95 + 0.05 * sin(ang * 70.0) * smoothstep(0.42, 0.12, ang) + 0.3 * smoothstep(0.08, 0.0, ang);
+      float att = 1.0 / (1.0 + d * d * 0.06) * smoothstep(uFlashRange, uFlashRange * 0.45, d);
       float ndl = dot(N, L);
       if (foliage) ndl = abs(ndl) * 0.85 + 0.15;
       ndl = max(ndl, 0.0);
@@ -381,7 +382,7 @@ void main(){
   vec2 uv = vUV;
   vec2 c = uv - 0.5;
   float r2 = dot(c, c);
-  float ca = 0.0012 + uFear * 0.004 + uDamage * 0.01;
+  float ca = 0.0006 + uFear * 0.004 + uDamage * 0.01;
   vec3 col;
   col.r = texture(uScene, uv + c * ca).r;
   col.g = texture(uScene, uv).g;
@@ -394,7 +395,7 @@ void main(){
   col = mix(col, col * vec3(0.92, 1.0, 1.08), (1.0 - l) * 0.35);
   float sat = mix(1.0, 0.25, (1.0 - uHealth) * 0.8);
   col = mix(vec3(l), col, sat);
-  col = pow(col, vec3(1.0 / uGamma));
+  col = pow(max(col, 0.0), vec3(1.0 / (2.2 * uGamma)));
   // vignette, fear pulse, damage
   float vig = smoothstep(0.85, 0.2, r2 * (1.6 + uFear * 1.2));
   col *= mix(0.55, 1.0, vig);

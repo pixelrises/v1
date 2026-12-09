@@ -22,7 +22,7 @@ function room(b, r, h, open = {}, opts = {}) {
 
 function emergencyLight(b, x, y, z, ry = 0) {
   b.group('ug').append(box(0.28, 0.12, 0.1, M.PLAIN | EMISSIVE, [1, 0.12, 0.05]), T([x, y, z], ry));
-  b.light([x, y - 0.3, z], [1.0, 0.16, 0.08], 10, 1.9, 'ug', { flicker: 0.12 });
+  b.light([x, y - 0.3, z], [1.0, 0.22, 0.12], 8, 0.85, 'ug', { flicker: 0.12 });
 }
 
 export function buildUnderground(b) {

@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-09T15:28:52.545Z",
+  "loadMs": 1504,
+  "results": [
+    {
+      "name": "startup: loads without errors and shows the main menu",
+      "ok": true,
+      "ms": 8035
+    },
+    {
+      "name": "menus: settings, how-to-play and persistence",
+      "ok": true,
+      "ms": 65258
+    },
+    {
+      "name": "new game: HUD, objective and intro radio",
+      "ok": true,
+      "ms": 22238
+    },
+    {
+      "name": "movement: walk, sprint (stamina), crouch with real key events",
+      "ok": true,
+      "ms": 30416
+    },
+    {
+      "name": "collisions: walls stop the player; crouching passes under the fallen tree",
+      "ok": true,
+      "ms": 22433
+    },
+    {
+      "name": "interaction: aim at the truck, take the flashlight (real E key), read and close the note",
+      "ok": true,
+      "ms": 26015
+    },
+    {
+      "name": "inventory & resources: pickups, bandage heals, battery swap, bottle throw",
+      "ok": true,
+      "ms": 19444
+    },
+    {
+      "name": "pause: Escape pauses and Resume returns to play",
+      "ok": true,
+      "ms": 22619
+    },
+    {
+      "name": "scripted sighting on the road",
+      "ok": true,
+      "ms": 18393
+    },
+    {
+      "name": "progression: compound entry, power, keypad, console",
+      "ok": true,
+      "ms": 123912
+    },
+    {
+      "name": "progression: keys, keycard, relay breakers (wrong order alarms), mast dial",
+      "ok": false,
+      "ms": 75162,
+      "error": "mast: {\"sighting\":true,\"gate\":true,\"fuse\":true,\"fuel\":true,\"pulls\":3,\"generator\":true,\"power\":true,\"frontDoor\":true,\"relay\":true} repairs"
+    },
+    {
+      "name": "progression: transmission, evacuation, beacon, survival, victory",
+      "ok": false,
+      "ms": 2617,
+      "error": "transmission did not start"
+    },
+    {
+      "name": "AI: hears noise, investigates, chases on sight, loses the player, searches",
+      "ok": false,
+      "ms": 10487,
+      "error": "did not detect player in plain sight: {\"state\":\"patrol\",\"pos\":[-20.12,0,-68.5],\"aw\":0,\"visible\":true}"
+    },
+    {
+      "name": "AI: lockers hide an unseen player",
+      "ok": true,
+      "ms": 13574
+    },
+    {
+      "name": "defeat: the creature kills the player; retry restores the checkpoint",
+      "ok": true,
+      "ms": 17754
+    },
+    {
+      "name": "save & continue across a page reload",
+      "ok": true,
+      "ms": 35303
+    },
+    {
+      "name": "no console errors during the whole session",
+      "ok": true,
+      "ms": 0
+    }
+  ],
+  "warnings": []
+}

@@ -20,7 +20,7 @@ export const PLATEAU = { x: 102, z: -196, r: 17, h: 16 };
 export const HELIPAD = { x: 102, z: -198 };
 
 export const SPOTS = {
-  start: [4.5, 166],
+  start: [3.2, 172],
   truck: [6.2, 162],
   fallenTree: [15.2, 77],
   van: [-7.5, 31],

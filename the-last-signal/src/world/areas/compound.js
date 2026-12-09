@@ -319,6 +319,6 @@ function buildStairs(b, hole, fy) {
   // landing wall at the bottom of the run (front of corridor ceiling)
   b.solid(cx, (-4.6 + -2.3) / 2, UG.stairZ1, w + 0.6, 2.3, 0.3, 0, M.CONCRETE, [0.6, 0.6, 0.58]);
   // stair lights (red emergency in the shaft)
-  b.light([cx, -3.5, -108], [1.0, 0.18, 0.1], 9, 1.6, 'ug', { flicker: 0.2 });
+  b.light([cx, -3.5, -108], [1.0, 0.18, 0.1], 8, 0.8, 'ug', { flicker: 0.2 });
   b.group('ug').append(box(0.25, 0.1, 0.1, M.PLAIN | EMISSIVE, [1, 0.12, 0.05]), T([x0 + 0.05, -3.3, -108]));
 }

@@ -1,0 +1,13 @@
+{
+  "name": "the-last-signal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "THE LAST SIGNAL — first-person survival horror for the browser. Custom WebGL2 engine, zero runtime dependencies.",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs 5173",
+    "test": "node --test tests/unit/",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "perf": "node tests/e2e/perf.mjs"
+  }
+}

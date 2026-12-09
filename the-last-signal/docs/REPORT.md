@@ -9,7 +9,7 @@ Rapport factuel du benchmark. Tout ce qui est affirmé ici a été exécuté dan
 | Machine | conteneur Linux, Intel Xeon 2,30 GHz, 4 cœurs, **aucun GPU** |
 | Navigateur | Chromium préinstallé, piloté par Playwright (installation globale, aucune dépendance ajoutée) |
 | WebGL | ANGLE sur **SwiftShader** (rastériseur logiciel, CPU) |
-| Node.js | serveur statique `server.mjs`, tests unitaires `node --test` |
+| Node.js | serveur statique `tools/serve.mjs`, tests unitaires `node --test` |
 
 Conséquence : tous les chiffres de FPS ci-dessous mesurent un rendu **logiciel**. Ils ne disent rien du FPS sur une vraie carte graphique (voir § 8).
 
@@ -55,7 +55,7 @@ npm run perf         # mesure par preset et par zone → docs/perf-results.json
 | AI soak: 180 s of simulated play — no NaN, no fall-through, no long stalls, varied states | réussi | 1.7 s |
 | no console errors during the whole session | réussi | 0.0 s |
 
-Les résultats bruts sont dans `docs/e2e-results.json`.
+Le soak dure 1,7 s réelles parce qu'il simule 180 s de jeu en pas fixes, sans attendre le rendu. Les résultats bruts sont dans `docs/e2e-results.json`.
 
 **Couverture par exigence du brief** :
 
@@ -77,7 +77,7 @@ En plus du test de 180 s intégré à la suite, un soak de 600 s simulées a ét
 
 ## 4. Captures
 
-Générées par la suite e2e dans `docs/screenshots/`, puis **inspectées visuellement** une par une :
+Générées par la suite e2e dans `docs/screenshots/`, puis **inspectées visuellement** sur des planches de contrôle. Plusieurs défauts du § 6 ont été trouvés ainsi (clavier resté affiché, écrans à l'envers, image postérisée) :
 
 | Fichier | Contenu |
 |---|---|
@@ -135,6 +135,11 @@ Passes successives de QA (captures, soak, lecture du code). Problèmes trouvés 
 | Créature peu lisible | silhouette trop simple | collerette de 9 plaques barbelées avec membranes, palette os et peau retravaillée |
 | Textures métal, rouille et route trop uniformes | bruit trop régulier | éclats et halos, acier patiné, fissures déformées |
 | Écrans de console et panneaux muraux à l'envers (triangle « danger » pointe en bas, texte des consoles illisible) | UV des boîtes en mètres, origine en bas, alors que les textures canvas ont l'origine en haut | option `fit` de `box()` : une copie de la texture par face, à l'endroit |
+| Intérieur du bâtiment : toute la forêt dessinée derrière les murs | une seule distance d'affichage pour tout le monde | distance ramenée à 55 m à l'intérieur (15 à 25 % de triangles en moins) |
+| Bruits de la créature inaccessibles sans le son | sous-titres limités à la radio | sous-titres de bruitages avec direction, limités en fréquence, jamais par-dessus la radio |
+| Rayures du métal en tirets blancs durs | seuil binaire sur le bruit | rayures légères à bords doux |
+| Nombre de morts perdu en quittant puis en reprenant la partie | compteur gardé seulement en mémoire | compteur réécrit dans la sauvegarde |
+| Réglage système « réduire les animations » ignoré | aucune lecture de `prefers-reduced-motion` | appliqué au premier lancement, tant que le joueur n'a rien choisi |
 | Hélicoptère en « boîte rouge » | modèle fait de boîtes | fuselage de révolution, verrière, poutre de queue effilée, patins, livrée et feux de navigation |
 
 ## 7. Fonctionnalités

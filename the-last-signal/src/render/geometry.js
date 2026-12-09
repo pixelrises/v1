@@ -85,8 +85,10 @@ export function box(w, h, d, mat = M.CONCRETE, color = [1, 1, 1], opts = {}) {
   const us = opts.uvScale || 1;
   for (const [n, v, s] of faces) {
     if (opts.skip && opts.skip.includes(n.join(','))) continue;
-    const a = g.vert(v[0], n, c, mat, [0, 0]), b = g.vert(v[1], n, c, mat, [s[0] * us, 0]);
-    const cc = g.vert(v[2], n, c, mat, [s[0] * us, s[1] * us]), dd = g.vert(v[3], n, c, mat, [0, s[1] * us]);
+    // opts.fit: the texture covers each face once, upright (canvas textures have v=0 at the top)
+    const [u1, v0, v1] = opts.fit ? [1, 1, 0] : [s[0] * us, 0, s[1] * us];
+    const a = g.vert(v[0], n, c, mat, [0, v0]), b = g.vert(v[1], n, c, mat, [u1, v0]);
+    const cc = g.vert(v[2], n, c, mat, [u1, v1]), dd = g.vert(v[3], n, c, mat, [0, v1]);
     g.quad(a, b, cc, dd);
   }
   return g;

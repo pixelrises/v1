@@ -240,7 +240,7 @@ export function consoleDesk() {
   add(p.o, box(2.4, 0.7, 0.12, M.METAL, [0.2, 0.21, 0.22], { bottom: true }), [0, 0.95, -0.4]);
   return p;
 }
-export function screenQuad(w = 0.8, h = 0.55) { const g = new Geo(); g.append(box(w, h, 0.02, M.SCREEN | UVMODE | EMISSIVE, [0.9, 1, 0.9])); return g; }
+export function screenQuad(w = 0.8, h = 0.55) { const g = new Geo(); g.append(box(w, h, 0.02, M.SCREEN | UVMODE | EMISSIVE, [0.9, 1, 0.9], { fit: true })); return g; }
 
 export function generator() {
   const p = part();

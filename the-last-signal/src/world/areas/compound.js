@@ -52,7 +52,7 @@ export function buildCompound(b) {
   // gate posts + station sign
   for (const x of [GATE.x - GATE.width / 2 - 0.15, GATE.x + GATE.width / 2 + 0.15]) b.solid(x, 1.6, GATE.maxZ ?? COMPOUND.maxZ, 0.3, 3.2, 0.3, 0, M.METAL, TRIM_C, { surface: 'metal' });
   signPost(b, -7.5, -33.5, 0, M.SIGN_STATION, 2.4, 2.4, 0.6);
-  b.place({ o: box(0.6, 0.6, 0.04, M.SIGN_DANGER | UVMODE, [1, 1, 1], { uvScale: 1 / 0.6 }) }, [5.2, 1.6, -35.85]);
+  b.place({ o: box(0.6, 0.6, 0.04, M.SIGN_DANGER | UVMODE, [1, 1, 1], { fit: true }) }, [5.2, 1.6, -35.85]);
   // NE gate posts + evac sign (outside, on the trail side)
   for (const z of [NE_GATE.z - NE_GATE.width / 2 - 0.15, NE_GATE.z + NE_GATE.width / 2 + 0.15]) b.solid(COMPOUND.maxX, 1.6, z, 0.3, 3.2, 0.3, 0, M.METAL, TRIM_C, { surface: 'metal' });
   signPost(b, 39.5, -95.6, Math.PI, M.SIGN_EVAC, 1.6, 1.4, 0.9);
@@ -144,7 +144,7 @@ export function buildCompound(b) {
   b.place(P.fuelTank(), [fx + 3, 0, fz], 0); b.col.addBox(fx, 1.6, fz, 6.4, 3.2, 3.0, 0, { surface: 'metal' });
   b.place(P.fuelTank(), [fx + 3, 0, fz - 4.2], 0); b.col.addBox(fx, 1.6, fz - 4.2, 6.4, 3.2, 3.0, 0, { surface: 'metal' });
   b.place(P.transformer(), [-22, 0, -62], Math.PI / 2); b.col.addBox(-22, 1, -62, 1.5, 2, 1.9, 0, { surface: 'metal' });
-  b.place({ o: box(0.5, 0.5, 0.04, M.SIGN_DANGER | UVMODE, [1, 1, 1], { uvScale: 2 }) }, [-21.2, 1.4, -62], Math.PI / 2);
+  b.place({ o: box(0.5, 0.5, 0.04, M.SIGN_DANGER | UVMODE, [1, 1, 1], { fit: true }) }, [-21.2, 1.4, -62], Math.PI / 2);
   // pallets, spools, barrels and crates break up the yard and create cover
   const clutter = [
     [P.cableSpool(), -14, -50, 0.4, 1.0], [P.cableSpool(), 30, -82, 1.2, 1.0], [P.crate(1.0), 18, -64, 0.3, 0.6], [P.crate(0.8), 19.1, -64.3, 0.9, 0.5],
@@ -235,7 +235,7 @@ function buildTechBuilding(b) {
   // ---- Lobby ----
   b.place(P.desk(), [17.6, fy, -93.2], Math.PI / 2); b.solid(17.6, fy + 0.38, -93.2, 0.75, 0.76, 1.6, 0, M.WOOD, [1, 1, 1], { noRender: true, walkable: false });
   b.place(P.chair(), [18.4, fy, -93.0], -Math.PI / 2);
-  b.place({ o: box(0.04, 1.0, 1.4, M.POSTER | UVMODE, [1, 1, 1]) }, [10.13, fy + 1.55, -93.5]);
+  b.place({ o: box(0.04, 1.0, 1.4, M.POSTER | UVMODE, [1, 1, 1], { fit: true }) }, [10.13, fy + 1.55, -93.5]);
   for (const z of [-91, -92]) b.place(P.chair(), [10.6, fy, z], Math.PI / 2);
   b.place({ o: cylinder(0.16, 0.16, 1.1, 10, M.PLAIN, [0.8, 0.82, 0.85]) }, [19.5, fy, -90.6]);
   b.anchor('lobbyDesk', [17.5, fy + 0.77, -93.6]);
@@ -288,8 +288,8 @@ function buildTechBuilding(b) {
     b.solid(x, fy + 0.5, (hole.minZ + hole.maxZ) / 2, 0.06, 1.0, hole.maxZ - hole.minZ, 0, M.METAL, [0.8, 0.65, 0.15], { surface: 'metal' });
     for (let z = hole.maxZ; z >= hole.minZ; z -= 1) b.place({ o: box(0.05, 1.0, 0.05, M.METAL, [0.8, 0.65, 0.15], { bottom: true }) }, [x, fy, z]);
   }
-  b.place({ o: box(0.04, 0.9, 1.2, M.SIGN_B2 | UVMODE, [1, 1, 1]) }, [27.83, fy + 1.6, -103]);
-  b.place({ o: box(0.04, 0.9, 1.2, M.SIGN_DANGER | UVMODE, [1, 1, 1], { uvScale: 1 / 0.9 }) }, [16.13, fy + 1.6, -106]);
+  b.place({ o: box(0.04, 0.9, 1.2, M.SIGN_B2 | UVMODE, [1, 1, 1], { fit: true }) }, [27.83, fy + 1.6, -103]);
+  b.place({ o: box(0.04, 0.9, 1.2, M.SIGN_DANGER | UVMODE, [1, 1, 1], { fit: true }) }, [16.13, fy + 1.6, -106]);
   for (let i = 0; i < 3; i++) b.place({ o: box(0.25, 1.0, 0.7, M.METAL, [0.5, 0.52, 0.5]) }, [27.7, fy + 1.4, -106 - i * 1.0]);
   b.solid(27.6, fy + 1.0, -107, 0.45, 2.0, 3.0, 0, M.METAL, [1, 1, 1], { noRender: true, walkable: false });
   b.place(P.shelf(1.6, 2.0), [17.2, fy, -109.5], 0); b.solid(17.2, fy + 1, -109.5, 1.7, 2, 0.5, 0, M.METAL, [1, 1, 1], { noRender: true, walkable: false });

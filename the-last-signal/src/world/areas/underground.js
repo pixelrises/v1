@@ -52,7 +52,7 @@ export function buildUnderground(b) {
   b.place(P.locker([0.35, 0.4, 0.38]), [22.3, fy, -127.5], -Math.PI / 2, 1, 0, 0.0);
   b.solid(22.3, fy + 0.95, -127.5, 0.55, 1.9, 0.6, 0, M.METAL, [1, 1, 1], { noRender: true, walkable: false });
   b.hidingSpots.push({ id: 'lockerTunnel', pos: [22.3, fy, -127.5], ry: -Math.PI / 2, exit: [21.4, -127.5] });
-  b.place({ o: box(0.04, 0.9, 1.2, M.SIGN_RELAY | UVMODE, [1, 1, 1]) }, [24.83, fy + 1.7, -139.2], Math.PI);
+  b.place({ o: box(0.04, 0.9, 1.2, M.SIGN_RELAY | UVMODE, [1, 1, 1], { fit: true }) }, [24.83, fy + 1.7, -139.2], Math.PI);
   b.anchor('corridorFloor', [20.0, fy + 0.02, -133.5]);
 
   // ---------- the lair (flooded cistern) ----------
@@ -102,7 +102,7 @@ export function buildUnderground(b) {
   b.place({ o: box(2.6, 1.6, 0.4, M.METAL, [0.4, 0.42, 0.4]) }, [41.5, fy + 0.8, Rr.minZ + 0.25]);
   b.col.addBox(41.5, fy + 0.8, Rr.minZ + 0.25, 2.6, 1.6, 0.4);
   b.anchor('relayPanel', [41.5, fy + 1.15, Rr.minZ + 0.5], 0);
-  b.place({ o: box(0.04, 0.9, 1.2, M.SIGN_DANGER | UVMODE, [1, 1, 1], { uvScale: 1 / 0.9 }) }, [Rr.minX + 0.18, fy + 1.8, -136]);
+  b.place({ o: box(0.04, 0.9, 1.2, M.SIGN_DANGER | UVMODE, [1, 1, 1], { fit: true }) }, [Rr.minX + 0.18, fy + 1.8, -136]);
   b.place(P.desk(), [35, fy, -135.5], Math.PI); b.solid(35, fy + 0.38, -135.5, 1.6, 0.76, 0.75, 0, M.WOOD, [1, 1, 1], { noRender: true, walkable: false });
   b.anchor('relayDesk', [35.3, fy + 0.77, -135.6]);
   emergencyLight(b, 40, fy + 4.8, -141);

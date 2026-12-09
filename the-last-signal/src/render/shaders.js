@@ -86,10 +86,11 @@ void main(){
   if(uSpotPos.w>0.001){
     vec3 L=uSpotPos.xyz-vW; float d=length(L); L/=d;
     float cd=dot(-L,uSpotDir);
-    float cone=smoothstep(uSpotCone.y,uSpotCone.x,cd); cone=cone*cone*0.88+smoothstep(0.62,0.93,cd)*0.12;
+    float cone=smoothstep(uSpotCone.y,uSpotCone.x,cd); cone=cone*cone*0.82+smoothstep(0.5,0.93,cd)*0.18;
     if(cone>0.0){
       float ring=0.9+0.1*smoothstep(0.0,0.5,abs(fract((1.0-cd)*38.0)-0.5));
       float att=uSpotPos.w*cone*ring/(1.0+0.05*d+0.011*d*d)*smoothstep(46.0,30.0,d);
+      att=1.3*att/(1.0+0.62*att); // shoulder: close surfaces stop burning out, distant ones keep their reach
       float sh=1.0;
       if(uShadowOn>0.5){
         vec4 sc=uShadowMat*vec4(vW+N*0.03,1.0); vec3 pc=sc.xyz/sc.w;
@@ -101,7 +102,7 @@ void main(){
       }
       float nl=max((dot(N,L)+wrap)/(1.0+wrap),0.0);
       lit+=uSpotCol*att*sh*nl;
-      vec3 H=normalize(L+V); sp+=uSpotCol*att*sh*pow(max(dot(N,H),0.0),shin)*spec;
+      vec3 H=normalize(L+V); sp+=uSpotCol*att*sh*pow(max(dot(N,H),0.0),shin)*spec*0.4;
     }
     // faint spill so the hand-held light reads up close
     lit+=uSpotCol*uSpotPos.w*0.03/(1.0+0.6*d*d);
@@ -169,8 +170,8 @@ void main(){
   c=mix(vec3(lum),c,mix(0.35,1.06,uHealth));
   c*=mix(vec3(0.92,1.0,1.08),vec3(1.06,1.0,0.92),smoothstep(0.05,0.6,lum));
   float g=hash12(uv*uRes+fract(uTime)*91.7)-0.5;
-  c+=g*uGrain*(1.0+5.0*uInterf);
-  c=mix(c,vec3(hash12(uv*uRes*0.5+uTime*13.0))*0.5,uInterf*uInterf*0.22);
+  c+=g*uGrain*(1.0+3.0*uInterf);
+  c=mix(c,vec3(hash12(uv*uRes*0.5+uTime*13.0))*0.5,uInterf*uInterf*0.12);
   float r2=dot(d,d);
   c*=1.0-r2*1.15;
   c=mix(c,vec3(0.42,0.01,0.0)*(0.4+lum*2.0),clamp(uDamage,0.0,1.0)*smoothstep(0.05,0.45,r2)*0.9);

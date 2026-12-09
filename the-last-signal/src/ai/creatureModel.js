@@ -69,11 +69,11 @@ function buildParts() {
   P.head = g;
   g = new Geo(); g.use(M.GENERIC, 0); g.blob(0, 0, 0.0, 0.05, 0.05, 0.03, EMBER, rnd, { rings: 3, segs: 6, noise: 0 }); P.throat = g;
   // limbs
-  P.uarm = limb(0.78, 0.07, 0.045); P.farm = limb(0.86, 0.045, 0.03);
+  P.uarm = limb(0.78, 0.085, 0.052); P.farm = limb(0.86, 0.055, 0.036);
   g = new Geo(); g.use(M.FLESH, 0); g.blob(0, -0.05, 0, 0.05, 0.07, 0.035, FLESH2, rnd, { rings: 3, segs: 5, noise: 0.15 });
   g.use(M.BONE, 0); for (let i = -1; i <= 1; i++) { g.tube(i * 0.035, -0.09, 0, i * 0.07, -0.3, -0.03, 0.014, 0.01, 4, BONE); g.tube(i * 0.07, -0.3, -0.03, i * 0.08, -0.47, -0.1, 0.01, 0.002, 4, BONE); }
   P.hand = g;
-  P.thigh = limb(0.62, 0.1, 0.06); P.shin = limb(0.66, 0.06, 0.04); P.meta = limb(0.46, 0.04, 0.03, false);
+  P.thigh = limb(0.62, 0.125, 0.07); P.shin = limb(0.66, 0.072, 0.046); P.meta = limb(0.46, 0.04, 0.03, false);
   g = new Geo(); g.use(M.BONE, 0); for (let i = -1; i <= 1; i++) g.tube(0, 0, 0, i * 0.09, -0.03, -0.26, 0.022, 0.006, 4, BONE); g.tube(0, 0, 0, 0, -0.02, 0.12, 0.02, 0.006, 4, BONE);
   P.foot = g;
   return P;

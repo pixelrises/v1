@@ -69,13 +69,20 @@ export function buildBuilding(ctx) {
 
   // ---------- partitions ----------
   const iw = k3(C.panel, 0.92), t2 = 0.15, top = H - 0.15;
+  const DADO = { dado: { h: 1.05, col: k3(C.tealDark, 0.9), rail: k3(C.panelDark, 0.7) } };
   const door = (a, b) => ({ a, b, y0: F, y1: F + 2.15 });
-  P.wallRun(g, co, x0, -24, x1, -24, F, top, t2, iw, [door(10.5, 13.5)]);                       // hall <-> corridor (wide opening)
-  P.wallRun(g, co, 2, -24, 2, z1, F, top, t2, iw, [door(2.5, 3.5)]);                            // break room
-  P.wallRun(g, co, 10, -24, 10, z1, F, top, t2, iw, [door(2.5, 3.5)]);                          // locker room
-  P.wallRun(g, co, x0, -26, x1, -26, F, top, t2, iw, [door(6, 7), door(14.5, 15.5), door(19, 20)]); // control / server / stairs
-  P.wallRun(g, co, 6, z0, 6, -26, F, top, t2, iw, [{ a: 2, b: 6, y0: F + 1.1, y1: F + 2.1 }]);    // control | server (observation window)
-  P.wallRun(g, co, 12, z0, 12, -26, F, top, t2, iw, []);
+  P.wallRun(g, co, x0, -24, x1, -24, F, top, t2, iw, [door(10.5, 13.5)], DADO);                       // hall <-> corridor (wide opening)
+  P.wallRun(g, co, 2, -24, 2, z1, F, top, t2, iw, [door(2.5, 3.5)], DADO);                            // break room
+  P.wallRun(g, co, 10, -24, 10, z1, F, top, t2, iw, [door(2.5, 3.5)], DADO);                          // locker room
+  P.wallRun(g, co, x0, -26, x1, -26, F, top, t2, iw, [door(6, 7), door(14.5, 15.5), door(19, 20)], DADO); // control / server / stairs
+  P.wallRun(g, co, 6, z0, 6, -26, F, top, t2, iw, [{ a: 2, b: 6, y0: F + 1.1, y1: F + 2.1 }], DADO);    // control | server (observation window)
+  P.wallRun(g, co, 12, z0, 12, -26, F, top, t2, iw, [], DADO);
+  // same dado on the inside face of the outer walls, split around the two outside doors
+  { const dc = DADO.dado.col, rc = DADO.dado.rail, e = 0.16, h = 1.05; g.use(M.GENERIC, 0);
+    const runX = (a, b, z) => { g.box((a + b) / 2, F + h / 2, z, b - a, h, 0.02, dc); g.box((a + b) / 2, F + h, z, b - a, 0.05, 0.035, rc); };
+    const runZ = (a, b, x) => { g.box(x, F + h / 2, (a + b) / 2, 0.02, h, b - a, dc); g.box(x, F + h, (a + b) / 2, 0.035, 0.05, b - a, rc); };
+    runX(x0 + e, x1 - e, z0 + e); runX(x0 + e, 5.3, z1 - e); runX(6.7, x1 - e, z1 - e);
+    runZ(z0 + e, z1 - e, x1 - e); runZ(z0 + e, -31.7, x0 + e); runZ(-30.5, z1 - e, x0 + e); }
   // skirting + door frames
   g.use(M.METAL, 0);
   for (const [dx, dz, ry, w] of [[0.5, -26, 0, 1], [9, -26, 0, 1], [13.5, -26, 0, 1], [2, -21, Math.PI / 2, 1], [10, -21, Math.PI / 2, 1], [6, z1, 0, 1.2], [x0, -31.1, Math.PI / 2, 1]]) g.at(dx, F, dz, ry, (q) => P.doorFrame(q, w, C.tealDark));

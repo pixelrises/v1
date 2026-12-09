@@ -37,7 +37,7 @@ export function buildUnderground(ctx) {
   ctx.underCells = { ...UG, open, y: Y };
 
   const lamp = (x, z, kind, o = {}) => {
-    if (kind === 'red') { g.at(x, T - 0.03, z, o.ry || 0, (q) => P.ceilingLight(q, 0.5, M.EMERG, C.lampRed, 0.55)); ctx.addLight(x, T - 0.5, z, LIGHT.red, o.range || 7, 0.85, { group: 'always' }); }
+    if (kind === 'red') { g.at(x, T - 0.03, z, o.ry || 0, (q) => P.ceilingLight(q, 0.5, M.EMERG, C.lampRed, 0.55)); ctx.addLight(x, T - 0.5, z, LIGHT.red, o.range || 7, 0.5, { group: 'always' }); }
     else if (kind === 'dead') g.at(x, T - 0.03, z, o.ry || 0, (q) => P.ceilingLight(q, 1.0, M.GLASS, C.glass, 0));
     else { g.at(x, T - 0.03, z, o.ry || 0, (q) => P.ceilingLight(q, 1.0, M.LAMP, C.lampCold, 0.7)); ctx.addLight(x, T - 0.5, z, LIGHT.cold, o.range || 8, 1.0, { flicker: o.flicker === undefined ? 0.45 : o.flicker }); }
   };
@@ -65,7 +65,7 @@ export function buildUnderground(ctx) {
   // ---- coupling room ----
   lamp(4, -55.5, 'grid', { flicker: 0.3, range: 10 }); lamp(-1, -56, 'red');
   const cz = -58.7;
-  g.use(M.METAL, 0); g.box(4, Y + 1.2, cz, 4.6, 2.2, 0.5, C.panelDark); g.box(4, Y + 1.3, cz + 0.26, 4.2, 1.7, 0.02, C.panel);
+  g.use(M.METAL, 0); g.box(4, Y + 1.2, cz, 4.6, 2.2, 0.5, C.panelDark); g.box(4, Y + 1.3, cz + 0.26, 4.2, 1.7, 0.02, [0.1, 0.13, 0.13]);
   g.at(4, Y + 2.02, cz + 0.275, 0, (q) => { q.use(M.GENERIC, 0); P.text(q, 'COUPLAGE LIGNE PRINCIPALE', 0, 0, 0.07, C.hazard, 'center'); });
   for (let i = 0; i < 3; i++) {
     const sx = 2.8 + i * 1.0, sy = Y + 1.35;

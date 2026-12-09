@@ -21,8 +21,8 @@ import { LIGHT } from './world/palette.js';
 
 const ENV = {
   out: { fogColor: [0.016, 0.03, 0.037], fogDensity: 0.03, ambSky: [0.034, 0.058, 0.075], ambGnd: [0.012, 0.017, 0.016], moonColor: [0.075, 0.115, 0.15], skyVis: 1, dust: 0.7 },
-  in: { fogColor: [0.006, 0.01, 0.011], fogDensity: 0.012, ambSky: [0.012, 0.017, 0.02], ambGnd: [0.007, 0.008, 0.008], moonColor: [0, 0, 0], skyVis: 0.5, dust: 0.9 },
-  under: { fogColor: [0.004, 0.007, 0.007], fogDensity: 0.022, ambSky: [0.007, 0.011, 0.012], ambGnd: [0.004, 0.005, 0.005], moonColor: [0, 0, 0], skyVis: 0, dust: 1.0 },
+  in: { fogColor: [0.006, 0.01, 0.011], fogDensity: 0.012, ambSky: [0.016, 0.022, 0.025], ambGnd: [0.009, 0.011, 0.011], moonColor: [0, 0, 0], skyVis: 0.5, dust: 0.9 },
+  under: { fogColor: [0.005, 0.009, 0.009], fogDensity: 0.013, ambSky: [0.017, 0.024, 0.025], ambGnd: [0.01, 0.012, 0.012], moonColor: [0, 0, 0], skyVis: 0, dust: 1.0 },
 };
 const TIPS = { decoy: 'Leurre radio — [G] pour le lancer. Elle ira vers lui avant vous.', battery: 'Pile — [R] pour remplacer celle de la lampe.', medkit: 'Trousse de soins — [H] pour l\'utiliser.', fuel: 'Jerrycan — à verser dans le réservoir du groupe électrogène.', keycard: 'Badge de service — le lecteur du bâtiment technique a besoin de courant.', fuse: 'Fusible de relais — il en faut trois dans l\'armoire au pied du pylône.', flare: 'Fusées — à planter au centre du H.' };
 const DEATHS = ['La dernière chose que vous entendez, c\'est votre propre souffle, renvoyé avec une demi-seconde d\'avance.', 'Le récepteur grésille encore un moment dans l\'herbe. Puis quelqu\'un le ramasse.', 'Elle penche sa face creuse vers vous, comme on colle l\'oreille à un mur.'];
@@ -204,6 +204,7 @@ class Game {
     for (const k of ['fogDensity', 'skyVis', 'dust']) e[k] = ENV.out[k] * o + ENV.in[k] * a + ENV.under[k] * b;
     e.power = damp(e.power, this.state.flags.power ? 1 : 0, 2, dt); e.brightness = this.settings.brightness;
     const hideOut = under && p[1] < -3.2; for (const m of this.statics) m.hidden = hideOut ? m.chunk : (m.under && p[1] > 6);
+    e.drawDist = a > 0.85 ? 50 : 0; // inside the building only what the windows can show is drawn
     this.outdoor = o;
   }
   collectLights() {

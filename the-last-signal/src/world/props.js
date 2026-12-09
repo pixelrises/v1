@@ -62,6 +62,10 @@ export function wallRun(g, coll, x0, z0, x1, z1, yb, yt, th, col, openings = [],
     const pa = (alongX ? x0 : z0) + sgn * a, pb = (alongX ? x0 : z0) + sgn * b, mid = (pa + pb) / 2, l = Math.abs(pb - pa);
     if (alongX) { g.box(mid, (ya + yb2) / 2, z0, l, yb2 - ya, th, col, o.box); if (solid && coll) coll.addBox(mid, z0, l / 2, th / 2, 0, ya, yb2, o.tag || 'wall'); }
     else { g.box(x0, (ya + yb2) / 2, mid, th, yb2 - ya, l, col, o.box); if (solid && coll) coll.addBox(x0, mid, th / 2, l / 2, 0, ya, yb2, o.tag || 'wall'); }
+    // painted dado + rail: a cheap way to give long interior walls scale and a horizon line
+    if (o.dado && ya < yb + o.dado.h) { const h1 = Math.min(yb2, yb + o.dado.h), e = 0.012;
+      if (alongX) { g.box(mid, (ya + h1) / 2, z0, l, h1 - ya, th + e, o.dado.col); if (h1 === yb + o.dado.h) g.box(mid, h1, z0, l, 0.05, th + e * 2.5, o.dado.rail); }
+      else { g.box(x0, (ya + h1) / 2, mid, th + e, h1 - ya, l, o.dado.col); if (h1 === yb + o.dado.h) g.box(x0, h1, mid, th + e * 2.5, 0.05, l, o.dado.rail); } }
   };
   let cur = 0;
   for (const op of ops) {

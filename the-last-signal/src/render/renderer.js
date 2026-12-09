@@ -130,7 +130,7 @@ export class Renderer {
     mat4.view(this.view, cam[0], cam[1], cam[2], camera.yaw, camera.pitch, camera.roll || 0);
     mat4.perspective(this.proj, camera.fov, this.w / this.h, 0.08, 300);
     mat4.multiply(this.vp, this.proj, this.view); mat4.invert(this.invVp, this.vp);
-    const drawDist = env.drawDist || q.drawDist;
+    const drawDist = env.drawDist ? Math.min(env.drawDist, q.drawDist) : q.drawDist;
 
     // visible static set
     this._frustum(this.vp);

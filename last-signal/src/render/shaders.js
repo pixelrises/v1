@@ -43,11 +43,11 @@ void main(){
   float n1 = vn(pp*2.3), n2 = vn(pp*9.0+3.7);
   if(m==0){ col*=0.72+0.5*n1*n2*1.6; col*=0.92+0.16*vn(pp*30.0); spec=0.04; }
   else if(m==1){ float l=vn(pp*5.0); col*=0.55+0.9*n1; col=mix(col,col*vec3(1.5,1.2,0.8),step(0.72,n2)*0.5); col*=0.85+0.3*l; spec=0.02; }
-  else if(m==2){ col*=0.6+0.8*vn(pp*6.0+vW.y*2.0); spec=0.05; }
+  else if(m==2){ float nd=0.5*vn(vec2(atan(vW.z,vW.x)*11.0+vW.y*3.0, vW.y*9.0))+0.5*vn(pp*13.0); float cl=vn(pp*2.2+vW.y*0.6); col*=(0.5+0.75*nd)*(0.75+0.5*cl); col+=vec3(0.012,0.02,0.008)*smoothstep(0.65,0.95,nd); spec=0.04; }
   else if(m==3){ float s=vn(vec2(vW.x*7.0+vW.z*7.0, vW.y*0.7)); col*=0.55+0.9*s*vn(vec2(vW.x*20.0+vW.z*20.0,vW.y*1.5)); spec=0.03; }
   else if(m==4){ float s=vn(vec2(pp.x*40.0,pp.y*2.0)); col*=0.7+0.5*s; float rust=smoothstep(0.55,0.8,vn(pp*1.7+9.0)); col=mix(col,col*vec3(1.6,0.8,0.5),rust*0.6); spec=0.6*(1.0-rust*0.7); shin=36.0; }
   else if(m==5){ emis=col*1.7; col*=0.0; }
-  else if(m==6){ col*=0.82+0.3*n2; spec=0.55; shin=24.0; }
+  else if(m==6){ float vein=smoothstep(0.66,0.72,vn(pp*34.0+1.7)); col*=(0.38+0.4*n2)*(1.0-0.3*vein); col=mix(col,col*vec3(1.2,0.75,0.75),vein*0.4); spec=0.18; shin=14.0; }
   else if(m==7){ float pl=floor(pp.x*3.0); col*=0.7+0.5*h21(vec2(pl,2.0))*vn(vec2(pp.x*3.0*1.0,pp.y*14.0)); spec=0.05; }
   else if(m==8){ col*=0.7+0.7*n2; float cr=smoothstep(0.03,0.0,abs(vn(pp*0.8)-0.5)); col*=1.0-cr*0.7; spec=0.12; shin=20.0; }
   else if(m==10){ col*=0.9; spec=1.0; shin=70.0; }

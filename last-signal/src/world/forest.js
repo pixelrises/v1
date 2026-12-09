@@ -15,8 +15,8 @@ export function buildForest(ctx) {
     if (type === 0) { // pin
       const h = (9 + rnd() * 7) * s, tr = 0.22 * s + 0.08;
       B.cyl(0, 0, 0, tr * 1.5, tr * 0.7, h * 0.95, 6, bark, MAT.BARK);
-      const g = PINE_DARK[(rnd() * 4) | 0], tiers = 4;
-      for (let t = 0; t < tiers; t++) { const f = t / tiers, rr = (3.0 * s) * (1 - f * 0.78), by = h * (0.2 + f * 0.62); B.cone(0, by, 0, rr, h * 0.3, 7, g, MAT.FOLIAGE, { phase: t }); }
+      const g = PINE_DARK[(rnd() * 4) | 0], tiers = 7;
+      for (let t = 0; t < tiers; t++) { const f = t / tiers, rr = (3.1 * s) * (1 - f * 0.82) * (0.9 + rnd() * 0.2), by = h * (0.14 + f * 0.7), sh = 0.72 + 0.3 * f + (rnd() - 0.5) * 0.1; B.cone(0, by, 0, rr, h * 0.2, 9, [g[0] * sh, g[1] * sh, g[2] * sh], MAT.FOLIAGE, { phase: t }); if (t < 4) B.cone(0, by - h * 0.03, 0, rr * 0.62, h * 0.1, 7, [g[0] * 0.5, g[1] * 0.5, g[2] * 0.5], MAT.FOLIAGE); }
       C.addCyl(x, z, tr * 1.6, y - 1, y + 6, 'tree');
     } else if (type === 1) { // jeune pin
       const h = (4 + rnd() * 3) * s; B.cyl(0, 0, 0, 0.12, 0.06, h, 5, bark, MAT.BARK);

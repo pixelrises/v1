@@ -3,19 +3,19 @@ import { MeshBuilder, MAT, rgb } from './builder.js';
 import { M4 } from '../core/math.js';
 import { S } from '../ai/creature.js';
 
-const SKIN = rgb(0x8a8378), SKIN2 = rgb(0x5d5750), TEND = rgb(0x3a1d1c), BONE = rgb(0xb9b2a0), MEMB = rgb(0x4a1e22);
+const SKIN = rgb(0x4d463f), SKIN2 = rgb(0x2f2a26), TEND = rgb(0x2e1415), BONE = rgb(0x8f8878), MEMB = rgb(0x5a1618);
 const one = (fn) => { const B = new MeshBuilder(0); B.use(0, 0); B.exp = 1; fn(B); const m = B.finalize()[0]; return m; };
 
 export function buildCreatureMeshes() {
   const m = {};
   m.torso = one((B) => {
-    B.limb([0, 0, 0], [0, 0.34, 0.02], 0.15, 0.2, 8, SKIN, MAT.SKIN, true); B.limb([0, 0.34, 0.02], [0, 0.68, 0.0], 0.2, 0.13, 8, SKIN, MAT.SKIN, true);
+    B.limb([0, 0, 0], [0, 0.34, 0.02], 0.19, 0.25, 8, SKIN, MAT.SKIN, true); B.limb([0, 0.34, 0.02], [0, 0.68, 0.0], 0.25, 0.16, 8, SKIN, MAT.SKIN, true);
     B.sphere(0, 0.0, 0, 0.17, 0.12, 0.14, 7, 5, SKIN2, MAT.SKIN);
     for (let i = 0; i < 6; i++) { const y = 0.08 + i * 0.1; B.sphere(0, y, -0.17 + (i > 3 ? 0.03 : 0), 0.035, 0.03, 0.03, 5, 4, BONE, MAT.SKIN); }
     for (let i = 0; i < 4; i++) { const y = 0.22 + i * 0.1, w = 0.22 - i * 0.015; for (const s of [-1, 1]) B.limb([s * 0.04, y, -0.05], [s * w, y - 0.05, 0.06], 0.014, 0.01, 4, BONE, MAT.SKIN, false); }
     B.sphere(0, 0.46, 0.11, 0.1, 0.18, 0.05, 6, 4, TEND, MAT.SKIN); // sternum creusé
   });
-  m.neck = one((B) => { B.limb([0, 0, 0], [0, 0.34, 0.1], 0.065, 0.045, 6, SKIN, MAT.SKIN, true); B.limb([0.03, 0, 0.0], [0.03, 0.34, 0.09], 0.014, 0.01, 4, TEND, MAT.SKIN, false); });
+  m.neck = one((B) => { B.limb([0, 0, 0], [0, 0.34, 0.1], 0.085, 0.055, 6, SKIN, MAT.SKIN, true); B.limb([0.03, 0, 0.0], [0.03, 0.34, 0.09], 0.014, 0.01, 4, TEND, MAT.SKIN, false); });
   m.head = one((B) => {
     B.sphere(0, 0.14, 0.07, 0.11, 0.2, 0.15, 10, 8, SKIN, MAT.SKIN); B.sphere(0, 0.04, 0.17, 0.075, 0.08, 0.08, 7, 5, SKIN2, MAT.SKIN); // museau
     B.limb([0, 0.02, 0.22], [0, 0.02, 0.26], 0.012, 0.005, 4, TEND, MAT.SKIN, true); // narines/fente (pas d'yeux)
@@ -29,11 +29,11 @@ export function buildCreatureMeshes() {
     B.limb([0, 0, 0], [0, -0.1, 0.17], 0.03, 0.022, 6, SKIN2, MAT.SKIN, true); B.limb([-0.05, 0, 0.01], [0, -0.1, 0.17], 0.012, 0.012, 4, BONE, MAT.SKIN, false); B.limb([0.05, 0, 0.01], [0, -0.1, 0.17], 0.012, 0.012, 4, BONE, MAT.SKIN, false);
     for (let i = 0; i < 6; i++) { const z = 0.03 + i * 0.026, x = (i % 2 ? 1 : -1) * 0.03; B.cone(x, -0.06 - i * 0.003, z, 0.008, 0.06, 4, BONE, MAT.SKIN, { }); }
   });
-  m.upperArm = one((B) => { B.limb([0, 0, 0], [0, -0.62, 0.03], 0.055, 0.038, 6, SKIN, MAT.SKIN, true); B.sphere(0, 0, 0, 0.07, 0.07, 0.07, 6, 4, SKIN2, MAT.SKIN); });
-  m.foreArm = one((B) => { B.limb([0, 0, 0], [0, -0.7, 0.0], 0.036, 0.025, 6, SKIN, MAT.SKIN, true); B.sphere(0, 0, 0, 0.045, 0.045, 0.045, 5, 4, SKIN2, MAT.SKIN); B.limb([0.025, 0, 0], [0.025, -0.7, 0.0], 0.008, 0.006, 4, TEND, MAT.SKIN, false); });
+  m.upperArm = one((B) => { B.limb([0, 0, 0], [0, -0.62, 0.03], 0.07, 0.048, 6, SKIN, MAT.SKIN, true); B.sphere(0, 0, 0, 0.07, 0.07, 0.07, 6, 4, SKIN2, MAT.SKIN); });
+  m.foreArm = one((B) => { B.limb([0, 0, 0], [0, -0.7, 0.0], 0.046, 0.03, 6, SKIN, MAT.SKIN, true); B.sphere(0, 0, 0, 0.045, 0.045, 0.045, 5, 4, SKIN2, MAT.SKIN); B.limb([0.025, 0, 0], [0.025, -0.7, 0.0], 0.008, 0.006, 4, TEND, MAT.SKIN, false); });
   m.hand = one((B) => { B.sphere(0, -0.03, 0, 0.04, 0.05, 0.035, 5, 4, SKIN2, MAT.SKIN); for (let i = 0; i < 3; i++) { const a = (i - 1) * 0.35; B.limb([Math.sin(a) * 0.02, -0.05, 0], [Math.sin(a) * 0.075, -0.3, 0.05], 0.012, 0.003, 4, BONE, MAT.SKIN, true); } });
-  m.thigh = one((B) => { B.limb([0, 0, 0], [0, -0.5, 0.12], 0.075, 0.05, 6, SKIN, MAT.SKIN, true); B.sphere(0, 0, 0, 0.085, 0.085, 0.085, 6, 4, SKIN2, MAT.SKIN); });
-  m.shin = one((B) => { B.limb([0, 0, 0], [0, -0.52, -0.14], 0.045, 0.028, 6, SKIN, MAT.SKIN, true); B.sphere(0, 0, 0, 0.055, 0.055, 0.055, 5, 4, SKIN2, MAT.SKIN); });
+  m.thigh = one((B) => { B.limb([0, 0, 0], [0, -0.5, 0.12], 0.095, 0.062, 6, SKIN, MAT.SKIN, true); B.sphere(0, 0, 0, 0.085, 0.085, 0.085, 6, 4, SKIN2, MAT.SKIN); });
+  m.shin = one((B) => { B.limb([0, 0, 0], [0, -0.52, -0.14], 0.056, 0.035, 6, SKIN, MAT.SKIN, true); B.sphere(0, 0, 0, 0.055, 0.055, 0.055, 5, 4, SKIN2, MAT.SKIN); });
   m.foot = one((B) => { B.limb([0, 0, 0], [0, -0.04, 0.22], 0.03, 0.02, 5, SKIN2, MAT.SKIN, true); for (let i = -1; i <= 1; i++) B.limb([i * 0.025, -0.03, 0.2], [i * 0.04, -0.05, 0.34], 0.012, 0.004, 4, BONE, MAT.SKIN, true); });
   return m;
 }

@@ -115,10 +115,10 @@ Ils sont **diégétiques et cohérents avec le métier** de technicien :
 
 ## Accessibilité et confort
 
-- Option **réduction des mouvements** : pas de head-bob, de balancement de lampe ni de secousses.
+- Option **réduction des mouvements** : pas de head-bob, de balancement de lampe ni de secousses. Activée d'office au premier lancement si le système demande de réduire les animations.
 - Sensibilité, inversion Y, champ de vision, luminosité.
 - Accroupi en bascule.
-- Sous-titres de toutes les répliques radio.
+- Sous-titres de toutes les répliques radio, et sous-titres de bruitages pour la créature (cri, cliquetis, coups dans une porte) avec leur direction approximative : devant, à gauche, à droite, derrière. Ils sont limités à un toutes les 8 s par type et ne recouvrent jamais la radio.
 - Touches physiques (AZERTY compatible) et libellés réels affichés.
 - Navigation clavier complète des menus, avec focus visible.
 - Pause automatique si l'onglet est masqué ou si le pointeur est libéré.
